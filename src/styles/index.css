@@ -1842,3 +1842,238 @@ footer.site-footer { border-top: 1px solid var(--rule); padding: 52px 28px; text
   .bar-val { font-size: 0.48rem; }
   .bar-track { height: 130px; }
 }
+
+/* =========================================
+   HEIRLOOM FLOATING MUSIC DOCK (YOUTUBE + LO-FI FALLBACK)
+   ========================================= */
+.yt-hidden-host {
+  position: fixed;
+  left: -9999px;
+  top: -9999px;
+  width: 320px;
+  height: 180px;
+  opacity: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.music-dock {
+  position: fixed;
+  right: 24px;
+  bottom: 22px;
+  z-index: 46;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+}
+
+.music-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: color-mix(in srgb, var(--paper) 94%, transparent);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--rule-strong);
+  padding: 7px 14px 7px 8px;
+  box-shadow: var(--shadow-sheet);
+  border-radius: 2px;
+  transition: border-color 0.3s ease;
+}
+.music-pill:hover { border-color: var(--accent); }
+
+.mp-pill-play {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 0.64rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.25s ease;
+}
+.mp-pill-play.playing {
+  background: var(--accent);
+  color: var(--paper);
+}
+.mp-pill-label {
+  background: none;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  padding: 0;
+}
+.mp-pill-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.5rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+.mp-pill-song {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--ink);
+  line-height: 1.15;
+  max-width: 195px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-popover {
+  width: 292px;
+  background: var(--paper);
+  border: 1px solid var(--rule-strong);
+  box-shadow: var(--shadow-sheet);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  animation: sereneFade 0.28s ease;
+}
+.mp-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--rule);
+}
+.mp-close {
+  background: none;
+  border: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  cursor: pointer;
+}
+.mp-close:hover { color: var(--accent); }
+.mp-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.45rem;
+  line-height: 1.15;
+  color: var(--ink);
+}
+.mp-artist {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-top: 3px;
+}
+.mp-note {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.96rem;
+  color: var(--ink-soft);
+  margin-top: 8px;
+  line-height: 1.4;
+}
+.mp-controls {
+  display: grid;
+  grid-template-columns: 44px 1fr 44px;
+  gap: 8px;
+}
+.mp-btn {
+  background: none;
+  border: 1px solid var(--rule-strong);
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+  font-size: 0.68rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px;
+  cursor: pointer;
+  border-radius: 2px;
+  transition: all 0.2s ease;
+}
+.mp-btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.mp-btn:hover { border-color: var(--accent); color: var(--accent); }
+.mp-btn.primary:hover { background: var(--accent); color: var(--paper); border-color: var(--accent); }
+
+.mp-vol {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.mp-vol input[type="range"] {
+  width: 100%;
+  accent-color: var(--accent);
+  cursor: pointer;
+}
+
+.mp-tracklist {
+  display: grid;
+  gap: 6px;
+  border-top: 1px solid var(--rule);
+  padding-top: 12px;
+}
+.mp-track {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--rule);
+  padding: 9px 12px;
+  text-align: left;
+  cursor: pointer;
+  color: var(--ink);
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+.mp-track.active {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+.mp-t-idx {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  color: var(--accent);
+}
+.mp-t-info { display: flex; flex-direction: column; gap: 1px; }
+.mp-t-info strong { font-family: 'Cormorant Garamond', serif; font-weight: 500; font-size: 1.04rem; line-height: 1.15; }
+.mp-t-info small { font-family: 'JetBrains Mono', monospace; font-size: 0.54rem; color: var(--ink-muted); letter-spacing: 0.08em; }
+
+.mp-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding-top: 6px;
+  border-top: 1px solid var(--rule);
+}
+.mp-mode-link {
+  background: none;
+  border: none;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  text-decoration: none;
+  cursor: pointer;
+}
+.mp-mode-link:hover { color: var(--accent); }
+.mp-err {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: var(--accent);
+  line-height: 1.4;
+}
+
+@media (max-width: 980px) {
+  .music-dock { right: 12px; bottom: 62px; }
+  .mp-pill-song { max-width: 140px; }
+  .music-popover { width: min(300px, calc(100vw - 24px)); }
+}

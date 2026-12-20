@@ -1,15 +1,15 @@
 import { useEffect, useState } from "react";
 import { DualHomeStage } from "../components/DualHomeStage";
 import { useArchive } from "../context/ArchiveContext";
+import { useMusic } from "../context/MusicContext";
 import { STORY_SCENES, TOTAL_FILM_DURATION_MS } from "../data/storyScenes";
-import { startAmbientMusic, stopAmbientMusic } from "../lib/ambientMusic";
 
 export function DuaRumahPage() {
   const { openPlateLightbox, openIntro } = useArchive();
+  const { isPlaying: musicOn, currentTrack, mode: musicMode, togglePlay: toggleMusic } = useMusic();
   const [sceneIdx, setSceneIdx] = useState(0);
   const [lineIdx, setLineIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [musicOn, setMusicOn] = useState(false);
 
   const scene = STORY_SCENES[sceneIdx];
   const spoken = scene.transcript[lineIdx] ?? scene.transcript[0];
@@ -30,16 +30,8 @@ export function DuaRumahPage() {
     return () => window.clearTimeout(t);
   }, [playing, sceneIdx, lineIdx, scene.transcript.length, spoken.durationMs]);
 
-  useEffect(() => () => stopAmbientMusic(), []);
-
-  const toggleMusic = () => {
-    setMusicOn((prev) => {
-      const next = !prev;
-      if (next) startAmbientMusic();
-      else stopAmbientMusic();
-      return next;
-    });
-  };
+  const songChip =
+    musicMode === "lofi" ? "Piano Lo-Fi" : currentTrack.title;
 
   return (
     <div className="wrap">
@@ -65,7 +57,7 @@ export function DuaRumahPage() {
               {playing ? "Jeda" : "Lanjutkan"}
             </button>
             <button className="btn-ghost" onClick={toggleMusic}>
-              {musicOn ? "♪ Musik · Aktif" : "♪ Musik · Mati"}
+              {musicOn ? `♪ ${songChip} · Aktif` : `♪ ${songChip} · Putar`}
             </button>
             {typeof scene.plateId === "number" && (
               <button className="btn-ghost" onClick={() => openPlateLightbox(scene.plateId!)}>

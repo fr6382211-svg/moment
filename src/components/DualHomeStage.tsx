@@ -115,60 +115,84 @@ function FathurFace({ emotion, talking }: { emotion: FathurEmotion; talking: boo
     <g>
       {showBlush && (
         <>
-          <ellipse cx="144" cy="184" rx="8" ry="4.5" fill="#D98B7C" opacity={emotion === "blush" ? 0.65 : 0.38} />
-          <ellipse cx="176" cy="184" rx="8" ry="4.5" fill="#D98B7C" opacity={emotion === "blush" ? 0.65 : 0.38} />
+          <ellipse cx="143" cy="185" rx="7.5" ry="4" fill="#CE7A68" opacity={emotion === "blush" ? 0.58 : 0.34} />
+          <ellipse cx="177" cy="185" rx="7.5" ry="4" fill="#CE7A68" opacity={emotion === "blush" ? 0.58 : 0.34} />
         </>
       )}
 
+      {/* Full natural dark eyebrows matching Fathur's photo */}
       {poutBrows ? (
         <>
-          <path d="M142 167 L153 170" stroke="#2D211B" strokeWidth="1.9" strokeLinecap="round" />
-          <path d="M178 167 L167 170" stroke="#2D211B" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M139 164.5 L154 167.5" stroke="#1B1613" strokeWidth="3.0" strokeLinecap="round" />
+          <path d="M181 164.5 L166 167.5" stroke="#1B1613" strokeWidth="3.0" strokeLinecap="round" />
         </>
       ) : worryBrows ? (
         <>
-          <path d="M142 170 L153 166" stroke="#2D211B" strokeWidth="1.9" strokeLinecap="round" />
-          <path d="M178 170 L167 166" stroke="#2D211B" strokeWidth="1.9" strokeLinecap="round" />
+          <path d="M139 168 L154 164" stroke="#1B1613" strokeWidth="2.9" strokeLinecap="round" />
+          <path d="M181 168 L166 164" stroke="#1B1613" strokeWidth="2.9" strokeLinecap="round" />
         </>
       ) : (
         <>
-          <path d="M143 167 Q148 164 153 167" stroke="#2D211B" strokeWidth="1.7" fill="none" strokeLinecap="round" />
-          <path d="M167 167 Q172 164 177 167" stroke="#2D211B" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+          <path d="M139.5 165 Q147 162 154 165.5" stroke="#1B1613" strokeWidth="2.8" fill="none" strokeLinecap="round" />
+          <path d="M166 165.5 Q173 162 180.5 165" stroke="#1B1613" strokeWidth="2.8" fill="none" strokeLinecap="round" />
         </>
       )}
 
+      {/* Eyes behind glasses */}
       {happyEyes ? (
         <>
-          <path d="M144 176 Q148.5 171 153 176" stroke="#2A1F1A" strokeWidth="2.1" fill="none" strokeLinecap="round" />
-          <path d="M167 176 Q171.5 171 176 176" stroke="#2A1F1A" strokeWidth="2.1" fill="none" strokeLinecap="round" />
+          <path d="M142.5 176.5 Q147 172.5 151.5 176.5" stroke="#1E1714" strokeWidth="2.0" fill="none" strokeLinecap="round" />
+          <path d="M168.5 176.5 Q173 172.5 177.5 176.5" stroke="#1E1714" strokeWidth="2.0" fill="none" strokeLinecap="round" />
         </>
       ) : (
         <g className="char-blink">
-          <circle cx="148.5" cy="176" r="2.7" fill="#2A1F1A" />
-          <circle cx="171.5" cy="176" r="2.7" fill="#2A1F1A" />
-          <circle cx="149.4" cy="175" r="0.9" fill="#FFFBF4" />
-          <circle cx="172.4" cy="175" r="0.9" fill="#FFFBF4" />
+          <circle cx="147.2" cy="176" r="2.6" fill="#1B1512" />
+          <circle cx="172.8" cy="176" r="2.6" fill="#1B1512" />
+          <circle cx="148.1" cy="175" r="0.9" fill="#FFFBF4" />
+          <circle cx="173.7" cy="175" r="0.9" fill="#FFFBF4" />
         </g>
       )}
 
+      {/* Signature bold black square-rounded glasses with corner rivets */}
+      <g>
+        <rect x="135.5" y="169" width="21.5" height="15.5" rx="4.2" fill="#FFFFFF" fillOpacity="0.14" stroke="#1A1716" strokeWidth="2.6" />
+        <rect x="163" y="169" width="21.5" height="15.5" rx="4.2" fill="#FFFFFF" fillOpacity="0.14" stroke="#1A1716" strokeWidth="2.6" />
+        <path d="M157 174 Q160 172.2 163 174" stroke="#1A1716" strokeWidth="2.4" fill="none" strokeLinecap="round" />
+        <line x1="132" y1="173.5" x2="135.5" y2="173.5" stroke="#1A1716" strokeWidth="2.2" />
+        <line x1="184.5" y1="173.5" x2="188" y2="173.5" stroke="#1A1716" strokeWidth="2.2" />
+        {/* Silver corner rivets */}
+        <circle cx="137.4" cy="171.6" r="0.7" fill="#EAE6E0" />
+        <circle cx="182.6" cy="171.6" r="0.7" fill="#EAE6E0" />
+        {/* Subtle lens sheen */}
+        <path d="M139 172.5 L143 172.5" stroke="#FFFFFF" strokeWidth="1" opacity="0.5" strokeLinecap="round" />
+        <path d="M166.5 172.5 L170.5 172.5" stroke="#FFFFFF" strokeWidth="1" opacity="0.5" strokeLinecap="round" />
+      </g>
+
+      {/* Subtle cute nose */}
+      <path d="M158.2 183 Q160 185 161.8 183" stroke="#9C6A4A" strokeWidth="1.2" fill="none" strokeLinecap="round" opacity="0.75" />
+
+      {/* Mouth — including Fathur's signature cute pout from the photo */}
       {talking ? (
-        <ellipse cx="160" cy="190" rx="4.5" ry="3.2" fill="#8C4E42" className="mouth-talk" />
+        <ellipse cx="160" cy="192" rx="4.6" ry="3.2" fill="#8C4E42" className="mouth-talk" />
       ) : (
         <>
           {emotion === "pout" && (
-            <path d="M156 190 Q160 187 164 190" stroke="#7A4B40" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+            <g>
+              <path d="M152 191.5 Q160 187.5 168 191.5" stroke="#854D40" strokeWidth="2.1" fill="none" strokeLinecap="round" />
+              <path d="M155 194.2 Q160 192.4 165 194.2" stroke="#AE6D5D" strokeWidth="1.2" fill="none" strokeLinecap="round" />
+            </g>
           )}
           {emotion === "apology" && (
-            <path d="M156 191 Q160 188.5 164 191" stroke="#7A4B40" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+            <path d="M155 192 Q160 189 165 192" stroke="#854D40" strokeWidth="1.8" fill="none" strokeLinecap="round" />
           )}
           {emotion === "curious" && (
-            <path d="M156 189 Q161 191.5 165 188.5" stroke="#7A4B40" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+            <path d="M154.5 190.8 Q160 193.4 165.5 190.2" stroke="#854D40" strokeWidth="1.8" fill="none" strokeLinecap="round" />
           )}
           {(emotion === "happy" || emotion === "softLove" || emotion === "peaceful") && (
-            <path d="M153 188 Q160 195 167 188" stroke="#7A4B40" strokeWidth="1.9" fill="none" strokeLinecap="round" />
+            <path d="M152.5 189.8 Q160 196.2 167.5 189.8" stroke="#854D40" strokeWidth="1.95" fill="none" strokeLinecap="round" />
           )}
           {(emotion === "blush" || emotion === "shySmile") && (
-            <path d="M155 189 Q160 193 165 188.5" stroke="#7A4B40" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+            <path d="M154 190.8 Q160 194.6 166 190.5" stroke="#854D40" strokeWidth="1.85" fill="none" strokeLinecap="round" />
           )}
         </>
       )}
@@ -230,27 +254,30 @@ function MayaFace({ emotion, talking }: { emotion: MayaEmotion; talking: boolean
         </g>
       )}
 
+      {/* Subtle warm nose */}
+      <path d="M158.8 182.2 Q160 184 161.2 182.2" stroke="#B68262" strokeWidth="1.1" fill="none" strokeLinecap="round" opacity="0.7" />
+
       {talking && !asleep ? (
-        <ellipse cx="160" cy="190" rx="4.2" ry="3" fill="#9E5B50" className="mouth-talk" />
+        <ellipse cx="160" cy="190" rx="4.2" ry="3" fill="#B55859" className="mouth-talk" />
       ) : (
         <>
           {asleep && (
-            <path d="M157 189 Q160 191 163 189" stroke="#855248" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+            <path d="M156.5 189.5 Q160 191.5 163.5 189.5" stroke="#B55859" strokeWidth="1.6" fill="none" strokeLinecap="round" />
           )}
           {emotion === "tears" && (
-            <path d="M155 192 Q160 187.5 165 192" stroke="#855248" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+            <path d="M155 192 Q160 187.5 165 192" stroke="#B55859" strokeWidth="1.7" fill="none" strokeLinecap="round" />
           )}
           {emotion === "worried" && (
-            <circle cx="160" cy="190" r="2.2" fill="none" stroke="#855248" strokeWidth="1.5" />
+            <circle cx="160" cy="190" r="2.2" fill="none" stroke="#B55859" strokeWidth="1.6" />
           )}
           {emotion === "curious" && (
-            <path d="M155 189 Q160 192.2 165 189" stroke="#855248" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+            <path d="M154.5 189 Q160 192.6 165.5 189" stroke="#B55859" strokeWidth="1.75" fill="none" strokeLinecap="round" />
           )}
           {(emotion === "happy" || emotion === "softLove" || emotion === "peaceful") && (
-            <path d="M153 188 Q160 195 167 188" stroke="#855248" strokeWidth="1.85" fill="none" strokeLinecap="round" />
+            <path d="M152.2 187.8 Q160 195.8 167.8 187.8" fill="#C96A6B" fillOpacity="0.24" stroke="#B55859" strokeWidth="1.9" strokeLinecap="round" />
           )}
           {emotion === "blush" && (
-            <path d="M154.5 189 Q160 193.5 165.5 188.8" stroke="#855248" strokeWidth="1.75" fill="none" strokeLinecap="round" />
+            <path d="M153.5 188.6 Q160 194 166.5 188.4" stroke="#B55859" strokeWidth="1.85" fill="none" strokeLinecap="round" />
           )}
         </>
       )}
@@ -388,26 +415,45 @@ export function DualHomeStage({
             </g>
           )}
 
-          {/* Character: Fathur */}
+          {/* Character: Fathur (matched to real photo — cream ribbed zip shirt, bold black glasses, warm skin, full dark wavy hair) */}
           <g className={`char-breathe ${fathurActive ? "char-tilt-right" : ""}`}>
+            {/* Cream/ivory ribbed zip overshirt (or dark jacket in Scene VII) */}
             <path
-              d="M124 252 Q126 206 160 202 Q194 206 196 252 Z"
-              fill={scene.fathur.wearingJacket ? "#3A4047" : "#6F4E42"}
+              d="M120 252 Q122 204 160 200 Q198 204 200 252 Z"
+              fill={scene.fathur.wearingJacket ? "#343942" : "#F1EDE6"}
               stroke="#2A1F1A"
               strokeWidth="1.4"
             />
-            {scene.fathur.wearingJacket && (
-              <path d="M150 204 L160 248 L170 204" fill="#EFE4D5" stroke="#2A1F1A" strokeWidth="1" />
+            {!scene.fathur.wearingJacket && (
+              <>
+                {/* Subtle vertical ribbed texture */}
+                <line x1="138" y1="210" x2="138" y2="251" stroke="#DDD6CA" strokeWidth="1" />
+                <line x1="146" y1="208" x2="146" y2="251" stroke="#DDD6CA" strokeWidth="1" />
+                <line x1="174" y1="208" x2="174" y2="251" stroke="#DDD6CA" strokeWidth="1" />
+                <line x1="182" y1="210" x2="182" y2="251" stroke="#DDD6CA" strokeWidth="1" />
+                {/* Shirt collar & silver zipper */}
+                <path d="M148 200 L160 218 L172 200" fill="#E6E0D5" stroke="#2A1F1A" strokeWidth="1.1" />
+                <line x1="160" y1="218" x2="160" y2="252" stroke="#8F8A82" strokeWidth="1.4" />
+                <rect x="158.2" y="220" width="3.6" height="5" rx="0.8" fill="#B6B3AE" />
+              </>
             )}
-            <rect x="153" y="194" width="14" height="14" rx="4" fill="#E6BC9A" />
-            <circle cx="160" cy="174" r="28" fill="#ECC3A0" stroke="#2A1F1A" strokeWidth="1.3" />
-            <circle cx="132" cy="176" r="4.5" fill="#E4B894" />
-            <circle cx="188" cy="176" r="4.5" fill="#E4B894" />
+            {scene.fathur.wearingJacket && (
+              <path d="M150 204 L160 248 L170 204" fill="#F1EDE6" stroke="#2A1F1A" strokeWidth="1" />
+            )}
+            {/* Neck */}
+            <rect x="152.5" y="193" width="15" height="14" rx="4" fill="#CE966C" />
+            {/* Face — warm golden-tan skin */}
+            <circle cx="160" cy="174" r="28" fill="#D9A378" stroke="#2A1F1A" strokeWidth="1.35" />
+            {/* Ears */}
+            <circle cx="131.5" cy="176" r="4.8" fill="#CE966C" />
+            <circle cx="188.5" cy="176" r="4.8" fill="#CE966C" />
+            {/* Short thick dark wavy hair swept gently up */}
             <path
-              d="M131 174 Q130 142 160 141 Q190 142 189 174 Q183 156 170 156 Q158 159 150 153 Q138 158 131 174 Z"
-              fill="#2B211C"
+              d="M130 173 Q127 148 144 139 Q160 132 178 140 Q192 149 190 173 Q185 153 173 151 Q160 155 148 149 Q136 153 130 173 Z"
+              fill="#181412"
             />
-            <path d="M148 148 Q160 143 174 149" stroke="#4D3D35" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.5" />
+            <path d="M143 144 Q158 136 175 144" stroke="#3B332F" strokeWidth="2.1" fill="none" strokeLinecap="round" opacity="0.55" />
+            <path d="M149 150 Q160 144 172 148" stroke="#2F2824" strokeWidth="1.6" fill="none" strokeLinecap="round" opacity="0.65" />
 
             <FathurFace emotion={scene.fathur.emotion} talking={fathurActive && isSpeaking} />
 
@@ -416,7 +462,7 @@ export function DualHomeStage({
                 <circle cx="204" cy="206" r="30" fill={`url(#phoneGlowF-${cinemaMode ? "c" : "p"})`} />
                 <rect x="196" y="193" width="16" height="26" rx="3" fill="#2A1F1A" transform="rotate(-14 204 206)" />
                 <rect x="198" y="195.5" width="12" height="20" rx="1.5" fill="#FFF2D6" transform="rotate(-14 204 206)" />
-                <circle cx="196" cy="214" r="6" fill="#ECC3A0" stroke="#2A1F1A" strokeWidth="1" />
+                <circle cx="196" cy="214" r="6" fill="#D9A378" stroke="#2A1F1A" strokeWidth="1" />
               </g>
             )}
           </g>
@@ -585,17 +631,31 @@ export function DualHomeStage({
             </g>
           )}
 
-          {/* Character: Maya */}
+          {/* Character: Maya (matched to real photo — sleek black hijab, cute dark visor cap on top, dusty mauve zip jacket) */}
           <g className={`${scene.maya.asleep ? "char-sleep" : "char-breathe"} ${mayaActive && !scene.maya.asleep ? "char-tilt-left" : ""}`}>
-            <path d="M120 252 Q122 200 160 198 Q198 200 200 252 Z" fill="#7D8C78" stroke="#2A1F1A" strokeWidth="1.35" />
+            {/* Dusty mauve / rose-pink zip-up jacket */}
+            <path d="M120 252 Q122 200 160 198 Q198 200 200 252 Z" fill="#C9A8AE" stroke="#2A1F1A" strokeWidth="1.35" />
+            <line x1="160" y1="214" x2="160" y2="252" stroke="#9B7C82" strokeWidth="1.2" />
+            {/* Sleek black hijab drape & shoulder wrap */}
             <path
-              d="M126 202 Q125 142 160 139 Q195 142 194 202 Q178 214 160 214 Q142 214 126 202 Z"
-              fill="#D9C3B4"
-              stroke="#2A1F1A"
-              strokeWidth="1.3"
+              d="M124 204 Q122 141 160 137 Q198 141 196 204 Q188 222 160 220 Q132 222 124 204 Z"
+              fill="#1E2024"
+              stroke="#121316"
+              strokeWidth="1.2"
             />
-            <path d="M132 196 Q160 210 188 196" fill="none" stroke="#B79D8C" strokeWidth="1.4" opacity="0.7" />
-            <ellipse cx="160" cy="176" rx="22.5" ry="25" fill="#F2CAA8" stroke="#2A1F1A" strokeWidth="1.1" />
+            {/* Tail drape over shoulder */}
+            <path d="M174 204 Q194 214 198 232 L183 234 Q176 218 164 212 Z" fill="#18191D" />
+            {/* Soft charcoal hijab folds */}
+            <path d="M132 198 Q160 214 188 198" fill="none" stroke="#363940" strokeWidth="1.5" opacity="0.8" />
+            {/* Cute dark cap / visor perched slightly above hijab just like the photo */}
+            {!scene.maya.asleep && (
+              <g transform="rotate(-10 160 144)">
+                <path d="M135 144 Q160 120 185 144 Z" fill="#2A2C32" stroke="#15161A" strokeWidth="1.1" />
+                <ellipse cx="160" cy="144" rx="28" ry="6.5" fill="#1E2024" stroke="#454850" strokeWidth="1" />
+              </g>
+            )}
+            {/* Inner face framed gently by jet-black hijab */}
+            <ellipse cx="160" cy="176" rx="22" ry="24.5" fill="#E6B994" stroke="#18191D" strokeWidth="1.1" />
             <MayaFace emotion={scene.maya.emotion} talking={mayaActive && isSpeaking} />
 
             {scene.maya.asleep && (
@@ -610,7 +670,9 @@ export function DualHomeStage({
                 {scene.maya.hasNoSignal && (
                   <text x="116" y="209" textAnchor="middle" fontSize="6" fill="#A95446" fontWeight="bold" transform="rotate(14 116 206)">!</text>
                 )}
-                <circle cx="124" cy="214" r="6" fill="#F2CAA8" stroke="#2A1F1A" strokeWidth="1" />
+                <circle cx="124" cy="214" r="6" fill="#E6B994" stroke="#2A1F1A" strokeWidth="1" />
+                {/* Delicate silver bracelet glint matching photo */}
+                <rect x="122" y="219" width="7" height="2" rx="1" fill="#CFD6DD" transform="rotate(-18 125 220)" />
               </g>
             )}
           </g>

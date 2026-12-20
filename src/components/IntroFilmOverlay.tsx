@@ -6,7 +6,7 @@ import {
   STORY_SCENES,
   TOTAL_FILM_DURATION_MS,
 } from "../data/storyScenes";
-import { startAmbientMusic, stopAmbientMusic } from "../lib/ambientMusic";
+import { useMusic } from "../context/MusicContext";
 import { DualHomeStage } from "./DualHomeStage";
 
 type FilmPhase = "opening" | "intertitle" | "scene" | "credits";
@@ -23,11 +23,11 @@ function formatTime(ms: number): string {
 }
 
 export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
+  const { isPlaying: musicOn, currentTrack, mode: musicMode, togglePlay: toggleMusic, nextTrack } = useMusic();
   const [phase, setPhase] = useState<FilmPhase>("opening");
   const [sceneIdx, setSceneIdx] = useState(0);
   const [lineIdx, setLineIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [musicOn, setMusicOn] = useState(false);
   const [activeWordIdx, setActiveWordIdx] = useState(0);
   const [closing, setClosing] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -40,14 +40,9 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
   const handleClose = useCallback(() => {
     if (closingRef.current) return;
     closingRef.current = true;
-    stopAmbientMusic();
     setClosing(true);
     window.setTimeout(() => onClose(), 480);
   }, [onClose]);
-
-  useEffect(() => {
-    return () => stopAmbientMusic();
-  }, []);
 
   // Smooth elapsed timer for razor-thin bottom progress line
   useEffect(() => {
@@ -131,16 +126,9 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
     return () => window.removeEventListener("keydown", onKey);
   }, [handleClose]);
 
-  const toggleMusic = () => {
-    setMusicOn((prev) => {
-      const next = !prev;
-      if (next) startAmbientMusic();
-      else stopAmbientMusic();
-      return next;
-    });
-  };
-
   const progressPct = Math.min(100, (elapsedMs / TOTAL_FILM_DURATION_MS) * 100);
+  const songLabel =
+    musicMode === "lofi" ? "Piano Lo-Fi" : `${currentTrack.title} · ${currentTrack.artist}`;
 
   return (
     <div
@@ -169,10 +157,20 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
             type="button"
             className={`intro-chip ${musicOn ? "active" : ""}`}
             onClick={toggleMusic}
-            title="Putar musik piano lo-fi lembut (tanpa suara bot)"
+            title="Putar lagu kita (Glenn Fredly - Kasih Putih / Dudy Oris - Laksana Surgaku)"
           >
-            {musicOn ? "♪ Musik · Aktif" : "♪ Musik · Mati"}
+            {musicOn ? `♪ ${songLabel}` : `♪ Putar · ${songLabel}`}
           </button>
+          {musicMode === "youtube" && (
+            <button
+              type="button"
+              className="intro-chip"
+              onClick={nextTrack}
+              title="Ganti lagu"
+            >
+              Ganti Lagu
+            </button>
+          )}
           <button type="button" className="intro-skip" onClick={handleClose}>
             Lewati
           </button>

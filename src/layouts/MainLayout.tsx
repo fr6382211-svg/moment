@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { NavLink, Outlet, useLocation } from "react-router-dom";
+import { MusicDock } from "../components/MusicDock";
 import { useArchive } from "../context/ArchiveContext";
 
 export function MainLayout() {
@@ -63,6 +64,8 @@ export function MainLayout() {
         <NavLink to="/deep-talk">Talk</NavLink>
         <NavLink to="/peta">Peta</NavLink>
       </nav>
+
+      <MusicDock />
 
       <footer className="site-footer">
         <div className="footer-monogram">F &amp; M</div>
