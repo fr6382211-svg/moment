@@ -87,6 +87,7 @@ export function DuaRumahPage() {
         scene={scene}
         activeMsgIndex={activeMsgIdx}
         activeSpeaker={spoken.speaker}
+        activeLine={spoken}
         isSpeaking={playing}
         showPhonePopup={showPhone}
       />

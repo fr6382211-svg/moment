@@ -1,21 +1,38 @@
+import { useEffect, useState } from "react";
 import type { StoryScene } from "../data/storyScenes";
 
 interface PhoneChatPopupProps {
   scene: StoryScene;
   activeMsgIndex: number;
   visible: boolean;
-  compact?: boolean;
+  avatarSrc?: string;
 }
 
 /**
  * Sleek, Apple-style translucent frosted-glass notification bubble
  * that glides in quietly at the lower edge — never blocking either character's face!
+ * Includes a subtle typing-dots beat before each message settles.
  */
 export function PhoneChatPopup({
   scene,
   activeMsgIndex,
   visible,
+  avatarSrc,
 }: PhoneChatPopupProps) {
+  const [typing, setTyping] = useState(false);
+
+  useEffect(() => {
+    if (!visible || scene.messages.length === 0) return;
+    const msg = scene.messages[Math.min(activeMsgIndex, scene.messages.length - 1)];
+    if (!msg || msg.from === "system") {
+      setTyping(false);
+      return;
+    }
+    setTyping(true);
+    const t = window.setTimeout(() => setTyping(false), 520);
+    return () => window.clearTimeout(t);
+  }, [scene, activeMsgIndex, visible]);
+
   if (!visible || scene.messages.length === 0) return null;
   const msg = scene.messages[Math.min(activeMsgIndex, scene.messages.length - 1)];
   if (!msg) return null;
@@ -38,6 +55,10 @@ export function PhoneChatPopup({
     ? "Fathur · Tuban"
     : "Maya · Kawali";
 
+  const resolvedAvatar =
+    avatarSrc ??
+    (isFathur ? "/assets/film3d/fathur-evening.jpg" : "/assets/film3d/maya-evening.jpg");
+
   return (
     <div
       key={`${scene.id}-${activeMsgIndex}`}
@@ -49,7 +70,7 @@ export function PhoneChatPopup({
           <span className="gt-sys-dot">✦</span>
         ) : (
           <img
-            src={isFathur ? "/assets/film3d/fathur-evening.jpg" : "/assets/film3d/maya-evening.jpg"}
+            src={resolvedAvatar}
             alt={senderLabel}
             className="gt-avatar"
           />
@@ -62,9 +83,15 @@ export function PhoneChatPopup({
             {isSystem ? scene.date : `${msg.time ?? scene.clockDisplay} · ${appLabel}`}
           </span>
         </div>
-        <div className="gt-text">{msg.text}</div>
+        {typing ? (
+          <div className="gt-typing" aria-label="Mengetik pesan">
+            <i /><i /><i />
+          </div>
+        ) : (
+          <div className="gt-text">{msg.text}</div>
+        )}
       </div>
-      {isFathur && <span className="gt-ticks" aria-hidden="true">✓✓</span>}
+      {isFathur && !typing && <span className="gt-ticks" aria-hidden="true">✓✓</span>}
     </div>
   );
 }

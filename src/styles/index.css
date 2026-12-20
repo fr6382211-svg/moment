@@ -2128,11 +2128,24 @@ footer.site-footer { border-top: 1px solid var(--rule); padding: 52px 28px; text
   background: #140E0B;
 }
 
+.cine3d-actor-parallax {
+  position: absolute;
+  inset: -3%;
+  width: 106%;
+  height: 106%;
+  transform: translate3d(var(--px, 0px), var(--py, 0px), 0);
+  transition: transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+.cine3d-actor-parallax.right {
+  transform: translate3d(calc(var(--px, 0px) * -0.8), calc(var(--py, 0px) * 0.85), 0);
+}
+
 .cine3d-actor {
   position: absolute;
-  inset: -2%;
-  width: 104%;
-  height: 104%;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   transform-origin: 50% 62%;
   will-change: transform;
 }
@@ -2186,6 +2199,32 @@ footer.site-footer { border-top: 1px solid var(--rule); padding: 52px 28px; text
 }
 .cine3d-actor.is-talking {
   animation-duration: 3.8s;
+}
+.cine3d-actor.act-laugh {
+  animation: actLaughBounce 2.6s cubic-bezier(0.34, 1.4, 0.64, 1) infinite !important;
+}
+.cine3d-actor.act-shy {
+  animation: actShySway 4.8s ease-in-out infinite !important;
+}
+.cine3d-actor.act-pout {
+  animation: actPoutTilt 4.2s ease-in-out infinite !important;
+}
+
+@keyframes actLaughBounce {
+  0%, 100% { transform: translate(0px, 0px) scale(1.02) rotate(0deg); }
+  20% { transform: translate(0px, -6px) scale(1.046) rotate(0.75deg); }
+  38% { transform: translate(2px, -2px) scale(1.032) rotate(-0.4deg); }
+  58% { transform: translate(-1px, -7px) scale(1.05) rotate(0.6deg); }
+  78% { transform: translate(1px, -2px) scale(1.03) rotate(-0.25deg); }
+}
+@keyframes actShySway {
+  0%, 100% { transform: translate(0px, 0px) scale(1.015) rotate(-0.4deg); }
+  35% { transform: translate(3px, -3px) scale(1.036) rotate(0.65deg); }
+  70% { transform: translate(-2px, -4px) scale(1.04) rotate(-0.5deg); }
+}
+@keyframes actPoutTilt {
+  0%, 100% { transform: translate(0px, 2px) scale(1.02) rotate(-0.9deg); }
+  50% { transform: translate(-3px, 0px) scale(1.038) rotate(0.45deg); }
 }
 
 @keyframes charBreathLeft {
@@ -2297,6 +2336,39 @@ footer.site-footer { border-top: 1px solid var(--rule); padding: 52px 28px; text
   font-family: 'JetBrains Mono', monospace;
   font-size: 0.52rem;
   letter-spacing: 0.11em;
+}
+
+.cine3d-signal-spark {
+  position: absolute;
+  top: 56%;
+  left: 50%;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 6;
+}
+.cine3d-signal-spark.to-maya {
+  background: #F4C782;
+  box-shadow: 0 0 18px 6px rgba(244, 199, 130, 0.6);
+  animation: sparkToMaya 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+.cine3d-signal-spark.to-fathur {
+  background: #B8D9AF;
+  box-shadow: 0 0 18px 6px rgba(184, 217, 175, 0.6);
+  animation: sparkToFathur 1.15s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+@keyframes sparkToMaya {
+  0% { opacity: 0; transform: translate(-110px, 6px) scale(0.5); }
+  25% { opacity: 1; }
+  80% { opacity: 0.85; transform: translate(110px, -10px) scale(1.1); }
+  100% { opacity: 0; transform: translate(145px, -14px) scale(0.3); }
+}
+@keyframes sparkToFathur {
+  0% { opacity: 0; transform: translate(110px, 6px) scale(0.5); }
+  25% { opacity: 1; }
+  80% { opacity: 0.85; transform: translate(-110px, -10px) scale(1.1); }
+  100% { opacity: 0; transform: translate(-145px, -14px) scale(0.3); }
 }
 
 .cine3d-single-badge {
@@ -2446,6 +2518,32 @@ footer.site-footer { border-top: 1px solid var(--rule); padding: 52px 28px; text
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
+  animation: textSettle 0.32s ease both;
+}
+@keyframes textSettle {
+  from { opacity: 0; transform: translateY(3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.gt-typing {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  height: 18px;
+  padding-top: 2px;
+}
+.gt-typing i {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: rgba(252, 246, 236, 0.72);
+  display: block;
+  animation: typingDot 0.9s ease-in-out infinite;
+}
+.gt-typing i:nth-child(2) { animation-delay: 0.16s; }
+.gt-typing i:nth-child(3) { animation-delay: 0.32s; }
+@keyframes typingDot {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.45; }
+  40% { transform: translateY(-4px); opacity: 1; }
 }
 .gt-ticks {
   font-size: 0.62rem;

@@ -232,6 +232,7 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
               scene={scene}
               activeMsgIndex={Math.min(lineIdx, scene.messages.length - 1)}
               activeSpeaker={spoken.speaker}
+              activeLine={spoken}
               isSpeaking={playing}
               cinemaMode
               showPhonePopup={showPhone}
