@@ -264,11 +264,12 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
           </h2>
           <div className="cinema-card-rule" />
           <p className="cinema-card-sub">
-            208.718 pesan. 179 hari tanpa jeda. 426,8 kilometer yang selalu kalah oleh rindu.
+            208.718 pesan. 179 hari tanpa putus. 42.311 kali kata “sayanggg” dan 19.671 kali
+            “bubbeiii / bubeiii”.
             <br />
-            Dan masih akan terus berjalan… sampai jarak kita jadi nol.
+            “muachhhh · tiatiiiiii yaaaaa sayangggggg tintacuuuuuuu · haveee funnn cayangggcuu.”
           </p>
-          <span className="cinema-card-meta">Dibuat hangat banget oleh acuu, untuk bubie tercinta.</span>
+          <span className="cinema-card-meta">Dibuat hangat banget oleh acuu, untuk bubbeiii tercinta.</span>
         </div>
       )}
 

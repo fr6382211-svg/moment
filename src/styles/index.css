@@ -1710,3 +1710,135 @@ footer.site-footer { border-top: 1px solid var(--rule); padding: 52px 28px; text
   padding: 2px 8px;
   border-radius: 2px;
 }
+
+/* =========================================
+   STATISTIK: MONTHLY CHART, KAMUS BAHASA KITA & PRIME HOURS
+   ========================================= */
+.stats-block {
+  margin-top: 52px;
+  padding-top: 34px;
+  border-top: 1px solid var(--rule);
+}
+.bar-chart-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 16px;
+  align-items: end;
+  padding: 18px 0 8px;
+}
+.bar-col {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.bar-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+}
+.bar-track {
+  width: 100%;
+  max-width: 68px;
+  height: 170px;
+  background: var(--bg-alt);
+  border: 1px solid var(--rule);
+  display: flex;
+  align-items: flex-end;
+  padding: 4px;
+}
+.bar-fill {
+  width: 100%;
+  background: var(--rule-strong);
+  transition: height 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.bar-fill.peak { background: var(--accent); }
+.bar-key {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+}
+
+.dict-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.dict-card {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 18px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  transition: border-color 0.25s ease;
+}
+.dict-card:hover { border-color: var(--accent); }
+.dict-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.dict-word {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.32rem;
+  color: var(--ink);
+}
+.dict-total {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.25rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.dict-split {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-muted);
+}
+.dict-note { font-size: 0.8rem; color: var(--ink-soft); line-height: 1.5; }
+
+.prime-hours {
+  display: grid;
+  gap: 9px;
+  margin-top: 16px;
+}
+.ph-row {
+  display: grid;
+  grid-template-columns: 46px 1fr 56px;
+  align-items: center;
+  gap: 10px;
+}
+.ph-track {
+  height: 7px;
+  background: var(--bg-alt);
+  border: 1px solid var(--rule);
+  overflow: hidden;
+}
+.ph-fill {
+  height: 100%;
+  background: var(--sage);
+}
+.ph-fill.peak { background: var(--accent); }
+.ph-val {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  color: var(--ink-soft);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 980px) {
+  .dict-grid { grid-template-columns: 1fr; }
+  .bar-chart-grid { gap: 8px; }
+  .bar-val { font-size: 0.48rem; }
+  .bar-track { height: 130px; }
+}
