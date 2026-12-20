@@ -24,6 +24,12 @@ if (fs.existsSync(envPath)) {
 const SUPABASE_URL = process.env.SUPABASE_URL ?? "";
 const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY ?? "";
 const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY ?? "";
+const DEEPSEEK_API_KEY = (process.env.DEEPSEEK_API_KEY ?? "").trim();
+const DEEPSEEK_BASE_URL = (process.env.DEEPSEEK_BASE_URL ?? "https://api.deepseek.com").replace(/\/+$/, "");
+const DEEPSEEK_MODEL = (process.env.DEEPSEEK_MODEL ?? "deepseek-chat").trim();
+const hasDeepSeekKey =
+  Boolean(DEEPSEEK_API_KEY) &&
+  !DEEPSEEK_API_KEY.includes("your_deepseek_api_key");
 const hasRealSecret =
   Boolean(SUPABASE_SECRET_KEY) &&
   !SUPABASE_SECRET_KEY.includes("PASTE_REAL_") &&
@@ -60,8 +66,145 @@ app.get("/api/health", (c) => {
     supabaseConfigured: Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY),
     serverSecretConfigured: hasRealSecret,
     jwksConfigured: Boolean(process.env.SUPABASE_JWKS_URL),
+    deepseekConfigured: hasDeepSeekKey,
+    deepseekBaseUrl: DEEPSEEK_BASE_URL,
+    deepseekModel: DEEPSEEK_MODEL,
     runtime: "@supabase/server",
   });
+});
+
+// Status konfigurasi DeepSeek (tanpa pernah membocorkan API key ke client)
+app.get("/api/ai/status", (c) => {
+  return c.json({
+    ok: true,
+    configured: hasDeepSeekKey,
+    baseUrl: DEEPSEEK_BASE_URL,
+    model: DEEPSEEK_MODEL,
+  });
+});
+
+// Generator konten hangat & manja dengan DeepSeek (server-side proxy)
+app.post("/api/ai/generate", async (c) => {
+  if (!hasDeepSeekKey) {
+    return c.json(
+      { ok: false, error: "DEEPSEEK_API_KEY belum diisi di .env server." },
+      500
+    );
+  }
+
+  const body = await c.req.json<{
+    mode?: string;
+    topic?: string;
+    category?: string;
+    author?: string;
+    question?: string;
+  }>();
+
+  const mode = body.mode ?? "wish";
+  const topic = (body.topic ?? "").trim();
+  const category = (body.category ?? "hangat-manja").trim();
+  const author = (body.author ?? "Fathur").trim();
+  const question = (body.question ?? "").trim();
+
+  const systemPrompt = [
+    "Kamu adalah penulis pendamping untuk arsip cinta pribadi Fathur (Tuban, Jatim, 12 April, sapaan 'acuu') dan Maya Azahra (Tasikmalaya/Kawali Ciamis, 30 Juni, sapaan 'bubie'/'bubbeiiii'/'cayanggg'/'princesss zhra').",
+    "Mereka pertama kali bertemu di Anonymous Chat @chatbot pada 2 Juni 2026 pukul 18:55 WIB, pindah ke Telegram 'za' di malam yang sama pukul 20:52, lalu ke WhatsApp 'tintakuuuu' pada 25 Juni 2026 (197.859 pesan dalam 179 hari tanpa putus, plus 8.140 Telegram & 2.719 IG). Jarak Tasikmalaya–Tuban sekitar 426,8 km.",
+    "Gaya bahasa wajib: hangat, tulus, romantis, manis dan manja secukupnya (gunakan 'acuu', 'kamuu', 'bubie'/'sayanggg' secara alami), elegan, terasa seperti manusia yang benar-benar jatuh cinta — hindari bahasa kaku, klise puitis berlebihan, atau gaya AI slop.",
+    "Balas dalam format JSON murni tanpa markdown code fence."
+  ].join(" ");
+
+  let userPrompt = "";
+  if (mode === "deep-talk-question") {
+    userPrompt = `Buatkan 1 pertanyaan Deep Talk yang hangat, dalam, dan manja dalam kategori "${category}" dari ${author} untuk pasangannya${topic ? ` tentang "${topic}"` : ""}. Format JSON: {"question":"...","subtitle":"catatan kecil lembut di bawah pertanyaan"}`;
+  } else if (mode === "deep-talk-reply") {
+    userPrompt = `Buatkan draf jawaban yang hangat, jujur, lembut, dan manja dari ${author} untuk pertanyaan Deep Talk: "${question || topic || "hal kecil yang paling bikin kangen"}". Format JSON: {"result":"isi jawaban 2-4 kalimat"}`;
+  } else if (mode === "letter") {
+    userPrompt = `Buatkan surat hangat dan manja dari ${author} untuk pasangannya${topic ? ` dengan topik "${topic}"` : ""}. 2 sampai 3 paragraf singkat yang menyentuh. Format JSON: {"title":"judul singkat hangat","result":"paragraf 1\\n\\nparagraf 2"}`;
+  } else if (mode === "poem") {
+    userPrompt = `Buatkan puisi pendek hangat (2-3 bait, 4 baris per bait) dari ${author}${topic ? ` tentang "${topic}"` : " tentang rindu jarak jauh"}. Format JSON: {"title":"judul puisi","result":"isi puisi"}`;
+  } else {
+    userPrompt = `Buatkan 1 ucapan singkat hangat dan manja (1-2 kalimat) dari ${author}${topic ? ` tentang "${topic}"` : ""}. Format JSON: {"result":"isi ucapan tanpa tanda kutip berlebih"}`;
+  }
+
+  try {
+    const endpoint = DEEPSEEK_BASE_URL.endsWith("/v1")
+      ? `${DEEPSEEK_BASE_URL}/chat/completions`
+      : `${DEEPSEEK_BASE_URL}/chat/completions`;
+
+    const response = await fetch(endpoint, {
+      method: "POST",
+      headers: {
+        Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        model: DEEPSEEK_MODEL,
+        temperature: 0.85,
+        max_tokens: 550,
+        messages: [
+          { role: "system", content: systemPrompt },
+          { role: "user", content: userPrompt },
+        ],
+      }),
+    });
+
+    if (!response.ok) {
+      const errText = await response.text().catch(() => "");
+      return c.json(
+        {
+          ok: false,
+          error:
+            response.status === 401
+              ? `DeepSeek API menolak key (HTTP 401 Unauthorized) pada ${DEEPSEEK_BASE_URL}. Pastikan DEEPSEEK_API_KEY & DEEPSEEK_BASE_URL di .env sudah sesuai penyedia key.`
+              : `DeepSeek API error HTTP ${response.status}${errText ? `: ${errText.slice(0, 180)}` : ""}`,
+        },
+        502
+      );
+    }
+
+    const payload = (await response.json()) as {
+      model?: string;
+      choices?: Array<{ message?: { content?: string } }>;
+    };
+    const rawContent = payload.choices?.[0]?.message?.content?.trim() ?? "";
+    const cleaned = rawContent
+      .replace(/^```(?:json)?\s*/i, "")
+      .replace(/\s*```$/i, "")
+      .trim();
+
+    try {
+      const parsed = JSON.parse(cleaned) as {
+        question?: string;
+        subtitle?: string;
+        title?: string;
+        result?: string;
+      };
+      return c.json({
+        ok: true,
+        model: payload.model ?? DEEPSEEK_MODEL,
+        title: parsed.title,
+        subtitle: parsed.subtitle,
+        result: parsed.question ?? parsed.result ?? rawContent,
+      });
+    } catch {
+      return c.json({
+        ok: true,
+        model: payload.model ?? DEEPSEEK_MODEL,
+        result: rawContent,
+      });
+    }
+  } catch (err) {
+    return c.json(
+      {
+        ok: false,
+        error:
+          err instanceof Error
+            ? `Gagal menghubungi ${DEEPSEEK_BASE_URL}: ${err.message}`
+            : "Gagal menghubungi DeepSeek API.",
+      },
+      502
+    );
+  }
 });
 
 // Contoh route yang memanfaatkan createSupabaseContext dari @supabase/server
@@ -292,5 +435,5 @@ app.patch("/api/deep-talk/answers/:id", async (c) => {
 const port = Number(process.env.PORT ?? 8787);
 serve({ fetch: app.fetch, port }, (info) => {
   console.log(`Fathur & Maya API server running at http://127.0.0.1:${info.port}`);
-  console.log(`Supabase configured: ${Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)} | Secret key set: ${hasRealSecret}`);
+  console.log(`Supabase configured: ${Boolean(SUPABASE_URL && SUPABASE_PUBLISHABLE_KEY)} | Secret key set: ${hasRealSecret} | DeepSeek set: ${hasDeepSeekKey}`);
 });

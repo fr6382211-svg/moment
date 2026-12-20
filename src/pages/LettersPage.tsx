@@ -1,5 +1,6 @@
 import { FormEvent, useState } from "react";
 import { useArchive } from "../context/ArchiveContext";
+import { generateWithDeepSeek } from "../lib/aiApi";
 
 export function LettersPage() {
   const { data, openLetter, addLetter } = useArchive();
@@ -10,7 +11,29 @@ export function LettersPage() {
   const [bodyText, setBodyText] = useState("");
   const [signature, setSignature] = useState("");
   const [saving, setSaving] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
+
+  const handleAiLetter = async () => {
+    setAiLoading(true);
+    setFeedback("");
+    try {
+      const res = await generateWithDeepSeek({
+        mode: "letter",
+        author: sender,
+        topic: title.trim() || "kangen dan rasa syukur punya kamu",
+      });
+      if (res.ok && res.result) {
+        if (res.title && !title.trim()) setTitle(res.title);
+        setBodyText(res.result);
+        setFeedback(`Draf surat dibuat dengan DeepSeek (${res.model ?? "deepseek-chat"}).`);
+      } else {
+        setFeedback(res.error ?? "Gagal membuat draf surat.");
+      }
+    } finally {
+      setAiLoading(false);
+    }
+  };
 
   const now = new Date();
 
@@ -111,7 +134,14 @@ export function LettersPage() {
             placeholder={`Tanda tangan penutup (mis. yang selalu sayang kamuu, ${sender})`}
           />
           <div className="form-actions">
-            <span className="mono-label">Langsung masuk ke lembar korespondensi</span>
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={handleAiLetter}
+              disabled={aiLoading}
+            >
+              {aiLoading ? "Menulis dengan DeepSeek…" : "Bantu Tulis (DeepSeek)"}
+            </button>
             <button type="submit" className="btn-serif" disabled={saving}>
               {saving ? "Menyimpan…" : "Simpan Surat"}
             </button>

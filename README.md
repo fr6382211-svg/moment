@@ -17,6 +17,15 @@ Arsip digital elegan dan hangat untuk **Fathur & Maya** (sejak **02 Juni 2026 ·
 3. Jalankan isi file [`supabase/seed.sql`](supabase/seed.sql).
 4. Salin Secret Key asli dari **Settings → API Keys** ke file `.env` pada baris `SUPABASE_SECRET_KEY=...` (jangan pernah commit `.env` ke Git!).
 
+## Integrasi DeepSeek (Server-Side)
+API key DeepSeek disimpan **hanya** di sisi server (`.env`, tanpa prefix `VITE_`, tidak pernah dikirim ke browser atau di-commit ke Git):
+```env
+DEEPSEEK_API_KEY=your_deepseek_api_key_here
+DEEPSEEK_BASE_URL=https://api.deepseek.com
+DEEPSEEK_MODEL=deepseek-chat
+```
+Endpoint backend `POST /api/ai/generate` mendukung mode `deep-talk-question`, `deep-talk-reply`, `letter`, `wish`, dan `poem`.
+
 ## Menjalankan Secara Lokal
 ```bash
 npm install

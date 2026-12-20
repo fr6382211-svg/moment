@@ -1,5 +1,6 @@
 import { FormEvent, useMemo, useState } from "react";
 import { useArchive } from "../context/ArchiveContext";
+import { generateWithDeepSeek } from "../lib/aiApi";
 import type { DeepTalkCategory, DeepTalkQuestion } from "../types/archive";
 
 const CATEGORIES: { key: "semua" | DeepTalkCategory; label: string }[] = [
@@ -26,7 +27,28 @@ function QuestionCard({ q, index }: { q: DeepTalkQuestion; index: number }) {
   const [mood, setMood] = useState("Hangat");
   const [answer, setAnswer] = useState("");
   const [saving, setSaving] = useState(false);
+  const [drafting, setDrafting] = useState(false);
   const [msg, setMsg] = useState("");
+
+  const handleAiDraft = async () => {
+    setDrafting(true);
+    setMsg("");
+    try {
+      const res = await generateWithDeepSeek({
+        mode: "deep-talk-reply",
+        author,
+        question: q.question,
+      });
+      if (res.ok && res.result) {
+        setAnswer(res.result);
+        setMsg(`Draf dibuat dengan DeepSeek (${res.model ?? "deepseek-chat"}) — silakan edit biar makin dari hati.`);
+      } else {
+        setMsg(res.error ?? "Gagal membuat draf dari DeepSeek.");
+      }
+    } finally {
+      setDrafting(false);
+    }
+  };
 
   const answers = useMemo(
     () => data.deepTalkAnswers.filter((a) => a.question_id === q.id),
@@ -108,7 +130,14 @@ function QuestionCard({ q, index }: { q: DeepTalkQuestion; index: number }) {
             required
           />
           <div className="form-actions">
-            <span className="mono-label">Tersimpan langsung untuk kita berdua</span>
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={handleAiDraft}
+              disabled={drafting}
+            >
+              {drafting ? "Menyusun dengan DeepSeek…" : "Bantu Susun (DeepSeek)"}
+            </button>
             <button type="submit" className="btn-serif" disabled={saving}>
               {saving ? "Menyimpan…" : "Simpan Jawaban"}
             </button>
@@ -154,6 +183,30 @@ export function DeepTalkPage() {
   const [newPrompt, setNewPrompt] = useState("");
   const [newBy, setNewBy] = useState("Fathur");
   const [adding, setAdding] = useState(false);
+  const [aiLoading, setAiLoading] = useState(false);
+  const [aiNote, setAiNote] = useState("");
+
+  const handleGenerateQuestion = async () => {
+    setAiLoading(true);
+    setAiNote("");
+    try {
+      const res = await generateWithDeepSeek({
+        mode: "deep-talk-question",
+        category: newCat,
+        author: newBy,
+        topic: newQ.trim() || undefined,
+      });
+      if (res.ok && res.result) {
+        setNewQ(res.result);
+        if (res.subtitle) setNewPrompt(res.subtitle);
+        setAiNote(`Dibuat dengan DeepSeek (${res.model ?? "deepseek-chat"}) — cek & simpan kalau sudah pas.`);
+      } else {
+        setAiNote(res.error ?? "Gagal membuat pertanyaan dari DeepSeek.");
+      }
+    } finally {
+      setAiLoading(false);
+    }
+  };
 
   const list =
     cat === "semua"
@@ -257,11 +310,19 @@ export function DeepTalkPage() {
             placeholder="Catatan kecil manis di bawah pertanyaan (opsional)"
           />
           <div className="form-actions">
-            <span className="mono-label">Bisa langsung dijawab Maya atau Fathur</span>
+            <button
+              type="button"
+              className="btn-ghost"
+              onClick={handleGenerateQuestion}
+              disabled={aiLoading}
+            >
+              {aiLoading ? "Membuat dengan DeepSeek…" : "Buat Pertanyaan (DeepSeek)"}
+            </button>
             <button type="submit" className="btn-serif" disabled={adding}>
               {adding ? "Menyimpan…" : "Tambahkan"}
             </button>
           </div>
+          {aiNote && <p className="form-feedback">{aiNote}</p>}
         </form>
       )}
 

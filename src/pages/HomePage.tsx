@@ -1,6 +1,7 @@
 import { FormEvent, useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { useArchive } from "../context/ArchiveContext";
+import { generateWithDeepSeek } from "../lib/aiApi";
 
 function useDuration(originIso: string) {
   const [d, setD] = useState({ y: "00", mo: "00", da: "00", h: "00", mi: "00", s: "00" });
@@ -44,7 +45,28 @@ export function HomePage() {
   const [wishLabel, setWishLabel] = useState("Catatan Manja");
   const [wishMsg, setWishMsg] = useState("");
   const [wishSaving, setWishSaving] = useState(false);
+  const [wishAiLoading, setWishAiLoading] = useState(false);
   const [wishNote, setWishNote] = useState("");
+
+  const handleAiWish = async () => {
+    setWishAiLoading(true);
+    setWishNote("");
+    try {
+      const res = await generateWithDeepSeek({
+        mode: "wish",
+        author: wishAuthor.trim() || "Fathur",
+        topic: wishLabel.trim() || "pelukan hangat dari jauh",
+      });
+      if (res.ok && res.result) {
+        setWishMsg(res.result);
+        setWishNote(`Draf ucapan dibuat dengan DeepSeek (${res.model ?? "deepseek-chat"}).`);
+      } else {
+        setWishNote(res.error ?? "Gagal menyusun ucapan.");
+      }
+    } finally {
+      setWishAiLoading(false);
+    }
+  };
 
   useEffect(() => {
     const obs = new IntersectionObserver(
@@ -244,7 +266,14 @@ export function HomePage() {
               required
             />
             <div className="form-actions">
-              <span className="mono-label">Tersimpan rapi untuk kita berdua</span>
+              <button
+                type="button"
+                className="btn-ghost"
+                onClick={handleAiWish}
+                disabled={wishAiLoading}
+              >
+                {wishAiLoading ? "Menyusun dengan DeepSeek…" : "Bantu Susun (DeepSeek)"}
+              </button>
               <button type="submit" className="btn-serif" disabled={wishSaving}>
                 {wishSaving ? "Menyimpan…" : "Simpan Ucapan"}
               </button>
