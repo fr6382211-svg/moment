@@ -1,0 +1,85 @@
+{
+  "meta": {
+    "name": "Fathur & Maya — Warm Editorial Scrapbook",
+    "version": "1.0.0",
+    "description": "Design tokens untuk website kenangan pribadi Fathur & Maya"
+  },
+  "colors": {
+    "light": {
+      "themeName": "Kertas Hangat",
+      "bgPrimary": "#FAF7F2",
+      "bgSecondary": "#F3ECE2",
+      "surface": "#FFFFFF",
+      "surfaceElevated": "#FFFDF9",
+      "textPrimary": "#2B2420",
+      "textSecondary": "#6E6259",
+      "textMuted": "#998B80",
+      "accentPrimary": "#C87D6B",
+      "accentHover": "#B26856",
+      "accentSoft": "#F4E3DC",
+      "accentSage": "#7D8E7A",
+      "accentSageSoft": "#E7EFE6",
+      "accentGold": "#C79C5E",
+      "border": "#E6DDD2",
+      "shadowColor": "rgba(43, 36, 32, 0.08)"
+    },
+    "dark": {
+      "themeName": "Malam Berdua",
+      "bgPrimary": "#161210",
+      "bgSecondary": "#1E1916",
+      "surface": "#26201C",
+      "surfaceElevated": "#2E2722",
+      "textPrimary": "#F4ECE4",
+      "textSecondary": "#A99B8E",
+      "textMuted": "#7A6D63",
+      "accentPrimary": "#D8B384",
+      "accentHover": "#E4C59D",
+      "accentSoft": "#332922",
+      "accentSage": "#8FA68B",
+      "accentSageSoft": "#242E23",
+      "accentGold": "#E0B97F",
+      "border": "#382F29",
+      "shadowColor": "rgba(0, 0, 0, 0.4)"
+    }
+  },
+  "typography": {
+    "fontFamily": {
+      "display": "'Cormorant Garamond', Georgia, serif",
+      "sans": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+      "handwriting": "'Caveat', cursive",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "scale": {
+      "hero": "clamp(2.75rem, 6vw, 4.75rem)",
+      "h2": "clamp(2rem, 4vw, 3rem)",
+      "h3": "1.35rem",
+      "body": "1rem",
+      "small": "0.875rem",
+      "captionHandwriting": "1.3rem",
+      "meta": "0.75rem"
+    }
+  },
+  "radius": {
+    "sm": "8px",
+    "md": "14px",
+    "lg": "22px",
+    "polaroid": "4px",
+    "pill": "9999px"
+  },
+  "shadows": {
+    "polaroid": "0 10px 28px -8px rgba(43, 36, 32, 0.14), 0 2px 6px rgba(43, 36, 32, 0.06)",
+    "card": "0 8px 24px -10px rgba(43, 36, 32, 0.09)",
+    "modal": "0 24px 60px -16px rgba(22, 18, 16, 0.35)"
+  },
+  "motion": {
+    "easeEditorial": [
+      0.22,
+      1,
+      0.36,
+      1
+    ],
+    "durationFast": 0.25,
+    "durationNormal": 0.55,
+    "durationSlow": 0.85
+  }
+}

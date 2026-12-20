@@ -1,0 +1,96 @@
+[
+  {
+    "id": "surat-01",
+    "type": "open-when",
+    "title": "Buka saat hatiku hangat membaca pesanmu",
+    "subtitle": "Untuk bubie, tentang pesan berbintang 2 Agustus pukul 00:03",
+    "from": "Fathur",
+    "to": "Maya",
+    "writtenDate": "2026-12-20",
+    "content": [
+      "Bubeiiii, kamu mungkin tidak pernah tahu seberapa lebar senyumku dan seberapa hangat dadaku setiap kali aku membaca pesanmu malam 2 Agustus pukul 00:03 itu.",
+      "Saat kamu bilang kamu merasa disayang, bilang terima kasih karena aku selalu menunggu baik saat kamu on maupun off, dan ikut cemas saat aku pusing dan mual—rasanya seperti ada pelukan paling lembut yang langsung menenangkan seluruh lelahku.",
+      "Aku tidak akan pernah bosan mendengarnya, sayang. Justru membaca betapa tulusnya hatimu membuatku semakin yakin: dari 197.859 pesan di WhatsApp, 8.140 pesan di Telegram, dan 2.719 pesan di Instagram, pesan malam itu adalah salah satu harta paling berharga yang kumiliki."
+    ],
+    "closingNote": "Selalu bahagia dan terharu punya kamu, Fathur",
+    "accentColor": "terracotta"
+  },
+  {
+    "id": "surat-02",
+    "type": "open-when",
+    "title": "Buka saat kita sedang salah paham & kamu menangis",
+    "subtitle": "Permintaan maaf tulus untuk hari ketika kita tidak saling memahami",
+    "from": "Fathur",
+    "to": "Maya",
+    "writtenDate": "2026-12-20",
+    "content": [
+      "Sayangku, aku masih ingat pagi itu—pukul 10:25—saat air matamu jatuh karena aku dan kita sempat gagal saling memahami.",
+      "Maafkan aku karena terlalu cepat mengira tanpa benar-benar tahu bahwa kamu sedang tidak punya kuota. Aku tidak pernah ingin menjadi alasan di balik sesaknya dadamu atau basahnya pipimu.",
+      "Dari 208.718 pesan yang kita kirim bersama, aku belajar satu hal penting: cinta bukan berarti tidak pernah salah paham, tapi selalu mau duduk tenang, mendengar alasanmu sampai selesai, meminta maaf dengan jujur, dan memilih memperbaiki daripada melepaskan."
+    ],
+    "closingNote": "Maaf dan selalu belajar lebih lembut untukmu, Fathur",
+    "accentColor": "sage"
+  },
+  {
+    "id": "surat-03",
+    "type": "open-when",
+    "title": "Buka saat salah satu dari kita lagi ngambek",
+    "subtitle": "Pengingat lucu dari malam ditinggal bobo & bujukanmu yang bikin luluh",
+    "from": "Fathur",
+    "to": "Maya",
+    "writtenDate": "2026-12-20",
+    "content": [
+      "Bubie, ingat nggak malam 28 Juli pas aku kirim stiker *betmut* dan bangun jam 03:44 pagi gara-gara ditinggal bobo tanpa ucapan good night? Atau waktu aku jawab singkat 'ngga' lalu kamu panik ingetin pakai jaket dan kirim stiker nangis?",
+      "Kalau nanti salah satu dari kita mulai bete atau diam singkat lagi, jangan lupa buka lagi dua tangkapan layar itu ya—biar kita sadar betapa menggemaskannya alasan di balik ngambek kita: sebenarnya cuma pengin dicari, disapa, dan dipeluk oleh orang yang sama."
+    ],
+    "closingNote": "Janji nggak lupa ucapin good night lagi, Fathur",
+    "accentColor": "terracotta"
+  },
+  {
+    "id": "surat-05",
+    "type": "open-when",
+    "title": "Happy 21st Birthday, Bubbeiiii!",
+    "subtitle": "Pesan tepat pukul 00:00 · 30 Juni 2026",
+    "from": "Fathur",
+    "to": "Maya",
+    "writtenDate": "2026-06-30",
+    "content": [
+      "Happy 21st birthday, bubbeiiii!",
+      "Welcome to chapter 21, my love. Di usiamu yang baru ini—tepat lima hari setelah 'tintakuuuu' hadir di WhatsApp-ku—I just want to remind you how incredibly lucky I am to know you.",
+      "May this year bring you endless joy, success, and everything your heart desires. Apa pun impian dan perjalanan kamu ke depannya, please remember that I'll always be right here by your side. Supporting you, cheering for you, and loving you endlessly.",
+      "Have the best birthday ever, cayanggg. I love you to the moon and back!"
+    ],
+    "closingNote": "Always right here by your side, Fathur",
+    "accentColor": "terracotta"
+  },
+  {
+    "id": "surat-04",
+    "type": "time-capsule",
+    "title": "Kapsul Waktu — Ulang Tahun ke-19 Fathur",
+    "subtitle": "Terkunci hingga 12 April 2027",
+    "from": "Fathur",
+    "to": "Maya",
+    "writtenDate": "2026-12-20",
+    "unlockDate": "2027-04-12",
+    "content": [
+      "Bubie, si 'berondong 18 tahun' dari @chatbot kini resmi naik usia ke-19. Kira-kira sampai hari ini kita sudah sampai di berapa ratus ribu pesan ya?"
+    ],
+    "closingNote": "Dari Fathur, 12 April 2027",
+    "accentColor": "gold"
+  },
+  {
+    "id": "surat-06",
+    "type": "time-capsule",
+    "title": "Kapsul Waktu — Genap Setahun Sejak @chatbot",
+    "subtitle": "Terkunci hingga 2 Juni 2027 pukul 18:55",
+    "from": "Fathur",
+    "to": "Maya",
+    "writtenDate": "2026-12-20",
+    "unlockDate": "2027-06-02",
+    "content": [
+      "Selamat genap satu tahun sejak 'co' dan 'cewe' malam 2 Juni 2026, cayanggg. Dari 8.140 pesan Telegram, 197.859 pesan WhatsApp, dan 2.719 pesan Instagram, semoga kita tetap terus saling bercerita tanpa pernah bosan."
+    ],
+    "closingNote": "I love you to the moon and back, Fathur",
+    "accentColor": "gold"
+  }
+]

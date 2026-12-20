@@ -1,0 +1,765 @@
+﻿[
+    {
+        "id":  "potret-001",
+        "src":  "/images/koleksi/agustus-22-01.jpg",
+        "caption":  "Potret Agustus #01",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-002",
+        "src":  "/images/koleksi/agustus-22-02.jpg",
+        "caption":  "Potret Agustus #02",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-003",
+        "src":  "/images/koleksi/agustus-22-03.jpg",
+        "caption":  "Potret Agustus #03",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-004",
+        "src":  "/images/koleksi/agustus-22-04.jpg",
+        "caption":  "Potret Agustus #04",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-005",
+        "src":  "/images/koleksi/agustus-22-05.jpg",
+        "caption":  "Potret Agustus #05",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-006",
+        "src":  "/images/koleksi/agustus-22-06.jpg",
+        "caption":  "Potret Agustus #06",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-007",
+        "src":  "/images/koleksi/agustus-22-07.jpg",
+        "caption":  "Potret Agustus #07",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-008",
+        "src":  "/images/koleksi/agustus-22-08.jpg",
+        "caption":  "Potret Agustus #08",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-009",
+        "src":  "/images/koleksi/agustus-22-09.jpg",
+        "caption":  "Potret Agustus #09",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-010",
+        "src":  "/images/koleksi/agustus-22-10.jpg",
+        "caption":  "Potret Agustus #10",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-011",
+        "src":  "/images/koleksi/agustus-22-11.jpg",
+        "caption":  "Potret Agustus #11",
+        "date":  "2026-08-22",
+        "category":  "agustus"
+    },
+    {
+        "id":  "potret-012",
+        "src":  "/images/koleksi/desember-20-01.jpg",
+        "caption":  "Momen Desember #01",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-013",
+        "src":  "/images/koleksi/desember-20-02.jpg",
+        "caption":  "Momen Desember #02",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-014",
+        "src":  "/images/koleksi/desember-20-03.jpg",
+        "caption":  "Momen Desember #03",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-015",
+        "src":  "/images/koleksi/desember-20-04.jpg",
+        "caption":  "Momen Desember #04",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-016",
+        "src":  "/images/koleksi/desember-20-05.jpg",
+        "caption":  "Momen Desember #05",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-017",
+        "src":  "/images/koleksi/desember-20-06.jpg",
+        "caption":  "Momen Desember #06",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-018",
+        "src":  "/images/koleksi/desember-20-07.jpg",
+        "caption":  "Momen Desember #07",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-019",
+        "src":  "/images/koleksi/desember-20-08.jpg",
+        "caption":  "Momen Desember #08",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-020",
+        "src":  "/images/koleksi/desember-20-09.jpg",
+        "caption":  "Momen Desember #09",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-021",
+        "src":  "/images/koleksi/desember-20-10.jpg",
+        "caption":  "Momen Desember #10",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-022",
+        "src":  "/images/koleksi/desember-20-11.jpg",
+        "caption":  "Momen Desember #11",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-023",
+        "src":  "/images/koleksi/desember-20-12.jpg",
+        "caption":  "Momen Desember #12",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-024",
+        "src":  "/images/koleksi/desember-20-13.jpg",
+        "caption":  "Momen Desember #13",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-025",
+        "src":  "/images/koleksi/desember-20-14.jpg",
+        "caption":  "Momen Desember #14",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-026",
+        "src":  "/images/koleksi/desember-20-15.jpg",
+        "caption":  "Momen Desember #15",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-027",
+        "src":  "/images/koleksi/desember-20-16.jpg",
+        "caption":  "Momen Desember #16",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-028",
+        "src":  "/images/koleksi/desember-20-17.jpg",
+        "caption":  "Momen Desember #17",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-029",
+        "src":  "/images/koleksi/desember-20-18.jpg",
+        "caption":  "Momen Desember #18",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-030",
+        "src":  "/images/koleksi/desember-20-19.jpg",
+        "caption":  "Momen Desember #19",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-031",
+        "src":  "/images/koleksi/desember-20-20.jpg",
+        "caption":  "Momen Desember #20",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-032",
+        "src":  "/images/koleksi/desember-20-21.jpg",
+        "caption":  "Momen Desember #21",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-033",
+        "src":  "/images/koleksi/desember-20-22.jpg",
+        "caption":  "Momen Desember #22",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-034",
+        "src":  "/images/koleksi/desember-20-23.jpg",
+        "caption":  "Momen Desember #23",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-035",
+        "src":  "/images/koleksi/desember-20-24.jpg",
+        "caption":  "Momen Desember #24",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-036",
+        "src":  "/images/koleksi/desember-20-25.jpg",
+        "caption":  "Momen Desember #25",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-037",
+        "src":  "/images/koleksi/desember-20-26.jpg",
+        "caption":  "Momen Desember #26",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-038",
+        "src":  "/images/koleksi/desember-20-27.jpg",
+        "caption":  "Momen Desember #27",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-039",
+        "src":  "/images/koleksi/desember-20-28.jpg",
+        "caption":  "Momen Desember #28",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-040",
+        "src":  "/images/koleksi/desember-20-29.jpg",
+        "caption":  "Momen Desember #29",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-041",
+        "src":  "/images/koleksi/desember-20-30.jpg",
+        "caption":  "Momen Desember #30",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-042",
+        "src":  "/images/koleksi/desember-20-31.jpg",
+        "caption":  "Momen Desember #31",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-043",
+        "src":  "/images/koleksi/desember-20-32.jpg",
+        "caption":  "Momen Desember #32",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-044",
+        "src":  "/images/koleksi/desember-20-33.jpg",
+        "caption":  "Momen Desember #33",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-045",
+        "src":  "/images/koleksi/desember-20-34.jpg",
+        "caption":  "Momen Desember #34",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-046",
+        "src":  "/images/koleksi/desember-20-35.jpg",
+        "caption":  "Momen Desember #35",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-047",
+        "src":  "/images/koleksi/desember-20-36.jpg",
+        "caption":  "Momen Desember #36",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-048",
+        "src":  "/images/koleksi/desember-20-37.jpg",
+        "caption":  "Momen Desember #37",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-049",
+        "src":  "/images/koleksi/desember-20-38.jpg",
+        "caption":  "Momen Desember #38",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-050",
+        "src":  "/images/koleksi/desember-20-39.jpg",
+        "caption":  "Momen Desember #39",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-051",
+        "src":  "/images/koleksi/desember-20-40.jpg",
+        "caption":  "Momen Desember #40",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-052",
+        "src":  "/images/koleksi/desember-20-41.jpg",
+        "caption":  "Momen Desember #41",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-053",
+        "src":  "/images/koleksi/desember-20-42.jpg",
+        "caption":  "Momen Desember #42",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-054",
+        "src":  "/images/koleksi/desember-20-43.jpg",
+        "caption":  "Momen Desember #43",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-055",
+        "src":  "/images/koleksi/desember-20-44.jpg",
+        "caption":  "Momen Desember #44",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-056",
+        "src":  "/images/koleksi/desember-20-45.jpg",
+        "caption":  "Momen Desember #45",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-057",
+        "src":  "/images/koleksi/desember-20-46.jpg",
+        "caption":  "Momen Desember #46",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-058",
+        "src":  "/images/koleksi/desember-20-47.jpg",
+        "caption":  "Momen Desember #47",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-059",
+        "src":  "/images/koleksi/desember-20-48.jpg",
+        "caption":  "Momen Desember #48",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-060",
+        "src":  "/images/koleksi/desember-20-49.jpg",
+        "caption":  "Momen Desember #49",
+        "date":  "2026-12-20",
+        "category":  "desember"
+    },
+    {
+        "id":  "potret-061",
+        "src":  "/images/koleksi/pilihan-kita-01.jpg",
+        "caption":  "Pilihan Kita #01",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-062",
+        "src":  "/images/koleksi/pilihan-kita-02.jpg",
+        "caption":  "Pilihan Kita #02",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-063",
+        "src":  "/images/koleksi/pilihan-kita-03.jpg",
+        "caption":  "Pilihan Kita #03",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-064",
+        "src":  "/images/koleksi/pilihan-kita-04.jpg",
+        "caption":  "Pilihan Kita #04",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-065",
+        "src":  "/images/koleksi/pilihan-kita-05.jpg",
+        "caption":  "Pilihan Kita #05",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-066",
+        "src":  "/images/koleksi/pilihan-kita-06.jpg",
+        "caption":  "Pilihan Kita #06",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-067",
+        "src":  "/images/koleksi/pilihan-kita-07.jpg",
+        "caption":  "Pilihan Kita #07",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-068",
+        "src":  "/images/koleksi/pilihan-kita-08.jpg",
+        "caption":  "Pilihan Kita #08",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-069",
+        "src":  "/images/koleksi/pilihan-kita-09.jpg",
+        "caption":  "Pilihan Kita #09",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-070",
+        "src":  "/images/koleksi/pilihan-kita-10.jpg",
+        "caption":  "Pilihan Kita #10",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-071",
+        "src":  "/images/koleksi/pilihan-kita-11.jpg",
+        "caption":  "Pilihan Kita #11",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-072",
+        "src":  "/images/koleksi/pilihan-kita-12.jpg",
+        "caption":  "Pilihan Kita #12",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-073",
+        "src":  "/images/koleksi/pilihan-kita-13.jpg",
+        "caption":  "Pilihan Kita #13",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-074",
+        "src":  "/images/koleksi/pilihan-kita-14.jpg",
+        "caption":  "Pilihan Kita #14",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-075",
+        "src":  "/images/koleksi/pilihan-kita-15.jpg",
+        "caption":  "Pilihan Kita #15",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-076",
+        "src":  "/images/koleksi/pilihan-kita-16.jpg",
+        "caption":  "Pilihan Kita #16",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-077",
+        "src":  "/images/koleksi/pilihan-kita-17.jpg",
+        "caption":  "Pilihan Kita #17",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-078",
+        "src":  "/images/koleksi/pilihan-kita-18.jpg",
+        "caption":  "Pilihan Kita #18",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-079",
+        "src":  "/images/koleksi/pilihan-kita-19.jpg",
+        "caption":  "Pilihan Kita #19",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-080",
+        "src":  "/images/koleksi/pilihan-kita-20.jpg",
+        "caption":  "Pilihan Kita #20",
+        "date":  "2026-12-20",
+        "category":  "pilihan"
+    },
+    {
+        "id":  "potret-081",
+        "src":  "/images/koleksi/september-06-01.jpg",
+        "caption":  "Potret September #01",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-082",
+        "src":  "/images/koleksi/september-06-02.jpg",
+        "caption":  "Potret September #02",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-083",
+        "src":  "/images/koleksi/september-06-03.jpg",
+        "caption":  "Potret September #03",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-084",
+        "src":  "/images/koleksi/september-06-04.jpg",
+        "caption":  "Potret September #04",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-085",
+        "src":  "/images/koleksi/september-06-05.jpg",
+        "caption":  "Potret September #05",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-086",
+        "src":  "/images/koleksi/september-06-06.jpg",
+        "caption":  "Potret September #06",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-087",
+        "src":  "/images/koleksi/september-06-07.jpg",
+        "caption":  "Potret September #07",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-088",
+        "src":  "/images/koleksi/september-06-08.jpg",
+        "caption":  "Potret September #08",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-089",
+        "src":  "/images/koleksi/september-06-09.jpg",
+        "caption":  "Potret September #09",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-090",
+        "src":  "/images/koleksi/september-06-10.jpg",
+        "caption":  "Potret September #10",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-091",
+        "src":  "/images/koleksi/september-06-11.jpg",
+        "caption":  "Potret September #11",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-092",
+        "src":  "/images/koleksi/september-06-12.jpg",
+        "caption":  "Potret September #12",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-093",
+        "src":  "/images/koleksi/september-06-13.jpg",
+        "caption":  "Potret September #13",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-094",
+        "src":  "/images/koleksi/september-06-14.jpg",
+        "caption":  "Potret September #14",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-095",
+        "src":  "/images/koleksi/september-06-15.jpg",
+        "caption":  "Potret September #15",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-096",
+        "src":  "/images/koleksi/september-06-16.jpg",
+        "caption":  "Potret September #16",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-097",
+        "src":  "/images/koleksi/september-06-17.jpg",
+        "caption":  "Potret September #17",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-098",
+        "src":  "/images/koleksi/september-06-18.jpg",
+        "caption":  "Potret September #18",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-099",
+        "src":  "/images/koleksi/september-06-19.jpg",
+        "caption":  "Potret September #19",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-100",
+        "src":  "/images/koleksi/september-06-20.jpg",
+        "caption":  "Potret September #20",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-101",
+        "src":  "/images/koleksi/september-06-21.jpg",
+        "caption":  "Potret September #21",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-102",
+        "src":  "/images/koleksi/september-06-22.jpg",
+        "caption":  "Potret September #22",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-103",
+        "src":  "/images/koleksi/september-06-23.jpg",
+        "caption":  "Potret September #23",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-104",
+        "src":  "/images/koleksi/september-06-24.jpg",
+        "caption":  "Potret September #24",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-105",
+        "src":  "/images/koleksi/september-06-25.jpg",
+        "caption":  "Potret September #25",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-106",
+        "src":  "/images/koleksi/september-06-26.jpg",
+        "caption":  "Potret September #26",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-107",
+        "src":  "/images/koleksi/september-06-27.jpg",
+        "caption":  "Potret September #27",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-108",
+        "src":  "/images/koleksi/september-06-28.jpg",
+        "caption":  "Potret September #28",
+        "date":  "2026-09-06",
+        "category":  "september"
+    },
+    {
+        "id":  "potret-109",
+        "src":  "/images/koleksi/september-06-29.jpg",
+        "caption":  "Potret September #29",
+        "date":  "2026-09-06",
+        "category":  "september"
+    }
+]

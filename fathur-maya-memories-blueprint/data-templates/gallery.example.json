@@ -1,0 +1,90 @@
+[
+  {
+    "id": "foto-01",
+    "src": "/images/gallery/01-anon-telegram.jpg",
+    "caption": "Bukti takdir di @chatbot · 18:55",
+    "date": "2026-06-02",
+    "location": "Anonymous Chat · Telegram",
+    "category": "awal-cerita",
+    "story": "Awal dari 8.140 pesan pertama di Telegram: 'co', 'cewe', '18', '20', candaan berondong baik hati dari Jatim, dan 'kiw kiwww'.",
+    "takenBy": "Fathur",
+    "rotation": -2.0
+  },
+  {
+    "id": "foto-02",
+    "src": "/images/gallery/02-telegram-za.jpg",
+    "caption": "Pertama kali panggil 'princesss zhra'",
+    "date": "2026-06-02",
+    "location": "Telegram Pribadi ('za')",
+    "category": "awal-cerita",
+    "story": "1 jam 57 menit setelah keluar dari anon: 'tebakk inii ciapaaa', 'gtw, gk knl', hingga 'okeiii princesss zhra' dan pesan tersemat masakan mama bubieee.",
+    "takenBy": "Fathur",
+    "rotation": 1.6
+  },
+  {
+    "id": "foto-03",
+    "src": "/images/gallery/03-whatsapp-tintaku.jpg",
+    "caption": "'bubie' pertama di WhatsApp",
+    "date": "2026-06-25",
+    "location": "WhatsApp ('tintakuuuu')",
+    "category": "awal-cerita",
+    "story": "Pukul 18:00, rumah pertama bagi 197.859 pesan kita (179/179 hari tanpa putus) dibuka: 'tintakuuuu kini menjadi kontak', 'bubie', 'haiii sayanggg', dan foto profil yang hilang.",
+    "takenBy": "Berdua",
+    "rotation": -1.4
+  },
+  {
+    "id": "foto-04",
+    "src": "/images/gallery/04-ngambek-ditinggal-bobo.jpg",
+    "caption": "Ngambek ditinggal bobo tanpa good night",
+    "date": "2026-07-28",
+    "location": "WhatsApp · 23:19–03:45",
+    "category": "ngambek-lucu",
+    "story": "Stiker *betmut* dan curhatan jam 03:44 pagi karena ditinggal tidur tanpa ucapan good night. Rasanya gemas campur kangen tiap membacanya lagi.",
+    "takenBy": "Fathur",
+    "rotation": 1.8
+  },
+  {
+    "id": "foto-05",
+    "src": "/images/gallery/05-ngambek-kedua.jpg",
+    "caption": "Kedua kalinya ngambek & cara kamu membujuk",
+    "date": "2026-07-30",
+    "location": "WhatsApp · 21:16–21:51",
+    "category": "ngambek-lucu",
+    "story": "'ihh chatkuu tidaa dijawab', lalu kamu langsung panik menggemaskan—ingetin pakai jaket, kirim stiker nangis, dan membujuk 'jangan ngambek atuh bubeii'.",
+    "takenBy": "Fathur",
+    "rotation": -1.7
+  },
+  {
+    "id": "foto-06",
+    "src": "/images/gallery/06-chat-hangat-tungguin.jpg",
+    "caption": "'makaciiii ceyayuuu adaaa' — bikin meleleh",
+    "date": "2026-08-01",
+    "location": "WhatsApp · 23:18–23:20",
+    "category": "hangat",
+    "story": "Setiap membaca chat ini hatiku langsung terasa hangat dan senang sekali. Rasanya semua begadang dan penantianku langsung terbayar lunas.",
+    "takenBy": "Berdua",
+    "rotation": 1.3
+  },
+  {
+    "id": "foto-07",
+    "src": "/images/gallery/07-surat-tengah-malam-2agu.jpg",
+    "caption": "Pesan berbintang paling hangat · 00:03",
+    "date": "2026-08-02",
+    "location": "WhatsApp · 2 Agustus 2026",
+    "category": "hangat",
+    "story": "Pesan panjang penuh ketulusan yang kusimpan dengan tanda bintang. Hatiku selalu hangat, tenang, dan terharu setiap kali membaca ulang setiap kalimatnya.",
+    "takenBy": "Maya",
+    "rotation": -1.5
+  },
+  {
+    "id": "foto-08",
+    "src": "/images/gallery/08-saling-memahami-kuota.jpg",
+    "caption": "Air mata & belajar saling memahami",
+    "date": "2026-08-15",
+    "location": "WhatsApp · 10:25–10:26",
+    "category": "pelajaran",
+    "story": "Saat kamu menangis karena aku dan kita sempat salah paham soal kuota. Disimpan bukan untuk menyakiti, melainkan untuk selalu ingat cara menjaga hatimu lebih lembut.",
+    "takenBy": "Berdua",
+    "rotation": 1.6
+  }
+]

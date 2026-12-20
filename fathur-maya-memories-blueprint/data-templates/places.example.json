@@ -1,0 +1,41 @@
+[
+  {
+    "id": "tempat-01",
+    "name": "Tasikmalaya",
+    "city": "Jawa Barat",
+    "coordinates": [
+      -7.3274,
+      108.2207
+    ],
+    "visitedDate": "2026-06-02",
+    "shortMemory": "Salah satu kota yang menyimpan jejak langkahmu. Berjarak 22,2 km dari Kawali dan 426,8 km garis lurus menuju Tuban—namun tak pernah terasa jauh ketika kita terus saling menyapa.",
+    "image": "/images/places/02-telegram-za.jpg",
+    "tag": "Jawa Barat"
+  },
+  {
+    "id": "tempat-02",
+    "name": "Kawali, Ciamis",
+    "city": "Kabupaten Ciamis, Jawa Barat",
+    "coordinates": [
+      -7.1859,
+      108.3627
+    ],
+    "visitedDate": "2026-06-25",
+    "shortMemory": "Hanya 22,2 km dari Tasikmalaya dan terbentang 409,8 km dari Tuban. Di antara jarak ratusan kilometer ini, 208.718 pesan kita selalu berhasil membuat dua kota terasa berada di satu ruangan yang sama.",
+    "image": "/images/places/03-whatsapp-tintaku.jpg",
+    "tag": "Ciamis"
+  },
+  {
+    "id": "tempat-03",
+    "name": "Tuban",
+    "city": "Jawa Timur",
+    "coordinates": [
+      -6.8976,
+      112.0649
+    ],
+    "visitedDate": "2026-06-02",
+    "shortMemory": "Titik asal pesan \"aku dari jatim\" pada malam 2 Juni 2026 pukul 18:56 di @chatbot. 409,8 km dari Kawali dan 426,8 km dari Tasikmalaya—tempat seseorang selalu menunggumu tanpa pernah putus.",
+    "image": "/images/places/01-anon-telegram.jpg",
+    "tag": "Jawa Timur"
+  }
+]

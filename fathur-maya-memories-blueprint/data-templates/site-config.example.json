@@ -1,0 +1,78 @@
+{
+  "_panduan": "Statistik asli 3 platform: WhatsApp (197.859: m/Fathur 125.427 + tintakuuuu/Maya 72.432, 179/179 hari tanpa putus) + Telegram (8.140) + Instagram (2.719: THURRRRRR 1.800 + Maya Azahra 919) = 208.718 pesan total.",
+  "coupleNames": {
+    "partnerOne": "Fathur",
+    "partnerOneWaName": "m",
+    "partnerOneIgHandle": "THURRRRRR",
+    "partnerTwo": "Maya",
+    "partnerTwoFullName": "Maya Azahra",
+    "partnerTwoWaName": "tintakuuuu",
+    "partnerTwoNicknames": ["zhra", "za", "bubie", "bubbeiiii", "cayanggg", "tintakuuuu", "loveee"],
+    "displayTitle": "Fathur & Maya"
+  },
+  "anniversaryDate": "2026-06-02T18:55:00+07:00",
+  "chatStats": {
+    "totalAllPlatforms": 208718,
+    "telegramStartDate": "2026-06-02",
+    "telegramEndDate": "2026-06-25",
+    "telegramMessages": 8140,
+    "whatsapp": {
+      "startDate": "2026-06-25",
+      "endDate": "2026-12-20",
+      "totalMessages": 197859,
+      "partnerOneLabel": "m",
+      "partnerOneMessages": 125427,
+      "partnerOnePercent": 63.4,
+      "partnerTwoLabel": "tintakuuuu",
+      "partnerTwoMessages": 72432,
+      "partnerTwoPercent": 36.6,
+      "activeDays": 179,
+      "totalDays": 179,
+      "avgPerDay": 1105.4,
+      "peakDate": "2026-09-05",
+      "peakMessages": 2262,
+      "mediaCount": 15676,
+      "editedCount": 897,
+      "deletedCount": 311
+    },
+    "instagram": {
+      "startDate": "2026-07-06",
+      "endDate": "2026-12-20",
+      "totalMessages": 2719,
+      "partnerOneMessages": 1800,
+      "partnerOnePercent": 66.2,
+      "partnerTwoMessages": 919,
+      "partnerTwoPercent": 33.8,
+      "activeDays": 90,
+      "avgPerActiveDay": 30.2,
+      "peakDate": "2026-12-18",
+      "peakMessages": 216,
+      "photos": 50,
+      "videos": 1,
+      "shares": 41
+    }
+  },
+  "birthdays": {
+    "partnerOne": "04-12",
+    "partnerTwo": "06-30"
+  },
+  "specialDates": [
+    { "date": "2026-06-02", "time": "18:55", "label": "Sapaan Pertama di Anonymous Chat (@chatbot)" },
+    { "date": "2026-06-02", "time": "20:52", "label": "Pindah ke Akun Telegram ('za' & 'fathurr')" },
+    { "date": "2026-06-25", "time": "18:00", "label": "Pindah ke WhatsApp ('tintakuuuu')" },
+    { "date": "2026-06-30", "time": "00:00", "label": "Chapter 21 — Ulang Tahun ke-21 Maya" },
+    { "date": "2026-07-28", "time": "03:44", "label": "Malam Ngambek Ditinggal Bobo Tanpa Good Night" },
+    { "date": "2026-08-02", "time": "00:03", "label": "Pesan Berbintang Paling Hangat dari Bubie" },
+    { "date": "04-12", "label": "Ulang Tahun Fathur" }
+  ],
+  "heroTagline": "208.718 PESAN · SEJAK 02 JUNI 2026 · 18:55",
+  "heroSubtitle": "Berawal dari dua kata sederhana—\"co\" dan \"cewe\"—di Anonymous Chat, tumbuh menjadi 8.140 pesan di Telegram, 197.859 pesan di WhatsApp (179 dari 179 hari tanpa putus!), dan 2.719 pesan di Instagram. Di dalamnya ada tawa, ngambek kecil, pesan tengah malam yang menghangatkan dada, juga air mata saat kita belajar saling memahami.",
+  "footerNote": "208.718 pesan dan terus bertambah — disimpan hangat oleh Fathur, untuk Maya Azahra.",
+  "passcode": {
+    "enabled": true,
+    "code": "0206",
+    "hint": "4 angka tanggal & bulan saat \"co\" dan \"cewe\" pertama kali bertemu (DDMM)",
+    "title": "208.718 Jejak Kata Kita"
+  },
+  "defaultTheme": "light"
+}

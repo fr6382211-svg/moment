@@ -1,0 +1,18 @@
+[
+  {
+    "id": "lagu-01",
+    "title": "Selalu Mengingatmu di Awal Juni",
+    "artist": "Soundtrack Perjalanan Kita",
+    "note": "Setiap kali intro-nya berputar, rasanya langsung kembali ke sore-sore awal setelah 2 Juni 2026.",
+    "audioUrl": "/audio/lagu-favorit-1.mp3",
+    "spotifyUrl": "https://open.spotify.com/"
+  },
+  {
+    "id": "lagu-02",
+    "title": "Teman Jalan Malam",
+    "artist": "Daftar Putar Berdua",
+    "note": "Lagu yang paling cocok didengar pelan saat lampu jalan mulai menyala dan kita masih di perjalanan pulang.",
+    "audioUrl": "/audio/lagu-favorit-2.mp3",
+    "spotifyUrl": "https://open.spotify.com/"
+  }
+]
