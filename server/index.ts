@@ -24,9 +24,25 @@ if (fs.existsSync(envPath)) {
 const SUPABASE_URL = process.env.SUPABASE_URL ?? "";
 const SUPABASE_PUBLISHABLE_KEY = process.env.SUPABASE_PUBLISHABLE_KEY ?? "";
 const SUPABASE_SECRET_KEY = process.env.SUPABASE_SECRET_KEY ?? "";
-const DEEPSEEK_API_KEY = (process.env.DEEPSEEK_API_KEY ?? "").trim();
-const DEEPSEEK_BASE_URL = (process.env.DEEPSEEK_BASE_URL ?? "https://api.deepseek.com").replace(/\/+$/, "");
-const DEEPSEEK_MODEL = (process.env.DEEPSEEK_MODEL ?? "deepseek-chat").trim();
+const DEEPSEEK_API_KEY = (
+  process.env.TOKEN_AI_LINGKARMAYA_API_KEY ??
+  process.env.DEEPSEEK_API_KEY ??
+  process.env.ANTHROPIC_AUTH_TOKEN ??
+  ""
+).trim();
+const DEEPSEEK_BASE_URL = (
+  process.env.DEEPSEEK_BASE_URL ??
+  process.env.ANTHROPIC_BASE_URL ??
+  "https://tokenai.lingkarmaya.id"
+).replace(/\/+$/, "");
+const DEEPSEEK_MODEL = (
+  process.env.DEEPSEEK_MODEL ??
+  process.env.ANTHROPIC_MODEL ??
+  "deepseek-hemat:v4-flash"
+).trim();
+const DEEPSEEK_FAST_MODEL = (
+  process.env.DEEPSEEK_FAST_MODEL ?? "glm-5.3-flash"
+).trim();
 const hasDeepSeekKey =
   Boolean(DEEPSEEK_API_KEY) &&
   !DEEPSEEK_API_KEY.includes("your_deepseek_api_key");
@@ -129,7 +145,8 @@ app.post("/api/ai/generate", async (c) => {
   try {
     const endpoint = DEEPSEEK_BASE_URL.endsWith("/v1")
       ? `${DEEPSEEK_BASE_URL}/chat/completions`
-      : `${DEEPSEEK_BASE_URL}/chat/completions`;
+      : `${DEEPSEEK_BASE_URL}/v1/chat/completions`;
+    const chosenModel = DEEPSEEK_MODEL;
 
     const response = await fetch(endpoint, {
       method: "POST",
@@ -138,9 +155,9 @@ app.post("/api/ai/generate", async (c) => {
         "Content-Type": "application/json",
       },
       body: JSON.stringify({
-        model: DEEPSEEK_MODEL,
+        model: chosenModel,
         temperature: 0.85,
-        max_tokens: 550,
+        max_tokens: 1000,
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: userPrompt },
