@@ -2,14 +2,14 @@ import { useEffect, useState } from "react";
 import { DualHomeStage } from "../components/DualHomeStage";
 import { useArchive } from "../context/ArchiveContext";
 import { STORY_SCENES, TOTAL_FILM_DURATION_MS } from "../data/storyScenes";
-import { canSpeak, speakLine, stopSpeaking } from "../lib/voiceNarration";
+import { startAmbientMusic, stopAmbientMusic } from "../lib/ambientMusic";
 
 export function DuaRumahPage() {
   const { openPlateLightbox, openIntro } = useArchive();
   const [sceneIdx, setSceneIdx] = useState(0);
   const [lineIdx, setLineIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
-  const [voiceOn, setVoiceOn] = useState(false);
+  const [musicOn, setMusicOn] = useState(false);
 
   const scene = STORY_SCENES[sceneIdx];
   const spoken = scene.transcript[lineIdx] ?? scene.transcript[0];
@@ -18,49 +18,35 @@ export function DuaRumahPage() {
   const secs = Math.floor((TOTAL_FILM_DURATION_MS % 60000) / 1000);
 
   useEffect(() => {
-    if (!playing) {
-      stopSpeaking();
-      return;
-    }
-
-    const advance = () => {
+    if (!playing) return;
+    const t = window.setTimeout(() => {
       if (lineIdx + 1 < scene.transcript.length) {
         setLineIdx((prev) => prev + 1);
       } else {
         setSceneIdx((s) => (s + 1) % STORY_SCENES.length);
         setLineIdx(0);
       }
-    };
-
-    if (voiceOn && canSpeak()) {
-      let cancelled = false;
-      speakLine(spoken.line, spoken.speaker, () => {
-        if (!cancelled) {
-          window.setTimeout(() => {
-            if (!cancelled) advance();
-          }, 550);
-        }
-      });
-      const safety = window.setTimeout(advance, spoken.durationMs + 5000);
-      return () => {
-        cancelled = true;
-        window.clearTimeout(safety);
-        stopSpeaking();
-      };
-    }
-
-    const t = window.setTimeout(advance, spoken.durationMs);
+    }, spoken.durationMs);
     return () => window.clearTimeout(t);
-  }, [playing, voiceOn, sceneIdx, lineIdx, scene.transcript.length, spoken]);
+  }, [playing, sceneIdx, lineIdx, scene.transcript.length, spoken.durationMs]);
 
-  useEffect(() => () => stopSpeaking(), []);
+  useEffect(() => () => stopAmbientMusic(), []);
+
+  const toggleMusic = () => {
+    setMusicOn((prev) => {
+      const next = !prev;
+      if (next) startAmbientMusic();
+      else stopAmbientMusic();
+      return next;
+    });
+  };
 
   return (
     <div className="wrap">
       <div className="chapter-intro">
         <div>
           <span className="mono-label accent-label">
-            Film Pendek · {mins}m {String(secs).padStart(2, "0")}d
+            Film Pendek AI · {mins}m {String(secs).padStart(2, "0")}d · 11 Babak
           </span>
           <h1>
             Fathur &amp; Maya <em>Berdua</em>
@@ -68,8 +54,8 @@ export function DuaRumahPage() {
         </div>
         <div className="chapter-intro-right">
           <p>
-            Kisah nyata kita dalam Bahasa Indonesia dari dua kamar yang berjarak 426,8 km—mengalir
-            sendiri seperti film, hangat, manis, dan penuh tawa dari awal sampai hari ini.
+            94 baris dialog Bahasa Indonesia yang ditulis hangat dengan bantuan AI DeepSeek dari
+            seluruh kisah nyata kita—mengalir tenang diiringi musik piano <em>lo-fi</em> lembut.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
             <button className="btn-serif" onClick={openIntro}>
@@ -78,19 +64,9 @@ export function DuaRumahPage() {
             <button className="btn-ghost" onClick={() => setPlaying((p) => !p)}>
               {playing ? "Jeda" : "Lanjutkan"}
             </button>
-            {canSpeak() && (
-              <button
-                className="btn-ghost"
-                onClick={() => {
-                  setVoiceOn((v) => {
-                    if (v) stopSpeaking();
-                    return !v;
-                  });
-                }}
-              >
-                {voiceOn ? "Suara · Aktif" : "Suara · Mati"}
-              </button>
-            )}
+            <button className="btn-ghost" onClick={toggleMusic}>
+              {musicOn ? "♪ Musik · Aktif" : "♪ Musik · Mati"}
+            </button>
             {typeof scene.plateId === "number" && (
               <button className="btn-ghost" onClick={() => openPlateLightbox(scene.plateId!)}>
                 Chat Asli
@@ -132,7 +108,7 @@ export function DuaRumahPage() {
       <div className="theatre-lower-grid">
         <div className="stage-chat-feed">
           <div className="stage-chat-head">
-            <span className="mono-label accent-label">Transkrip Film · Babak {scene.roman}</span>
+            <span className="mono-label accent-label">Transkrip AI DeepSeek · Babak {scene.roman}</span>
             <span className="mono-label">Mengalir otomatis</span>
           </div>
           <div className="transcript-list">

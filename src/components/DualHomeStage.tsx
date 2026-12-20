@@ -297,8 +297,17 @@ export function DualHomeStage({
         className={`room-panel room-fathur ${fathurActive ? "is-speaking" : ""} ${fathurDim ? "is-listening" : ""}`}
       >
         <div className="room-label-bar">
-          <span className="mono-label accent-label">
-            {fathurActive ? "● Fathur sedang bicara" : "POV Fathur"}
+          <span className="mono-label accent-label speaking-pill">
+            {fathurActive ? (
+              <>
+                <span className="eq-bars" aria-hidden="true">
+                  <i /><i /><i />
+                </span>
+                Fathur · Tuban
+              </>
+            ) : (
+              "POV Fathur"
+            )}
           </span>
           <span className="room-city">{scene.fathur.city}</span>
         </div>
@@ -435,11 +444,15 @@ export function DualHomeStage({
         )}
       </div>
 
-      {/* CENTER BRIDGE — 426,8 KM */}
+      {/* CENTER BRIDGE — VIRAL REEL ANIMATED ARC & FLYING MESSAGE */}
       <div className="bridge-col" aria-hidden="true">
         <div className="bridge-line" />
-        <div className={`bridge-orb ${orbDir}`}>
-          {scene.mood === "sunrise" ? "♡" : fathurActive ? "→" : mayaActive ? "←" : "✦"}
+        <div className={`bridge-traveler ${orbDir}`}>
+          <span className="travel-heart">{scene.mood === "sunrise" ? "♡" : fathurActive ? "✉" : mayaActive ? "♡" : "✦"}</span>
+        </div>
+        <div className="bridge-orb-track">
+          <span className={`bridge-spark ${orbDir}`} />
+          <span className={`bridge-spark d2 ${orbDir}`} />
         </div>
         <div className="bridge-badge">{scene.distanceLabel}</div>
         <div className="bridge-line" />
@@ -450,8 +463,21 @@ export function DualHomeStage({
         className={`room-panel room-maya ${mayaActive ? "is-speaking" : ""} ${mayaDim ? "is-listening" : ""}`}
       >
         <div className="room-label-bar">
-          <span className="mono-label accent-label">
-            {mayaActive ? (scene.maya.asleep ? "● Maya tertidur" : "● Maya sedang bicara") : "POV Maya"}
+          <span className="mono-label accent-label speaking-pill maya-pill">
+            {mayaActive ? (
+              scene.maya.asleep ? (
+                "Maya · tertidur"
+              ) : (
+                <>
+                  <span className="eq-bars" aria-hidden="true">
+                    <i /><i /><i />
+                  </span>
+                  Maya · Kawali
+                </>
+              )
+            ) : (
+              "POV Maya"
+            )}
           </span>
           <span className="room-city">{scene.maya.city}</span>
         </div>

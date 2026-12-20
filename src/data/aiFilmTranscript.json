@@ -1,0 +1,682 @@
+{
+  "I": [
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "canggung hangat",
+      "line": "Malam 02 Juni 2026 jam 18:55 WIB, di Anonymous Chat @chatbot Telegram, aku ngetik 'co' sambil deg-degan, nggak nyangka bakal ketemu cewek sehangat ini.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "geli ramah",
+      "line": "Aku balas 'cewe' sambil ketawa kecil, penasaran sama cowok yang ngetik 'co' doang tapi berani bilang sehangat ini, dasar ya.",
+      "durationMs": 7100
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "lucu pede",
+      "line": "Aku langsung bilang 'aku dari jatim', terus 'berondong akuu', 'kiw kiwww', soalnya kamu bikin aku grogi tapi seneng nih.",
+      "durationMs": 6905
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "nakal gemas",
+      "line": "Aku ketawa dengar 'kiw kiwww', langsung nanya 'brondong baik atau jahat ini', soalnya kamu lucu banget tapi aku masih penasaran.",
+      "durationMs": 7100
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "hangat manja",
+      "line": "Aku jawab 'baikk hati laaaa', sambil senyum sendiri di kamar, sumpah deh kamu bikin malam 02 Juni 2026 jadi beda dari malam-malam biasanya.",
+      "durationMs": 7685
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut tawa",
+      "line": "Aku dari Kawali, Tasikmalaya, Jawa Barat, jadi jauh ya dari Jatim, tapi kok rasanya obrolan ini hangat banget kayak udah kenal lama.",
+      "durationMs": 7490
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "semangat malu",
+      "line": "Aku makin semangat, bilang kalau aku di Tuban, 18 tahun, dan kamu bikin aku ngerasa ditemenin, padahal baru kenal di Anonymous Chat @chatbot Telegram.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas hangat",
+      "line": "Aku senyum-senyum sendiri baca chat kamu, bubeiii, rasanya pengen ketawa terus, gemes banget sama cowok berondong baik hati dari Tuban ini.",
+      "durationMs": 7295
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "haru manis",
+      "line": "Aku ketawa bahagia, bilang 'kamu bikin aku lupa ini cuma Anonymous Chat', dan malam itu aku tidur dengan senyum, berharap besok bisa ngobrol lagi sama kamu, bubie.",
+      "durationMs": 8200
+    }
+  ],
+  "II": [
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "manja menggoda",
+      "line": "Haii · tebakk inii ciapaaa. Aku udah satu jam lima puluh tujuh menit ngitungin detik dari anon itu, bubie, sabar banget kan acuuu nungguin?",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "sok jutek gemas",
+      "line": "Gtw · gk knl. Tapi aneh ya, akun Telegram aku 'za' ini cuma kamu yang tahu, jadi kalau kamu bukan Fathur, aku bakal kecewa berat, sayanggg.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut menyerah",
+      "line": "Ya udah, kalau kamu beneran Fathur, panggil acuuu zhra aja, soalnya aku udah ngerasa nyaman ngobrol sama kamu dari tadi, bubie.",
+      "durationMs": 7295
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "senyum sumringah",
+      "line": "Okeiii princesss zhra, aku udah senyum-senyum sendiri di kamar kayak orang habis menang undian, mama sampai nanya aku kenapa, bubie.",
+      "durationMs": 7100
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "hangat berbinar",
+      "line": "Jam 20.58 kamu cerita soal Bandung waktu study kampus ya, sayanggg, aku dengerin sambil bayangin kamu jalan di sana, kelihatan lucu pasti.",
+      "durationMs": 7490
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "canggung lucu",
+      "line": "Iyaa, Bandung dingin banget waktu itu, aku ingetnya cuma makan sama nyari sinyal buat chat kamu, bubie, dasar acuuu ya.",
+      "durationMs": 7100
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas ketawa kecil",
+      "line": "Eh bubie, aku udah sematin pesan pertama kamu, '1. nyobain macakann mama bubieee', aku baca ulang terus sambil ketawa sendiri, gemes banget.",
+      "durationMs": 7490
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "tulus bersemangat",
+      "line": "Itu daftar pertama buat kamu, princesss zhra, biar kamu tau aku serius, dan nomor satunya ya masakan mama, soalnya aku pengen kamu cobain semua.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "haru manis",
+      "line": "Aaah bubie, dari Tuban sampai Kawali, baru jam segini juga aku udah ngerasa punya tempat pulang, makasih ya sayanggg udah nekat nyari aku.",
+      "durationMs": 7685
+    }
+  ],
+  "III": [
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "gemas hangat",
+      "line": "Bubie, coba inget lagi ya, dari 03 sampai 24 Juni 2026 itu baru 23 hari pertama kita ngobrol di @chatbot, tapi rasanya aku udah kenal kamu lama banget.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "manja manis",
+      "line": "Iya bubeeiii, aku juga ngerasa aneh manis gitu, soalnya rata-rata ±354 pesan tiap hari, sampai 23 hari itu totalnya jadi 8.140 pesan pertama kita.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "lucu sayang",
+      "line": "Tuban ke Kawali, Tasikmalaya itu 426,8 km, sayanggg, tapi tiap kamu cerita soal hari kamu, jarak sejauh itu kok ya nggak kerasa sama sekali di aku.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut hangat",
+      "line": "Dulu kita cuma orang asing yang ketemu di @chatbot, bubeeiii, sekarang kamu jadi orang yang paling aku tunggu kabarnya setiap pagi dan malam.",
+      "durationMs": 7685
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "manja ceria",
+      "line": "Acuu suka banget kalau kamu tiba-tiba kirim cerita random, dari makanan sampai hal kecil, semua jadi terasa penting karena yang cerita itu kamu, cayanggg.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas senang",
+      "line": "Dalam 23 hari pertama itu, aku nggak nyangka obrolan receh kita bisa bikin aku senyum sendiri terus, apalagi kalau notif dari kamu muncul, bubie.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "hangat tulus",
+      "line": "Delapan ribu seratus empat puluh pesan itu bukan cuma angka, bubie, tapi bukti kalau tiap hari aku selalu pengen dengerin cerita kamu sampai lupa waktu.",
+      "durationMs": 8075
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut manis",
+      "line": "Sampai 24 Juni 2026 nanti kita tetap saling cerita ya, sayanggg, biar 426,8 km itu cuma angka, bukan penghalang buat aku dan kamu.",
+      "durationMs": 7685
+    }
+  ],
+  "IV": [
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas berbinar",
+      "line": "Bubieee, coba lihat deh di layar aku, ada tulisan 'tintakuuuu kini menjadi kontak.' Nah, mulai jam enam sore ini kita bukan cuma numpang lewat di Telegram lagi, bubie.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "sumringah manja",
+      "line": "Haiii sayanggg! Aku udah nungguin dari tadi, hp aku pegang terus sambil senyum sendiri, sampai-sampai kakak aku nanya aku habis makan apa. Akhirnya pindah juga kita, cayanggg.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut menggoda",
+      "line": "Ilang apa loveee? Aku dari tadi juga nungguin, tapi kok chat terakhir kamu di Telegram masih nyangkut di situ, jadi aku bingung mau ngomong apa ke kamu, bubieiii.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "gemas cengengesan",
+      "line": "Bubbeii tantiknyaa ilang di pp! Foto profil aku di sini kan kosong, jadi aku bingung mau ngambil dari mana, padahal aku pengen yang kamu lihat tiap buka chat. Bantu pilihin dong, sayanggg.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "hangat nyengir",
+      "line": "Ya udah, nanti aku kirim yang menurut aku paling kamu, senyumnya yang agak manja gitu, biar tiap aku buka WhatsApp aku langsung gemas sendiri, bubeiii. Kamu juga pasang foto aku ya.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "khidmat lucu",
+      "line": "Sekarang jam enam sore, tanggal dua puluh lima Juni dua ribu dua puluh enam, dan aku resmi punya rumah baru buat ngobrol sama kamu. Tiap aku buka, ada nama kamu di situ, bubie.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "manis berbinar",
+      "line": "Aku udah sematkan pesan kamu yang bikin aku senyum terus itu lho, biar tiap aku buka WhatsApp aku inget momen pindah rumah kita hari ini, bubieiii. Gemas banget tau nggak.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "sayang setengah merayu",
+      "line": "Ingetinnn akuuu kalo begitu lagii, jangan cuma disimpen sendirian, kirim juga ke aku biar aku ikut senyum-senyum kayak orang habis dapat kabar bagus. Aku sayang kamu, bubie, beneran.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "peluk hangat",
+      "line": "Iyaa sayanggg, aku catat. Selamat pindah rumah ya, bubie, dari Telegram ke WhatsApp, dari chat yang suka hilang jadi chat yang aku harap nggak pernah hilang. Aku suka rumah baru kita.",
+      "durationMs": 8200
+    }
+  ],
+  "V": [
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "nahan ngantuk, gemas",
+      "line": "Bubbeiiii, tepat jam nol-nol nih... aku dari tadi nahan ngantuk biar akulah orang pertama yang ngucapin: selamat ulang tahun ke-21, princesss zhra sayanggg.",
+      "durationMs": 7685
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "kaget, mewek haru",
+      "line": "Bubeiii... aku baru mau tidur loh, kamu malah muncul duluan di layar, suaranya serak gitu... aku jadi mewek dulu deh, tunggu, jangan ketawa.",
+      "durationMs": 7685
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "tulus, sedikit malu",
+      "line": "Aku tuh sering mikir, dari sekian banyak orang di dunia, kok bisa aku kenal Maya Azahra... betapa beruntungnya aku, sampai bingung mau syukurin gimana.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas, manja",
+      "line": "Acuu juga... aku tuh yang beruntung, punya orang yang rela begadang cuma buat satu kalimat di detik pertama, padahal besok kamu pasti ngantuk berat.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "hangat, doa tulus",
+      "line": "Aku doain kamu panjang umur, sehat terus, semua yang kamu kejar di usia 21 ini kesampaian satu-satu, dan kamu bahagia terus, setiap hari, tanpa kecuali.",
+      "durationMs": 8075
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut, haru",
+      "line": "Doanya kedengeran banget kayak orang yang beneran ikhlas, bukan cuma formalitas... makasih ya, bubie, aku nggak nyangka jam segini kamu masih sempetin semua ini buat aku.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "manja, dalam",
+      "line": "Dan satu lagi... aku bakal tetap di samping kamu, nemenin, nyemangatin, nyayangin kamu sejauh bulan pergi dan balik lagi ke sini, setiap malam.",
+      "durationMs": 7685
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "ketawa kecil, malu",
+      "line": "Sejauh bulan pergi dan balik... kamu tuh ya, udah jam dua belas malah bikin aku bengong sambil senyum sendiri di kasur, nggak bisa tidur gara-gara kamu.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "manja, hangat",
+      "line": "Ya udah tidur sekarang, cayanggg... selamat ulang tahun sekali lagi, selamat jadi 21, aku sayang kamu banyak sekali, sampai besok jangan lupa panggil aku ya.",
+      "durationMs": 8075
+    }
+  ],
+  "VI": [
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "manja setengah ngambek",
+      "line": "Bubieee, coba tebak ini jam berapa? 28 Juli 2026, 03:44 WIB, acuu masih melek gara-gara kamu ketiduran pulas setelah acuu kirim stiker betmut sama bilang 'boboo yang nyenyakk yaaa'.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut minta maaf",
+      "line": "Bubeiii, maafin acuu yaa, tadi jam 23:19–23:21 kamu kirim stiker betmut, acuu beneran niat nemenin, tapi mata acuu berat banget dan malah bobo duluan tanpa pamit.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "manja ngambek gemas",
+      "line": "Bubieii, 'itss finee, aku ditinggal bobo, aku tidaa diucapin good night… padahall acuu relaa menemani kamuu bubeii', padahal acuu masih melek nungguin kamu sampai jam 03:44 WIB.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas hangat malu",
+      "line": "Acuu ketiduran sambil pegang hp, bubeiii, jadi pas bangun subuh nanti acuu langsung baca chat kamu dan pasti senyum-senyum sendiri kayak orang habis ditelepon.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "manja penuh harap",
+      "line": "Ya udah, acuu maafin, tapi besok kamu harus bales stiker betmut acuu pake stiker bobo yang lebih nyenyak, biar acuu tahu kamu beneran nemenin acuu.",
+      "durationMs": 8075
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas menggoda",
+      "line": "Siap bubeiii, nanti acuu kirim stiker bobo paling lucu, terus acuu bilang 'boboo yang nyenyakk yaaa' balik ke kamu, biar adil dan kamu nggak ngambek lagi.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "hangat sedikit manja",
+      "line": "Iyaa, acuu tungguin ya, tapi jangan sampai ketiduran lagi pas acuu lagi pengen cerita, soalnya malam ini acuu cuma pengen denger kamu bilang good night.",
+      "durationMs": 8075
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut menenangkan",
+      "line": "Nggak akan, bubeiii, acuu bakal bilang good night dulu baru bobo, biar kamu tahu acuu beneran sayang dan nggak ninggalin kamu ngambek sendirian.",
+      "durationMs": 7685
+    }
+  ],
+  "VII": [
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "datar, ngambek manja",
+      "line": "Ngga. Ngga papa kok, aku cuma nanya sekali doang tadi terus diem, ya udah ngga usah dibalas juga gapapa, aku ngga apa-apa beneran.",
+      "durationMs": 7685
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "panik gemas",
+      "line": "Eh eh eh bubieiii, aku tuh bukan ngga jawab loh sayanggg, aku tadi bener-bener lagi... eh iya kamu udah pake jaket belum bubeiii? Jangan sampe kedinginan tau.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "masih manyun, pelan",
+      "line": "Belum. Tadi aku nungguin chat kamu sambil bengong, jadi lupa ambil jaket, sekarang dingin deh, padahal aku udah rapi banget nungguin.",
+      "durationMs": 7295
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas, minta maap",
+      "line": "Maap bubeiii, maap banget, aku beneran ngga sengaja ninggalin chat kamu, jangan ngambek atuh bubeii, nanti aku temenin sampe kamu pake jaket, ayok dong.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "melemah, ketawa kecil",
+      "line": "Kamu tuh ya, dikasih muka manyun dikit langsung panik gitu, aku jadi ngga bisa marah lama deh, padahal tadi aku udah nyiapin tampang serem loh.",
+      "durationMs": 8075
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lega, manja",
+      "line": "Yeayy luluh juga akhirnyaaa, kan aku bilang juga apa, kamu ngga bisa ngambek sama aku kelamaan, sekarang pake jaketnya ya sayanggg, terus balas chat aku yang tadi jangan diem-diem lagi.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "manja, hangat",
+      "line": "Iya iya aku pake, tapi kamu tau ngga, aku tuh sebenernya ngga beneran ngambek, cuma pengen diperhatiin dikit, dan kamu selalu berhasil bikin aku senyum lagi.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut, gemas",
+      "line": "Dasar bubieiii manja bangettt, tapi gapapa, aku suka kok diperhatiin gini, lain kali kalau kangen atau kesel ya bilang aja langsung, jangan diemin aku sampe panik.",
+      "durationMs": 8200
+    }
+  ],
+  "VIII": [
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas, manja",
+      "line": "Bubeiii, makaciiii yaaa bubeiii kayenaaa ceyayuuu adaaa... aku tuh nggak tahu harus bilang apa lagi, aku cuma mau kamu tahu kalau aku benar-benar merasa disayang sama kamu, sayanggg.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "hangat, terharu",
+      "line": "Aku baca ulang pesan kamu jam 00:03 WIB, Bubie... dadaku hangat, senyumku nggak bisa berhenti, aku bersyukur banget punya kamu, princesss zhra.",
+      "durationMs": 7490
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut, jujur",
+      "line": "Kamu tuh selalu nungguin aku, bubeiii, online maupun offline, nggak pernah aku merasa sendirian, dan itu yang bikin aku tenang banget, sayanggg.",
+      "durationMs": 7490
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "malu, manis",
+      "line": "Yaaa namanya juga aku sayang sama kamu, Bubie... nungguin kamu tuh bukan beban buat aku, malah aku seneng kalau kamu ada, acuu nggak kemana-mana.",
+      "durationMs": 7880
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "haru, perhatian",
+      "line": "Waktu kamu sakit, pusing sama mual, aku ikut cemas dan sedih banget, tapi kamu masih sempat kasih kabar ke aku, bubieiii... aku nggak bisa bohong, itu bikin aku makin sayanggg.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "lembut, jujur",
+      "line": "Aku kasih kabar karena aku tahu kamu pasti kepikiran, Bubie... kalau aku diem aja, kamu malah tambah cemas, dan aku nggak mau kamu sedih gara-gara aku, cayanggg.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "manja, gemas",
+      "line": "Aku tuh ngerasa disayang banget sama kamu, sayanggg, bukan karena hal besar, tapi karena kamu selalu ada, selalu nungguin, dan itu yang bikin aku nggak mau jauh dari kamu, bubeiii.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "hangat, syukur",
+      "line": "Aku juga ngerasa disayang, Bubie... pesan panjang kamu jam 00:03 itu aku baca berkali-kali, dadaku hangat, dan aku cuma bisa senyum sambil bilang makasih, princesss zhra.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "hangat, manis",
+      "line": "Selamat tidur, bubeiii... aku simpan semua pesan kamu, aku baca lagi besok, dan aku berharap kita selalu kayak gini, hangat, tenang, saling nunggu, sayanggg.",
+      "durationMs": 7880
+    }
+  ],
+  "IX": [
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "Suara Bergetar",
+      "line": "Bubeiii, aku tuh cuma pengen kamu dengerin pelan-pelan, bukan langsung nyimpulin; fathur, kamu bilang ngerti sama aku, tapi kamu kaya gini terus… aku ga ngabarin kamu karena aku gapunya kouta.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "Panik Menyesal",
+      "line": "nahhh, ituuu akuu gatauuu bubbeiii · maaffinnn acuu, aku tadi keburu ngegas dan ga nanya dulu, padahal kamu cuma butuh aku dengerin tanpa bikin kamu ngerasa salah.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "Masih Sesenggukan",
+      "line": "Aku nangis bukan karena kouta habis, sayanggg, tapi karena rasanya kamu jauh padahal aku lagi pengen deket; kamu tahu ga, aku nunggu chat kamu dari pagi hujan ini.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "Hangat Menenangkan",
+      "line": "Aku di sini, bubie, ga kemana-mana; maafin acuu yang tadi kebanyakan mikir sendiri, sekarang aku dengerin kamu dulu, pelan-pelan, sampai air matamu kering dan kamu ketawa lagi.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "Gemas Lega",
+      "line": "Bubieiii, kamu tuh kalau lagi lembut gini aku jadi ga bisa marah lama; tapi tolong ya, kalau aku diem bukan berarti aku ngilang, kadang aku cuma lagi nabung kouta buat cerita panjang.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "Malu Mengakui",
+      "line": "Iyaa, aku belajar dengerin lebih pelan, ga langsung potong chat kamu; mulai sekarang kalau kamu belum bales, aku tanya baik-baik dulu, bukan bikin kamu ngerasa dituduh atau ngerasa salah.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "Manja Hangat",
+      "line": "Sayanggg, hujan di Kawali masih gerimis, tapi dadaku udah anget lagi; kamu juga jangan diem-diem kalau capek, aku pengen dengerin kamu, bukan cuma kamu yang dengerin aku.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "Mesra Menggemaskan",
+      "line": "Princesss zhra, makasih udah jujur dan ga nutupin sedih kamu; aku sayang banget sama kamu, bubbeiii, dan aku mau kita terus belajar saling dengerin, pelan-pelan aja.",
+      "durationMs": 8200
+    }
+  ],
+  "X": [
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "kaget, hangat",
+      "line": "Bubie, aku baru buka rekap obrolan kita, dan angkanya bikin aku diam sebentar: dua ratus delapan ribu tujuh ratus delapan belas pesan, sayanggg. Aku sampai lupa mau ngomong apa tadi.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut, kagum",
+      "line": "Acuu, aku juga baru lihat: totalnya memang 208.718 pesan, dan yang WhatsApp 197.859 pesan dari 179 hari aktif tanpa putus. Rata-rata 1.105,4 pesan tiap hari, bub—kita ini ramai sekali, ya?",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "lucu, manja",
+      "line": "Puncaknya tanggal 5 September 2026, bubie: 2.262 pesan dalam sehari. Aku ingat hari itu kita cuma bolak-balik kirim foto kucing, celoteh receh, dan suara ketikan yang nggak berhenti sampai malam.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas, sayang",
+      "line": "Dan tanggal 18 Desember 2026, di Instagram DM kita ada 216 pesan sehari, sayanggg. Total 2.719 pesan IG, plus 50 foto, 1 video, dan 41 kiriman Reels atau Story.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "haru, hangat",
+      "line": "Aku masih nggak percaya kita punya 15.676 media yang tersimpan, bub. Kalau dihitung, itu kayak kita bikin album kecil setiap hari tanpa pernah bilang capek, dan aku suka banget sama rasa itu.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut, manis",
+      "line": "Ada 109 foto unik manis yang aku simpan rapi, acuu. Isinya tangkapan layar obrolan, foto makanan, dan langit Tuban yang kamu kirim sambil bilang 'ini buat bubie'—aku senyum sendiri.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "pelan, tulus",
+      "line": "Bubie, 179 hari aktif tanpa putus itu bukan angka biasa buat aku. Setiap hari ada saja yang mau aku ceritakan, dari hal receh sampai rasa kangen yang tiba-tiba datang sore-sore.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "hangat, menyentuh",
+      "line": "Dari semua angka itu, yang paling aku suka tetap cara kita saling cari, sayanggg. 208.718 pesan boleh besar, tapi bagiku itu cuma bukti kalau hari ramai kita selalu punya tempat pulang.",
+      "durationMs": 8200
+    }
+  ],
+  "XI": [
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "manja banget",
+      "line": "Bubieee, aku udah bangun dari tadi, jam enam lebih lima belas, ngetikin chat kamu sambil nungguin matahari naik di Tuban, eh kamu masih merem ya?",
+      "durationMs": 8075
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "hangat setengah ngantuk",
+      "line": "Baru buka mata, bubeiii, tapi denger notif kamu tuh kayak alarm paling enak sedunia, jadi aku langsung senyum sendiri di kamar, belum mandi, rambut masih acak-acakan.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "gemas lucu",
+      "line": "Aku tadi buka maps lagi, cayanggg, Tasikmalaya ke Tuban itu 426,8 kilometer, angka yang sama terus dari dulu, tapi kok rasanya makin deket aja ya?",
+      "durationMs": 8075
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "lembut menenangkan",
+      "line": "Iya, sayanggg, aku dari Kawali ke Tasikmalaya aja cuma 22,2 kilometer, tapi kamu di sana 409,8 kilometer dari Kawali, jadi aku ngitungnya pakai rasa, bukan peta.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "tulus dalam",
+      "line": "Kalau di hati mah udah nol kilometer, bubie, nggak ada jarak, nggak ada sinyal lemot, cuma ada aku yang kangen kamu dan pengen ketawa pelan di sebelah kamu.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "riang berharap",
+      "line": "Suatu hari nanti aku pengen kamu duduk di dapur mama, nyobain masakan mama bubie, terus kamu bilang enak sambil nambah dua kali, aku udah bayangin itu.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "ngakak kecil",
+      "line": "Aku juga udah bayangin, acuu duduk di situ, kamu di sebelah aku, terus kita ketawa pelan gara-gara aku kepedasan dan kamu nyindir aku sambil ngasih es teh.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "maya",
+      "label": "Maya · Kawali",
+      "tone": "gemas meleleh",
+      "line": "Kamu tuh ya, bubeiii, dari chat doang bisa bikin aku senyum sampai sakit pipi, padahal baru jam enam pagi, hari belum mulai apa-apa tapi hatiku udah penuh.",
+      "durationMs": 8200
+    },
+    {
+      "speaker": "fathur",
+      "label": "Fathur · Tuban",
+      "tone": "hangat penuh sayang",
+      "line": "Ya udah, bubie, sekarang kamu mandi dulu, sarapan, jangan lupa senyum lagi, soalnya aku di Tuban juga senyum, dua rumah satu rindu yang pulang.",
+      "durationMs": 7880
+    }
+  ]
+}

@@ -1555,3 +1555,158 @@ footer.site-footer { border-top: 1px solid var(--rule); padding: 52px 28px; text
   background: #DBA970;
   transition: width 0.25s linear;
 }
+
+/* =========================================
+   VIRAL SOCIAL-REEL FX: BOKEH, EQUALIZER, FLYING HEARTS & KINETIC CAPTIONS
+   ========================================= */
+.cinema-bokeh {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+.cinema-bokeh span {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(235, 186, 128, 0.22) 0%, transparent 72%);
+  animation: bokehDrift 12s ease-in-out infinite;
+}
+.cinema-bokeh span:nth-child(1) { width: 220px; height: 220px; left: 6%; top: 14%; animation-duration: 14s; }
+.cinema-bokeh span:nth-child(2) { width: 160px; height: 160px; right: 10%; top: 22%; animation-delay: 2.2s; animation-duration: 11s; }
+.cinema-bokeh span:nth-child(3) { width: 260px; height: 260px; left: 38%; bottom: 8%; animation-delay: 4s; animation-duration: 16s; background: radial-gradient(circle, rgba(169, 84, 70, 0.16) 0%, transparent 72%); }
+.cinema-bokeh span:nth-child(4) { width: 140px; height: 140px; right: 26%; bottom: 18%; animation-delay: 1s; animation-duration: 13s; background: radial-gradient(circle, rgba(148, 170, 142, 0.15) 0%, transparent 72%); }
+@keyframes bokehDrift {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.45; }
+  50% { transform: translate(18px, -22px) scale(1.12); opacity: 0.9; }
+}
+
+.intro-overlay.cinema-flow > .intro-inner,
+.intro-overlay.cinema-flow > .cinema-card {
+  position: relative;
+  z-index: 3;
+}
+
+.intro-stage-wrap .cinema-stage {
+  animation: kenBurnsSoft 18s ease-in-out infinite;
+}
+@keyframes kenBurnsSoft {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.012); }
+}
+
+/* Equalizer soundwave bars beside active speaker */
+.speaking-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+.eq-bars {
+  display: inline-flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 11px;
+}
+.eq-bars i {
+  display: block;
+  width: 2px;
+  height: 100%;
+  background: var(--accent);
+  border-radius: 1px;
+  animation: eqPulse 0.75s ease-in-out infinite alternate;
+}
+.maya-pill .eq-bars i { background: var(--sage); }
+.intro-overlay .maya-pill .eq-bars i { background: #94AA8E; }
+.intro-overlay .eq-bars i { background: #DBA970; }
+.eq-bars i:nth-child(2) { animation-delay: 0.2s; }
+.eq-bars i:nth-child(3) { animation-delay: 0.4s; }
+@keyframes eqPulse {
+  from { height: 3px; opacity: 0.55; }
+  to { height: 11px; opacity: 1; }
+}
+
+/* Bridge flying letter / heart & trailing sparkles */
+.bridge-traveler {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: var(--accent-soft);
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.96rem;
+  box-shadow: 0 0 18px -4px rgba(169, 84, 70, 0.5);
+}
+.intro-overlay .bridge-traveler {
+  background: #31241B;
+  border-color: #DBA970;
+  color: #FFE3B8;
+  box-shadow: 0 0 22px -4px rgba(219, 169, 112, 0.65);
+}
+.bridge-traveler.go-right { animation: flyRight 2.1s cubic-bezier(0.42, 0, 0.58, 1) infinite; }
+.bridge-traveler.go-left { animation: flyLeft 2.1s cubic-bezier(0.42, 0, 0.58, 1) infinite; }
+.bridge-traveler.idle { animation: floatSlow 3.2s ease-in-out infinite; }
+@keyframes flyRight {
+  0% { transform: translateX(-18px) translateY(3px) scale(0.88); opacity: 0.4; }
+  50% { transform: translateX(0px) translateY(-6px) scale(1.1); opacity: 1; }
+  100% { transform: translateX(18px) translateY(3px) scale(0.88); opacity: 0.4; }
+}
+@keyframes flyLeft {
+  0% { transform: translateX(18px) translateY(3px) scale(0.88); opacity: 0.4; }
+  50% { transform: translateX(0px) translateY(-6px) scale(1.1); opacity: 1; }
+  100% { transform: translateX(-18px) translateY(3px) scale(0.88); opacity: 0.4; }
+}
+
+.bridge-orb-track {
+  position: relative;
+  width: 60px;
+  height: 10px;
+}
+.bridge-spark {
+  position: absolute;
+  top: 3px;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #DBA970;
+  opacity: 0;
+}
+.bridge-spark.go-right { animation: sparkR 1.8s ease-in-out infinite; }
+.bridge-spark.go-left { animation: sparkL 1.8s ease-in-out infinite; }
+.bridge-spark.d2 { animation-delay: 0.65s; }
+@keyframes sparkR {
+  0% { transform: translateX(-24px); opacity: 0; }
+  50% { opacity: 0.9; }
+  100% { transform: translateX(24px); opacity: 0; }
+}
+@keyframes sparkL {
+  0% { transform: translateX(24px); opacity: 0; }
+  50% { opacity: 0.9; }
+  100% { transform: translateX(-24px); opacity: 0; }
+}
+
+/* Viral social-reel active word highlight in captions */
+.caption-word {
+  transition: color 0.18s ease, opacity 0.22s ease;
+}
+.caption-word.past { color: #F5EBDD; opacity: 0.92; }
+.caption-word.now { color: #FFE1A8; font-weight: 500; text-shadow: 0 0 18px rgba(219, 169, 112, 0.45); }
+.caption-word.future { color: #9F8A77; opacity: 0.42; }
+.speaker-maya .caption-word.now { color: #CFE3C8; text-shadow: 0 0 18px rgba(148, 170, 142, 0.45); }
+
+.ai-badge-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.54rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #DBA970;
+  border: 1px solid rgba(219, 169, 112, 0.35);
+  padding: 2px 8px;
+  border-radius: 2px;
+}
