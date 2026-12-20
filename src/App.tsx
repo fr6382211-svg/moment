@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from "react-router-dom";
 import { MainLayout } from "./layouts/MainLayout";
 import { DeepTalkPage } from "./pages/DeepTalkPage";
+import { DuaRumahPage } from "./pages/DuaRumahPage";
 import { GalleryPage } from "./pages/GalleryPage";
 import { HomePage } from "./pages/HomePage";
 import { LettersPage } from "./pages/LettersPage";
@@ -13,6 +14,7 @@ export default function App() {
     <Routes>
       <Route element={<MainLayout />}>
         <Route path="/" element={<HomePage />} />
+        <Route path="/cerita" element={<DuaRumahPage />} />
         <Route path="/linimasa" element={<TimelinePage />} />
         <Route path="/arsip" element={<GalleryPage />} />
         <Route path="/statistik" element={<StatsPage />} />

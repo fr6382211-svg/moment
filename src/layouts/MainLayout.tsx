@@ -30,6 +30,7 @@ export function MainLayout() {
             <NavLink to="/" end>
               Beranda
             </NavLink>
+            <NavLink to="/cerita">Dua Rumah</NavLink>
             <NavLink to="/linimasa">Linimasa</NavLink>
             <NavLink to="/arsip">Arsip</NavLink>
             <NavLink to="/statistik">Statistik</NavLink>
@@ -54,6 +55,7 @@ export function MainLayout() {
         <NavLink to="/" end>
           Awal
         </NavLink>
+        <NavLink to="/cerita">Animasi</NavLink>
         <NavLink to="/linimasa">Kisah</NavLink>
         <NavLink to="/arsip">Arsip</NavLink>
         <NavLink to="/statistik">Angka</NavLink>

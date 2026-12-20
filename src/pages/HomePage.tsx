@@ -131,11 +131,11 @@ export function HomePage() {
             </div>
           </div>
           <div className="cover-actions">
-            <Link to="/linimasa" className="btn-serif">
-              Ikuti Perjalanan
+            <Link to="/cerita" className="btn-serif">
+              Putar Animasi Dua Rumah
             </Link>
-            <Link to="/deep-talk" className="text-link">
-              Jawab Deep Talk →
+            <Link to="/linimasa" className="text-link">
+              Ikuti Perjalanan →
             </Link>
           </div>
         </div>
@@ -313,6 +313,7 @@ export function HomePage() {
       <div className="quiet-directory reveal">
         <span className="mono-label">Pojok Kecil Lainnya</span>
         <div className="quiet-links">
+          <Link to="/cerita" className="text-link">Animasi Dua Rumah →</Link>
           <Link to="/arsip" className="text-link">Arsip 117 Bingkai →</Link>
           <Link to="/statistik" className="text-link">Statistik 208.718 Pesan →</Link>
           <Link to="/deep-talk" className="text-link">16 Pertanyaan Deep Talk →</Link>
