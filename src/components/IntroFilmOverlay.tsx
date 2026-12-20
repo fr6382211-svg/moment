@@ -1,47 +1,68 @@
-import { useEffect, useMemo, useState } from "react";
-import { STORY_SCENES } from "../data/storyScenes";
+import { useCallback, useEffect, useRef, useState } from "react";
+import {
+  CLOSING_CREDITS_MS,
+  INTERTITLE_MS,
+  OPENING_TITLE_MS,
+  STORY_SCENES,
+  TOTAL_FILM_DURATION_MS,
+} from "../data/storyScenes";
 import { canSpeak, speakLine, stopSpeaking } from "../lib/voiceNarration";
 import { DualHomeStage } from "./DualHomeStage";
+
+type FilmPhase = "opening" | "intertitle" | "scene" | "credits";
 
 interface IntroFilmOverlayProps {
   onClose: () => void;
 }
 
+function formatTime(ms: number): string {
+  const sec = Math.max(0, Math.floor(ms / 1000));
+  const m = Math.floor(sec / 60);
+  const s = sec % 60;
+  return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+}
+
 export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
+  const [phase, setPhase] = useState<FilmPhase>("opening");
   const [sceneIdx, setSceneIdx] = useState(0);
   const [lineIdx, setLineIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
   const [voiceOn, setVoiceOn] = useState(false);
   const [typedText, setTypedText] = useState("");
   const [closing, setClosing] = useState(false);
-
-  const flatTimeline = useMemo(() => {
-    const out: { sIdx: number; lIdx: number }[] = [];
-    STORY_SCENES.forEach((s, sIdx) => {
-      s.transcript.forEach((_, lIdx) => out.push({ sIdx, lIdx }));
-    });
-    return out;
-  }, []);
-
-  const currentStep = useMemo(() => {
-    const i = flatTimeline.findIndex((p) => p.sIdx === sceneIdx && p.lIdx === lineIdx);
-    return Math.max(0, i);
-  }, [flatTimeline, sceneIdx, lineIdx]);
+  const [elapsedMs, setElapsedMs] = useState(0);
+  const closingRef = useRef(false);
 
   const scene = STORY_SCENES[sceneIdx];
   const spoken = scene.transcript[lineIdx] ?? scene.transcript[0];
 
-  const handleClose = () => {
+  const handleClose = useCallback(() => {
+    if (closingRef.current) return;
+    closingRef.current = true;
     stopSpeaking();
     setClosing(true);
-    window.setTimeout(() => onClose(), 340);
-  };
+    window.setTimeout(() => onClose(), 480);
+  }, [onClose]);
 
-  // Typewriter subtitle effect
+  // Smooth elapsed runtime ticker for bottom cinema progress line
   useEffect(() => {
+    if (!playing || closing) return;
+    const id = window.setInterval(() => {
+      setElapsedMs((e) => Math.min(TOTAL_FILM_DURATION_MS, e + 250));
+    }, 250);
+    return () => window.clearInterval(id);
+  }, [playing, closing]);
+
+  // Typewriter subtitle effect during spoken scenes
+  useEffect(() => {
+    if (phase !== "scene") {
+      setTypedText("");
+      return;
+    }
     setTypedText("");
     let i = 0;
     const full = spoken.line;
+    const stepMs = Math.max(20, Math.min(34, Math.floor((spoken.durationMs * 0.52) / Math.max(1, full.length / 2))));
     const tick = window.setInterval(() => {
       i += 2;
       if (i >= full.length) {
@@ -50,26 +71,51 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
       } else {
         setTypedText(full.slice(0, i));
       }
-    }, 24);
+    }, stepMs);
     return () => window.clearInterval(tick);
-  }, [spoken.line]);
+  }, [phase, spoken.line, spoken.durationMs]);
 
-  // Advance playback automatically (sync with Web Speech API if voice is enabled!)
+  // Seamless flowing cinema sequencer (no Next/Back needed)
   useEffect(() => {
-    if (!playing) {
+    if (!playing || closing) {
       stopSpeaking();
       return;
     }
 
+    if (phase === "opening") {
+      const t = window.setTimeout(() => {
+        setPhase("scene");
+        setSceneIdx(0);
+        setLineIdx(0);
+      }, OPENING_TITLE_MS);
+      return () => window.clearTimeout(t);
+    }
+
+    if (phase === "intertitle") {
+      const t = window.setTimeout(() => {
+        setPhase("scene");
+        setLineIdx(0);
+      }, INTERTITLE_MS);
+      return () => window.clearTimeout(t);
+    }
+
+    if (phase === "credits") {
+      const t = window.setTimeout(() => {
+        handleClose();
+      }, CLOSING_CREDITS_MS);
+      return () => window.clearTimeout(t);
+    }
+
+    // phase === "scene"
     const advance = () => {
       if (lineIdx + 1 < scene.transcript.length) {
         setLineIdx((l) => l + 1);
       } else if (sceneIdx + 1 < STORY_SCENES.length) {
         setSceneIdx((s) => s + 1);
         setLineIdx(0);
+        setPhase("intertitle");
       } else {
-        // Finished film cleanly -> pause on finale so user can read or click "Masuk ke Website"
-        setPlaying(false);
+        setPhase("credits");
       }
     };
 
@@ -79,21 +125,20 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
         if (!cancelled) {
           window.setTimeout(() => {
             if (!cancelled) advance();
-          }, 550);
+          }, 650);
         }
       });
-      // Safety timer in case speechSynthesis hangs silently on some browsers
-      const safety = window.setTimeout(advance, Math.max(6500, spoken.durationMs ?? 5000) + 4500);
+      const safety = window.setTimeout(advance, spoken.durationMs + 5500);
       return () => {
         cancelled = true;
         window.clearTimeout(safety);
         stopSpeaking();
       };
-    } else {
-      const timer = window.setTimeout(advance, spoken.durationMs ?? 4500);
-      return () => window.clearTimeout(timer);
     }
-  }, [playing, voiceOn, sceneIdx, lineIdx, scene.transcript.length, spoken]);
+
+    const t = window.setTimeout(advance, spoken.durationMs);
+    return () => window.clearTimeout(t);
+  }, [phase, playing, closing, voiceOn, sceneIdx, lineIdx, scene.transcript.length, spoken, handleClose]);
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -108,145 +153,136 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
       window.removeEventListener("keydown", onKey);
       stopSpeaking();
     };
-  }, []);
+  }, [handleClose]);
 
-  const progressPct = ((currentStep + 1) / flatTimeline.length) * 100;
-  const isFinale = sceneIdx === STORY_SCENES.length - 1 && lineIdx === scene.transcript.length - 1;
-
-  const goPrev = () => {
-    stopSpeaking();
-    if (lineIdx > 0) setLineIdx(lineIdx - 1);
-    else if (sceneIdx > 0) {
-      const prevScene = STORY_SCENES[sceneIdx - 1];
-      setSceneIdx(sceneIdx - 1);
-      setLineIdx(prevScene.transcript.length - 1);
-    }
-  };
-
-  const goNext = () => {
-    stopSpeaking();
-    if (lineIdx + 1 < scene.transcript.length) setLineIdx(lineIdx + 1);
-    else if (sceneIdx + 1 < STORY_SCENES.length) {
-      setSceneIdx(sceneIdx + 1);
-      setLineIdx(0);
-    }
-  };
-
-  const toggleVoice = () => {
-    setVoiceOn((v) => {
-      const next = !v;
-      if (!next) stopSpeaking();
-      return next;
-    });
-  };
+  const progressPct = Math.min(100, (elapsedMs / TOTAL_FILM_DURATION_MS) * 100);
 
   return (
     <div
-      className={`intro-overlay ${closing ? "is-closing" : ""}`}
+      className={`intro-overlay cinema-flow ${closing ? "is-closing" : ""}`}
       role="dialog"
       aria-modal="true"
-      aria-label="Film Animasi Pembuka Fathur & Maya"
+      aria-label="Film Pendek Dua Rumah — Fathur & Maya"
+      onClick={() => setPlaying((p) => !p)}
     >
-      <div className="intro-inner">
-        {/* Top cinema bar */}
-        <div className="intro-topbar">
-          <div className="intro-brand">
-            <span className="intro-mono">F&amp;M</span>
-            <div>
-              <div className="intro-eyebrow">Film Pembuka · Dua Rumah</div>
-              <div className="intro-title-sm">
-                Babak {scene.roman} — {scene.title}
-              </div>
-            </div>
-          </div>
+      {/* Subtle minimal cinema corner controls */}
+      <div className="cinema-chrome" onClick={(e) => e.stopPropagation()}>
+        <div className="cinema-brand-min">
+          <span className="intro-mono">F&amp;M</span>
+          <span className="cinema-timer">
+            {formatTime(elapsedMs)} / {formatTime(TOTAL_FILM_DURATION_MS)}
+          </span>
+        </div>
 
-          <div className="intro-top-actions">
-            {canSpeak() && (
-              <button
-                type="button"
-                className={`intro-chip ${voiceOn ? "active" : ""}`}
-                onClick={toggleVoice}
-                title="Nyalakan suara narasi Fathur & Maya (browser Speech Synthesis)"
-              >
-                {voiceOn ? "Suara · Aktif" : "Suara · Mati"}
-              </button>
-            )}
-            <button type="button" className="intro-skip" onClick={handleClose}>
-              {isFinale ? "Masuk ke Website →" : "Lewati →"}
+        <div className="intro-top-actions">
+          {canSpeak() && (
+            <button
+              type="button"
+              className={`intro-chip ${voiceOn ? "active" : ""}`}
+              onClick={() => {
+                setVoiceOn((v) => {
+                  if (v) stopSpeaking();
+                  return !v;
+                });
+              }}
+            >
+              {voiceOn ? "Suara · Aktif" : "Suara · Mati"}
             </button>
-          </div>
+          )}
+          <button type="button" className="intro-skip" onClick={handleClose}>
+            Lewati
+          </button>
         </div>
+      </div>
 
-        {/* Animated Dual-POV Stage */}
-        <div className="intro-stage-wrap">
-          <DualHomeStage
-            scene={scene}
-            activeMsgIndex={Math.min(lineIdx, scene.messages.length - 1)}
-            activeSpeaker={spoken.speaker}
-            isSpeaking={playing}
-            cinemaMode
-          />
-        </div>
-
-        {/* Live Spoken Subtitle / Transcript */}
-        <div className={`intro-subtitle speaker-${spoken.speaker}`} aria-live="polite">
-          <div className="sub-meta">
-            <span className="sub-speaker">{spoken.label}</span>
-            {spoken.tone && <span className="sub-tone">{spoken.tone}</span>}
-            <span className="sub-clock">
-              {scene.date} · {scene.time}
-            </span>
-          </div>
-          <p className="sub-line">
-            “{typedText}”
-            {typedText.length < spoken.line.length && <span className="sub-cursor">|</span>}
+      {/* Phase 1: Opening Title Card */}
+      {phase === "opening" && (
+        <div className="cinema-card phase-fade">
+          <span className="cinema-card-eyebrow">Sebuah Film Pendek Tentang Dua Rumah</span>
+          <h1 className="cinema-card-title">
+            Fathur <em>&amp;</em> Maya
+          </h1>
+          <div className="cinema-card-rule" />
+          <p className="cinema-card-sub">
+            Dari dua huruf di ruang tanpa nama, menuju dua ratus delapan ribu lebih pesan hangat
+            antara Tuban dan Kawali.
           </p>
+          <span className="cinema-card-meta">02 Juni 2026 · 426,8 km · Bahasa Indonesia</span>
         </div>
+      )}
 
-        {/* Playback timeline & controls */}
-        <div className="intro-footer-bar">
-          <div className="intro-progress-track">
-            <div className="intro-progress-fill" style={{ width: `${progressPct}%` }} />
+      {/* Phase 2: Intertitle between chapters */}
+      {phase === "intertitle" && (
+        <div className="cinema-card phase-fade" key={`inter-${scene.id}`}>
+          <span className="cinema-card-eyebrow">Babak {scene.roman}</span>
+          <h2 className="cinema-card-chapter">{scene.title}</h2>
+          <div className="cinema-card-rule" />
+          <span className="cinema-card-meta">
+            {scene.date} · {scene.time} · {scene.platform}
+          </span>
+        </div>
+      )}
+
+      {/* Phase 3: Active Dual-POV Film Scene */}
+      {phase === "scene" && (
+        <div className="intro-inner phase-fade" key={`scene-${scene.id}`}>
+          <div className="cinema-scene-eyebrow">
+            <span>Babak {scene.roman}</span>
+            <span>·</span>
+            <span>{scene.title}</span>
+            <span>·</span>
+            <span>{scene.date}</span>
           </div>
 
-          <div className="intro-controls-row">
-            <div className="intro-btn-group">
-              <button type="button" className="intro-btn" onClick={goPrev} disabled={sceneIdx === 0 && lineIdx === 0}>
-                ← Mundur
-              </button>
-              <button type="button" className="intro-btn primary" onClick={() => setPlaying((p) => !p)}>
-                {playing ? "Jeda" : isFinale ? "Putar Lagi" : "Lanjutkan"}
-              </button>
-              <button
-                type="button"
-                className="intro-btn"
-                onClick={isFinale ? handleClose : goNext}
-              >
-                {isFinale ? "Buka Arsip →" : "Lanjut →"}
-              </button>
-            </div>
+          <div className="intro-stage-wrap">
+            <DualHomeStage
+              scene={scene}
+              activeMsgIndex={Math.min(lineIdx, scene.messages.length - 1)}
+              activeSpeaker={spoken.speaker}
+              isSpeaking={playing}
+              cinemaMode
+            />
+          </div>
 
-            <div className="intro-chapter-dots" role="tablist" aria-label="Pilih babak intro">
-              {STORY_SCENES.map((s, idx) => (
-                <button
-                  key={s.id}
-                  type="button"
-                  role="tab"
-                  aria-selected={idx === sceneIdx}
-                  className={`intro-dot ${idx === sceneIdx ? "active" : ""}`}
-                  onClick={() => {
-                    stopSpeaking();
-                    setSceneIdx(idx);
-                    setLineIdx(0);
-                  }}
-                  title={`Babak ${s.roman}: ${s.title}`}
-                >
-                  {s.roman}
-                </button>
-              ))}
+          <div className={`intro-subtitle speaker-${spoken.speaker}`} aria-live="polite">
+            <div className="sub-meta">
+              <span className="sub-speaker">{spoken.label}</span>
+              {spoken.tone && <span className="sub-tone">{spoken.tone}</span>}
+              <span className="sub-clock">{scene.time}</span>
             </div>
+            <p className="sub-line">
+              “{typedText}”
+              {typedText.length < spoken.line.length && <span className="sub-cursor">|</span>}
+            </p>
           </div>
         </div>
+      )}
+
+      {/* Phase 4: Closing Credits */}
+      {phase === "credits" && (
+        <div className="cinema-card phase-fade">
+          <span className="cinema-card-eyebrow">Terima Kasih Sudah Menonton</span>
+          <h2 className="cinema-card-title">
+            Fathur <em>&amp;</em> Maya
+          </h2>
+          <div className="cinema-card-rule" />
+          <p className="cinema-card-sub">
+            208.718 pesan. 179 hari tanpa jeda. 426,8 kilometer yang selalu kalah oleh rindu.
+            <br />
+            Dan masih akan terus berjalan… sampai jarak kita jadi nol.
+          </p>
+          <span className="cinema-card-meta">Dibuat hangat banget oleh acuu, untuk bubie tercinta.</span>
+        </div>
+      )}
+
+      {/* Subtle paused pill only when user taps to pause */}
+      {!playing && !closing && (
+        <div className="cinema-paused-pill">Dijeda · Ketuk layar untuk melanjutkan</div>
+      )}
+
+      {/* Razor-thin bottom cinema progress bar */}
+      <div className="cinema-edge-progress" aria-hidden="true">
+        <div className="cinema-edge-fill" style={{ width: `${progressPct}%` }} />
       </div>
     </div>
   );

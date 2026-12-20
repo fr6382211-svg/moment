@@ -1417,3 +1417,141 @@ footer.site-footer { border-top: 1px solid var(--rule); padding: 52px 28px; text
   .intro-controls-row { flex-direction: column; align-items: stretch; }
   .intro-chapter-dots { justify-content: center; }
 }
+
+/* =========================================
+   SEAMLESS CINEMA FLOW (OPENING / INTERTITLE / CREDITS)
+   ========================================= */
+.cinema-flow {
+  cursor: pointer;
+  flex-direction: column;
+  justify-content: center;
+  padding: 64px 24px 36px;
+}
+.cinema-chrome {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  padding: 18px 26px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  z-index: 105;
+  cursor: default;
+}
+.cinema-brand-min { display: flex; align-items: center; gap: 12px; }
+.cinema-timer {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.6rem;
+  letter-spacing: 0.14em;
+  color: rgba(245, 235, 221, 0.65);
+  font-variant-numeric: tabular-nums;
+}
+
+.phase-fade {
+  animation: cinemaDissolve 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes cinemaDissolve {
+  from { opacity: 0; transform: translateY(10px) scale(0.99); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+.cinema-card {
+  max-width: 680px;
+  text-align: center;
+  padding: 36px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+}
+.cinema-card-eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.62rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #DBA970;
+}
+.cinema-card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(3rem, 7vw, 5.2rem);
+  font-weight: 300;
+  line-height: 0.98;
+  color: #F5EBDD;
+}
+.cinema-card-title em { font-style: italic; color: #DBA970; padding: 0 6px; }
+.cinema-card-chapter {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(2.1rem, 4.8vw, 3.3rem);
+  font-weight: 300;
+  line-height: 1.15;
+  color: #F5EBDD;
+}
+.cinema-card-rule {
+  width: 48px;
+  height: 1px;
+  background: #DBA970;
+  opacity: 0.7;
+}
+.cinema-card-sub {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: clamp(1.18rem, 2.2vw, 1.44rem);
+  line-height: 1.65;
+  color: #D2C0AD;
+  max-width: 560px;
+}
+.cinema-card-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #A48F7D;
+}
+
+.cinema-scene-eyebrow {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #C9B49F;
+}
+
+.cinema-paused-pill {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(20, 14, 10, 0.88);
+  border: 1px solid rgba(219, 169, 112, 0.45);
+  color: #F5EBDD;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.58rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 8px 18px;
+  border-radius: 2px;
+  z-index: 106;
+}
+
+.cinema-edge-progress {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: rgba(245, 235, 221, 0.12);
+  z-index: 108;
+}
+.cinema-edge-fill {
+  height: 100%;
+  background: #DBA970;
+  transition: width 0.25s linear;
+}

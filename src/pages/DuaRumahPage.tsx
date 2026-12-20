@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { DualHomeStage } from "../components/DualHomeStage";
 import { useArchive } from "../context/ArchiveContext";
-import { STORY_SCENES } from "../data/storyScenes";
+import { STORY_SCENES, TOTAL_FILM_DURATION_MS } from "../data/storyScenes";
 import { canSpeak, speakLine, stopSpeaking } from "../lib/voiceNarration";
 
 export function DuaRumahPage() {
@@ -14,11 +14,8 @@ export function DuaRumahPage() {
   const scene = STORY_SCENES[sceneIdx];
   const spoken = scene.transcript[lineIdx] ?? scene.transcript[0];
   const activeMsgIdx = Math.min(lineIdx, scene.messages.length - 1);
-
-  useEffect(() => {
-    setLineIdx(0);
-    stopSpeaking();
-  }, [sceneIdx]);
+  const mins = Math.floor(TOTAL_FILM_DURATION_MS / 60000);
+  const secs = Math.floor((TOTAL_FILM_DURATION_MS % 60000) / 1000);
 
   useEffect(() => {
     if (!playing) {
@@ -41,50 +38,45 @@ export function DuaRumahPage() {
         if (!cancelled) {
           window.setTimeout(() => {
             if (!cancelled) advance();
-          }, 500);
+          }, 550);
         }
       });
-      const safety = window.setTimeout(advance, Math.max(6500, spoken.durationMs ?? 5000) + 4000);
+      const safety = window.setTimeout(advance, spoken.durationMs + 5000);
       return () => {
         cancelled = true;
         window.clearTimeout(safety);
         stopSpeaking();
       };
-    } else {
-      const t = window.setTimeout(advance, spoken.durationMs ?? 4500);
-      return () => window.clearTimeout(t);
     }
+
+    const t = window.setTimeout(advance, spoken.durationMs);
+    return () => window.clearTimeout(t);
   }, [playing, voiceOn, sceneIdx, lineIdx, scene.transcript.length, spoken]);
 
-  useEffect(() => {
-    return () => stopSpeaking();
-  }, []);
-
-  const goScene = (idx: number) => {
-    stopSpeaking();
-    setSceneIdx((idx + STORY_SCENES.length) % STORY_SCENES.length);
-  };
+  useEffect(() => () => stopSpeaking(), []);
 
   return (
     <div className="wrap">
       <div className="chapter-intro">
         <div>
-          <span className="mono-label accent-label">Teater Cerita · Dua Rumah</span>
+          <span className="mono-label accent-label">
+            Film Pendek · {mins}m {String(secs).padStart(2, "0")}d
+          </span>
           <h1>
             Fathur &amp; Maya <em>Berdua</em>
           </h1>
         </div>
         <div className="chapter-intro-right">
           <p>
-            Kisah nyata kita dari sudut pandang dua kamar yang berjarak 426,8 km—lengkap dengan
-            transkrip suara Fathur &amp; Maya dari sapaan pertama sampai saling pulang setiap hari.
+            Kisah nyata kita dalam Bahasa Indonesia dari dua kamar yang berjarak 426,8 km—mengalir
+            sendiri seperti film, hangat, manis, dan penuh tawa dari awal sampai hari ini.
           </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
-            <button className="btn-serif" onClick={() => setPlaying((p) => !p)}>
-              {playing ? "Jeda Cerita" : "Putar Otomatis"}
+            <button className="btn-serif" onClick={openIntro}>
+              Putar Film Layar Penuh
             </button>
-            <button className="btn-ghost" onClick={openIntro}>
-              Layar Penuh (Intro)
+            <button className="btn-ghost" onClick={() => setPlaying((p) => !p)}>
+              {playing ? "Jeda" : "Lanjutkan"}
             </button>
             {canSpeak() && (
               <button
@@ -119,7 +111,6 @@ export function DuaRumahPage() {
         <p className="scene-caption">{scene.caption}</p>
       </div>
 
-      {/* Upgraded Dual-POV Stage with live speaking lips, spotlight & clock */}
       <DualHomeStage
         scene={scene}
         activeMsgIndex={activeMsgIdx}
@@ -127,35 +118,27 @@ export function DuaRumahPage() {
         isSpeaking={playing}
       />
 
-      {/* Active spoken dialogue line */}
       <div className={`screenplay-active speaker-${spoken.speaker}`} aria-live="polite">
         <div className="sub-meta">
           <span className="sub-speaker">{spoken.label}</span>
           {spoken.tone && <span className="sub-tone">{spoken.tone}</span>}
           <span className="sub-clock">
-            Dialog {lineIdx + 1} / {scene.transcript.length}
+            {lineIdx + 1} / {scene.transcript.length}
           </span>
         </div>
         <p className="sub-line">“{spoken.line}”</p>
       </div>
 
-      {/* Screenplay Transcript + Chat Evidence Side-by-Side */}
       <div className="theatre-lower-grid">
         <div className="stage-chat-feed">
           <div className="stage-chat-head">
-            <span className="mono-label accent-label">Transkrip Dialog · Babak {scene.roman}</span>
-            <span className="mono-label">Klik baris untuk lompat</span>
+            <span className="mono-label accent-label">Transkrip Film · Babak {scene.roman}</span>
+            <span className="mono-label">Mengalir otomatis</span>
           </div>
           <div className="transcript-list">
             {scene.transcript.map((tr, i) => (
-              <button
+              <div
                 key={`${scene.id}-tr-${i}`}
-                type="button"
-                onClick={() => {
-                  stopSpeaking();
-                  setPlaying(false);
-                  setLineIdx(i);
-                }}
                 className={`transcript-row sp-${tr.speaker} ${i === lineIdx ? "active" : ""}`}
               >
                 <div className="tr-meta">
@@ -163,7 +146,7 @@ export function DuaRumahPage() {
                   {tr.tone && <span className="tr-tone">{tr.tone}</span>}
                 </div>
                 <p className="tr-text">“{tr.line}”</p>
-              </button>
+              </div>
             ))}
           </div>
         </div>
@@ -171,14 +154,7 @@ export function DuaRumahPage() {
         <div className="stage-chat-feed">
           <div className="stage-chat-head">
             <span className="mono-label accent-label">Chat Asli · Babak {scene.roman}</span>
-            <div className="stage-controls">
-              <button className="text-link" onClick={() => goScene(sceneIdx - 1)}>
-                ← Sebelumnya
-              </button>
-              <button className="text-link" onClick={() => goScene(sceneIdx + 1)}>
-                Berikutnya →
-              </button>
-            </div>
+            <span className="mono-label">{scene.date}</span>
           </div>
           <div className="stage-bubbles">
             {scene.messages.map((m, i) => (
@@ -197,22 +173,6 @@ export function DuaRumahPage() {
             ))}
           </div>
         </div>
-      </div>
-
-      {/* Chapter selector strip */}
-      <div className="scene-strip" role="tablist" aria-label="Pilih babak cerita">
-        {STORY_SCENES.map((s, idx) => (
-          <button
-            key={s.id}
-            role="tab"
-            aria-selected={idx === sceneIdx}
-            className={`scene-pill ${idx === sceneIdx ? "active" : ""}`}
-            onClick={() => goScene(idx)}
-          >
-            <span className="sp-roman">{s.roman}</span>
-            <span className="sp-label">{s.title}</span>
-          </button>
-        ))}
       </div>
     </div>
   );
