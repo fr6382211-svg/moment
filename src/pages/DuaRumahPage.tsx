@@ -10,6 +10,7 @@ export function DuaRumahPage() {
   const [sceneIdx, setSceneIdx] = useState(0);
   const [lineIdx, setLineIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [showPhone, setShowPhone] = useState(true);
 
   const scene = STORY_SCENES[sceneIdx];
   const spoken = scene.transcript[lineIdx] ?? scene.transcript[0];
@@ -56,6 +57,9 @@ export function DuaRumahPage() {
             <button className="btn-ghost" onClick={() => setPlaying((p) => !p)}>
               {playing ? "Jeda" : "Lanjutkan"}
             </button>
+            <button className="btn-ghost" onClick={() => setShowPhone((s) => !s)}>
+              {showPhone ? "Chat · Tampil" : "Chat · Sembunyi"}
+            </button>
             <button className="btn-ghost" onClick={toggleMusic}>
               {musicOn ? `♪ ${songChip} · Aktif` : `♪ ${songChip} · Putar`}
             </button>
@@ -84,6 +88,7 @@ export function DuaRumahPage() {
         activeMsgIndex={activeMsgIdx}
         activeSpeaker={spoken.speaker}
         isSpeaking={playing}
+        showPhonePopup={showPhone}
       />
 
       <div className={`screenplay-active speaker-${spoken.speaker}`} aria-live="polite">

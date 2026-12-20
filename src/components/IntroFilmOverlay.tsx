@@ -28,6 +28,7 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
   const [sceneIdx, setSceneIdx] = useState(0);
   const [lineIdx, setLineIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
+  const [showPhone, setShowPhone] = useState(true);
   const [activeWordIdx, setActiveWordIdx] = useState(0);
   const [closing, setClosing] = useState(false);
   const [elapsedMs, setElapsedMs] = useState(0);
@@ -155,6 +156,14 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
         <div className="intro-top-actions">
           <button
             type="button"
+            className={`intro-chip ${showPhone ? "active" : ""}`}
+            onClick={() => setShowPhone((s) => !s)}
+            title="Tampilkan atau sembunyikan notifikasi chat"
+          >
+            {showPhone ? "Chat · Tampil" : "Chat · Sembunyi"}
+          </button>
+          <button
+            type="button"
             className={`intro-chip ${musicOn ? "active" : ""}`}
             onClick={toggleMusic}
             title="Putar lagu kita (Glenn Fredly - Kasih Putih / Dudy Oris - Laksana Surgaku)"
@@ -225,6 +234,7 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
               activeSpeaker={spoken.speaker}
               isSpeaking={playing}
               cinemaMode
+              showPhonePopup={showPhone}
             />
           </div>
 
