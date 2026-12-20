@@ -1,22 +1,32 @@
+import { useEffect, useMemo, useState } from "react";
 import type { StoryScene } from "../data/storyScenes";
+import { CinemaAtmosphere } from "./CinemaAtmosphere";
 import { PhoneChatPopup } from "./PhoneChatPopup";
 
-function getFathurImage(scene: StoryScene): string {
+function getFathurFrames(scene: StoryScene): string[] {
   if (scene.mood === "lateNight" || scene.fathur.emotion === "pout") {
-    return "/assets/film3d/fathur-pout.jpg";
+    return ["/assets/film3d/fathur-pout.jpg", "/assets/film3d/fathur-pout-2.jpg"];
   }
   if (scene.mood === "sunrise") {
-    return "/assets/film3d/both-sunrise.jpg";
+    return ["/assets/film3d/both-sunrise.jpg"];
   }
-  return "/assets/film3d/fathur-evening.jpg";
+  return [
+    "/assets/film3d/fathur-evening.jpg",
+    "/assets/film3d/fathur-evening-2.jpg",
+    "/assets/film3d/fathur-evening-3.jpg",
+  ];
 }
 
-function getMayaImage(scene: StoryScene): string {
-  if (scene.maya.asleep) return "/assets/film3d/maya-sleep.jpg";
-  if (scene.maya.hasCakeCandle) return "/assets/film3d/maya-birthday.jpg";
-  if (scene.maya.hasRain) return "/assets/film3d/maya-rain.jpg";
-  if (scene.mood === "sunrise") return "/assets/film3d/both-sunrise.jpg";
-  return "/assets/film3d/maya-evening.jpg";
+function getMayaFrames(scene: StoryScene): string[] {
+  if (scene.maya.asleep) return ["/assets/film3d/maya-sleep.jpg"];
+  if (scene.maya.hasCakeCandle) return ["/assets/film3d/maya-birthday.jpg"];
+  if (scene.maya.hasRain) return ["/assets/film3d/maya-rain.jpg"];
+  if (scene.mood === "sunrise") return ["/assets/film3d/both-sunrise.jpg"];
+  return [
+    "/assets/film3d/maya-evening.jpg",
+    "/assets/film3d/maya-evening-2.jpg",
+    "/assets/film3d/maya-evening-3.jpg",
+  ];
 }
 
 interface DualHomeStageProps {
@@ -32,6 +42,7 @@ export function DualHomeStage({
   scene,
   activeMsgIndex,
   activeSpeaker = "none",
+  isSpeaking = true,
   cinemaMode = false,
   showPhonePopup = true,
 }: DualHomeStageProps) {
@@ -39,21 +50,66 @@ export function DualHomeStage({
   const fathurActive = activeSpeaker === "fathur";
   const mayaActive = activeSpeaker === "maya";
 
-  const fathurImg = getFathurImage(scene);
-  const mayaImg = getMayaImage(scene);
+  const fathurFrames = useMemo(() => getFathurFrames(scene), [scene]);
+  const mayaFrames = useMemo(() => getMayaFrames(scene), [scene]);
+
+  const [fathurFrameIdx, setFathurFrameIdx] = useState(0);
+  const [mayaFrameIdx, setMayaFrameIdx] = useState(0);
+
+  // Reset frame index whenever scene changes
+  useEffect(() => {
+    setFathurFrameIdx(0);
+    setMayaFrameIdx(0);
+  }, [scene.id]);
+
+  // Continuous living pose animation loop for Fathur (pauses when film is paused)
+  useEffect(() => {
+    if (!isSpeaking || fathurFrames.length <= 1) return;
+    const intervalMs = fathurActive ? 2100 : 3400;
+    const id = window.setInterval(() => {
+      setFathurFrameIdx((i) => (i + 1) % fathurFrames.length);
+    }, intervalMs);
+    return () => window.clearInterval(id);
+  }, [isSpeaking, fathurActive, fathurFrames.length]);
+
+  // Continuous living pose animation loop for Maya (offset timing so both feel organic)
+  useEffect(() => {
+    if (!isSpeaking || mayaFrames.length <= 1) return;
+    const intervalMs = mayaActive ? 2250 : 3650;
+    const id = window.setInterval(() => {
+      setMayaFrameIdx((i) => (i + 1) % mayaFrames.length);
+    }, intervalMs);
+    return () => window.clearInterval(id);
+  }, [isSpeaking, mayaActive, mayaFrames.length]);
+
+  // Expressive immediate pose reaction whenever a new chat message lands
+  useEffect(() => {
+    if (fathurFrames.length > 1 && fathurActive) {
+      setFathurFrameIdx((activeMsgIndex % (fathurFrames.length - 1)) + 1);
+    }
+    if (mayaFrames.length > 1 && mayaActive) {
+      setMayaFrameIdx((activeMsgIndex % (mayaFrames.length - 1)) + 1);
+    }
+  }, [activeMsgIndex, fathurActive, mayaActive, fathurFrames.length, mayaFrames.length]);
+
+  const activeFathurIdx = Math.min(fathurFrameIdx, fathurFrames.length - 1);
+  const activeMayaIdx = Math.min(mayaFrameIdx, mayaFrames.length - 1);
 
   return (
-    <div className={`cine3d-frame ${cinemaMode ? "is-cinema" : ""}`}>
+    <div className={`cine3d-frame ${cinemaMode ? "is-cinema" : ""} ${!isSpeaking ? "is-paused" : ""}`}>
       {isSunriseFinale ? (
         <div className="cine3d-single">
-          <img
-            src="/assets/film3d/both-sunrise.jpg"
-            alt="Fathur dan Maya tersenyum bersama di bawah matahari pagi"
-            className="cine3d-img ken-burns-slow"
-            onError={(e) => {
-              (e.currentTarget as HTMLImageElement).src = "/assets/film3d/fathur-evening.jpg";
-            }}
-          />
+          <div className="cine3d-actor cine-breath-slow">
+            <img
+              src="/assets/film3d/both-sunrise.jpg"
+              alt="Fathur dan Maya tersenyum bersama di bawah matahari pagi"
+              className="cine3d-frame-img is-visible"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = "/assets/film3d/fathur-evening.jpg";
+              }}
+            />
+          </div>
+          <CinemaAtmosphere mood={scene.mood} side="both" />
           <div className="cine3d-vignette" aria-hidden="true" />
           <div className="cine3d-single-badge">
             <span className="cine3d-dot" />
@@ -67,13 +123,22 @@ export function DualHomeStage({
         </div>
       ) : (
         <div className="cine3d-split">
-          {/* LEFT: FATHUR 3D FILM SHOT */}
+          {/* LEFT: FATHUR ANIMATED 3D CHARACTER SEQUENCE */}
           <div className={`cine3d-shot ${fathurActive ? "is-active" : mayaActive ? "is-soft" : ""}`}>
-            <img
-              key={fathurImg}
-              src={fathurImg}
-              alt={`Fathur di ${scene.fathur.city}`}
-              className="cine3d-img ken-burns-left"
+            <div className={`cine3d-actor cine-breath-left ${fathurActive ? "is-talking" : ""}`}>
+              {fathurFrames.map((src, idx) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`Fathur di ${scene.fathur.city}`}
+                  className={`cine3d-frame-img ${idx === activeFathurIdx ? "is-visible" : ""}`}
+                />
+              ))}
+            </div>
+            <CinemaAtmosphere
+              mood={scene.mood}
+              side="fathur"
+              phonePulse={fathurActive || Boolean(scene.fathur.phoneActive)}
             />
             <div className="cine3d-vignette" aria-hidden="true" />
             <div className="cine3d-corner top-left">
@@ -93,13 +158,29 @@ export function DualHomeStage({
             <span className="cine3d-dist">{scene.distanceLabel}</span>
           </div>
 
-          {/* RIGHT: MAYA 3D FILM SHOT */}
+          {/* RIGHT: MAYA ANIMATED 3D CHARACTER SEQUENCE */}
           <div className={`cine3d-shot ${mayaActive ? "is-active" : fathurActive ? "is-soft" : ""}`}>
-            <img
-              key={mayaImg}
-              src={mayaImg}
-              alt={`Maya di ${scene.maya.city}`}
-              className="cine3d-img ken-burns-right"
+            <div
+              className={`cine3d-actor ${
+                scene.maya.asleep ? "cine-breath-sleep" : "cine-breath-right"
+              } ${mayaActive && !scene.maya.asleep ? "is-talking" : ""}`}
+            >
+              {mayaFrames.map((src, idx) => (
+                <img
+                  key={src}
+                  src={src}
+                  alt={`Maya di ${scene.maya.city}`}
+                  className={`cine3d-frame-img ${idx === activeMayaIdx ? "is-visible" : ""}`}
+                />
+              ))}
+            </div>
+            <CinemaAtmosphere
+              mood={scene.mood}
+              side="maya"
+              hasRain={Boolean(scene.maya.hasRain)}
+              hasCandle={Boolean(scene.maya.hasCakeCandle)}
+              asleep={Boolean(scene.maya.asleep)}
+              phonePulse={mayaActive || Boolean(scene.maya.phoneActive)}
             />
             <div className="cine3d-vignette" aria-hidden="true" />
             <div className="cine3d-corner top-right">

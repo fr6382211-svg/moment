@@ -2128,43 +2128,82 @@ footer.site-footer { border-top: 1px solid var(--rule); padding: 52px 28px; text
   background: #140E0B;
 }
 
-.cine3d-img {
+.cine3d-actor {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  transform-origin: 50% 62%;
+  will-change: transform;
+}
+.cine3d-frame.is-paused .cine3d-actor {
+  animation-play-state: paused !important;
+}
+
+.cine3d-frame-img {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
   object-position: 50% 24%;
   display: block;
-  transform-origin: center 35%;
-  animation: cineFadeIn 0.7s ease both;
+  opacity: 0;
+  transition: opacity 0.65s cubic-bezier(0.37, 0, 0.63, 1);
+  pointer-events: none;
 }
-.cine3d-single .cine3d-img {
+.cine3d-single .cine3d-frame-img {
   object-position: 50% 34%;
 }
-.cine3d-img.ken-burns-left {
-  animation: cineFadeIn 0.7s ease both, kenBurnsLeft 22s ease-in-out infinite alternate;
-}
-.cine3d-img.ken-burns-right {
-  animation: cineFadeIn 0.7s ease both, kenBurnsRight 24s ease-in-out infinite alternate;
-}
-.cine3d-img.ken-burns-slow {
-  animation: cineFadeIn 0.85s ease both, kenBurnsSlow 26s ease-in-out infinite alternate;
+.cine3d-frame-img.is-visible {
+  opacity: 1;
 }
 
-@keyframes cineFadeIn {
-  from { opacity: 0.25; }
-  to { opacity: 1; }
+/* Continuous organic character breathing, head sway & talking liveliness */
+.cine-breath-left {
+  animation: charBreathLeft 6.4s ease-in-out infinite;
 }
-@keyframes kenBurnsLeft {
-  from { transform: scale(1) translate(0, 0); }
-  to { transform: scale(1.06) translate(1.2%, -0.8%); }
+.cine-breath-right {
+  animation: charBreathRight 6.9s ease-in-out infinite;
 }
-@keyframes kenBurnsRight {
-  from { transform: scale(1) translate(0, 0); }
-  to { transform: scale(1.06) translate(-1.2%, -0.8%); }
+.cine-breath-sleep {
+  animation: charBreathSleep 5.2s ease-in-out infinite;
 }
-@keyframes kenBurnsSlow {
-  from { transform: scale(1) translateY(0); }
-  to { transform: scale(1.05) translateY(-1%); }
+.cine-breath-slow {
+  animation: charBreathSlow 11s ease-in-out infinite;
+}
+.cine3d-actor.is-talking {
+  animation-duration: 3.8s;
+}
+
+@keyframes charBreathLeft {
+  0%, 100% { transform: translate(0px, 0px) scale(1.01) rotate(0deg); }
+  25% { transform: translate(3px, -4px) scale(1.032) rotate(0.45deg); }
+  50% { transform: translate(-2px, -1px) scale(1.022) rotate(-0.25deg); }
+  75% { transform: translate(2px, -5px) scale(1.038) rotate(0.35deg); }
+}
+@keyframes charBreathRight {
+  0%, 100% { transform: translate(0px, 0px) scale(1.01) rotate(0deg); }
+  25% { transform: translate(-3px, -4px) scale(1.032) rotate(-0.45deg); }
+  50% { transform: translate(2px, -1px) scale(1.024) rotate(0.25deg); }
+  75% { transform: translate(-2px, -5px) scale(1.038) rotate(-0.35deg); }
+}
+@keyframes charBreathSleep {
+  0%, 100% { transform: translateY(0px) scale(1.01); }
+  50% { transform: translateY(-3px) scale(1.028); }
+}
+@keyframes charBreathSlow {
+  0%, 100% { transform: translate(0px, 0px) scale(1.01); }
+  50% { transform: translate(0px, -4px) scale(1.045); }
+}
+
+.cine3d-fx-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
 }
 
 .cine3d-vignette {
