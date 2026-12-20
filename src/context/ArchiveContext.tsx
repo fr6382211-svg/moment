@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { IntroFilmOverlay } from "../components/IntroFilmOverlay";
 import { LOCAL_SEED_ARCHIVE } from "../data/seedData";
 import {
   createDeepTalkAnswer,
@@ -37,6 +38,8 @@ interface ArchiveContextValue {
   openLetterById: (id: number) => void;
   openPlateLightbox: (plateId: number) => void;
   openPhotoLightbox: (photoId: number, pool?: PhotoItem[]) => void;
+  openIntro: () => void;
+  closeIntro: () => void;
   addWish: (input: { label: string; message: string; author: string }) => Promise<void>;
   addLetter: (input: {
     title: string;
@@ -97,6 +100,13 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
   });
 
   const [activeLetter, setActiveLetter] = useState<LetterItem | null>(null);
+  const [introOpen, setIntroOpen] = useState<boolean>(() => {
+    try {
+      return sessionStorage.getItem("fm_intro_seen_v1") !== "1";
+    } catch {
+      return true;
+    }
+  });
   const [lbList, setLbList] = useState<LightboxEntry[]>([]);
   const [lbIndex, setLbIndex] = useState<number>(0);
   const [lbOpen, setLbOpen] = useState(false);
@@ -146,6 +156,15 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const openLetter = useCallback((letter: LetterItem) => setActiveLetter(letter), []);
+  const openIntro = useCallback(() => setIntroOpen(true), []);
+  const closeIntro = useCallback(() => {
+    setIntroOpen(false);
+    try {
+      sessionStorage.setItem("fm_intro_seen_v1", "1");
+    } catch {
+      // ignore
+    }
+  }, []);
   const openLetterById = useCallback(
     (id: number) => {
       const found = data.letters.find((l) => l.id === id);
@@ -262,6 +281,8 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
         openLetterById,
         openPlateLightbox,
         openPhotoLightbox,
+        openIntro,
+        closeIntro,
         addWish,
         addLetter,
         addDeepTalkAnswer,
@@ -270,6 +291,8 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       }}
     >
       {children}
+
+      {introOpen && <IntroFilmOverlay onClose={closeIntro} />}
 
       {activeLetter && (
         <div className="modal-backdrop" onClick={() => setActiveLetter(null)}>

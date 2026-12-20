@@ -104,7 +104,7 @@ const MOOD_THEME: Record<RoomMood, SkyTheme> = {
   },
 };
 
-function FathurFace({ emotion }: { emotion: FathurEmotion }) {
+function FathurFace({ emotion, talking }: { emotion: FathurEmotion; talking: boolean }) {
   const showBlush =
     emotion === "blush" || emotion === "softLove" || emotion === "shySmile" || emotion === "peaceful";
   const happyEyes = emotion === "happy" || emotion === "softLove" || emotion === "peaceful";
@@ -120,7 +120,6 @@ function FathurFace({ emotion }: { emotion: FathurEmotion }) {
         </>
       )}
 
-      {/* Brows */}
       {poutBrows ? (
         <>
           <path d="M142 167 L153 170" stroke="#2D211B" strokeWidth="1.9" strokeLinecap="round" />
@@ -138,7 +137,6 @@ function FathurFace({ emotion }: { emotion: FathurEmotion }) {
         </>
       )}
 
-      {/* Eyes */}
       {happyEyes ? (
         <>
           <path d="M144 176 Q148.5 171 153 176" stroke="#2A1F1A" strokeWidth="2.1" fill="none" strokeLinecap="round" />
@@ -153,27 +151,32 @@ function FathurFace({ emotion }: { emotion: FathurEmotion }) {
         </g>
       )}
 
-      {/* Mouth */}
-      {emotion === "pout" && (
-        <path d="M156 190 Q160 187 164 190" stroke="#7A4B40" strokeWidth="1.8" fill="none" strokeLinecap="round" />
-      )}
-      {emotion === "apology" && (
-        <path d="M156 191 Q160 188.5 164 191" stroke="#7A4B40" strokeWidth="1.7" fill="none" strokeLinecap="round" />
-      )}
-      {emotion === "curious" && (
-        <path d="M156 189 Q161 191.5 165 188.5" stroke="#7A4B40" strokeWidth="1.7" fill="none" strokeLinecap="round" />
-      )}
-      {(emotion === "happy" || emotion === "softLove" || emotion === "peaceful") && (
-        <path d="M153 188 Q160 195 167 188" stroke="#7A4B40" strokeWidth="1.9" fill="none" strokeLinecap="round" />
-      )}
-      {(emotion === "blush" || emotion === "shySmile") && (
-        <path d="M155 189 Q160 193 165 188.5" stroke="#7A4B40" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+      {talking ? (
+        <ellipse cx="160" cy="190" rx="4.5" ry="3.2" fill="#8C4E42" className="mouth-talk" />
+      ) : (
+        <>
+          {emotion === "pout" && (
+            <path d="M156 190 Q160 187 164 190" stroke="#7A4B40" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+          )}
+          {emotion === "apology" && (
+            <path d="M156 191 Q160 188.5 164 191" stroke="#7A4B40" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+          )}
+          {emotion === "curious" && (
+            <path d="M156 189 Q161 191.5 165 188.5" stroke="#7A4B40" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+          )}
+          {(emotion === "happy" || emotion === "softLove" || emotion === "peaceful") && (
+            <path d="M153 188 Q160 195 167 188" stroke="#7A4B40" strokeWidth="1.9" fill="none" strokeLinecap="round" />
+          )}
+          {(emotion === "blush" || emotion === "shySmile") && (
+            <path d="M155 189 Q160 193 165 188.5" stroke="#7A4B40" strokeWidth="1.8" fill="none" strokeLinecap="round" />
+          )}
+        </>
       )}
     </g>
   );
 }
 
-function MayaFace({ emotion }: { emotion: MayaEmotion }) {
+function MayaFace({ emotion, talking }: { emotion: MayaEmotion; talking: boolean }) {
   const showBlush =
     emotion === "blush" || emotion === "softLove" || emotion === "happy" || emotion === "peaceful";
   const asleep = emotion === "sleep";
@@ -189,7 +192,6 @@ function MayaFace({ emotion }: { emotion: MayaEmotion }) {
         </>
       )}
 
-      {/* Brows */}
       {worried ? (
         <>
           <path d="M142 170 L153 166" stroke="#3B2B23" strokeWidth="1.7" strokeLinecap="round" />
@@ -202,7 +204,6 @@ function MayaFace({ emotion }: { emotion: MayaEmotion }) {
         </>
       )}
 
-      {/* Eyes */}
       {asleep ? (
         <>
           <path d="M144 176 Q148.5 180 153 176" stroke="#2A1F1A" strokeWidth="1.9" fill="none" strokeLinecap="round" />
@@ -222,7 +223,6 @@ function MayaFace({ emotion }: { emotion: MayaEmotion }) {
         </g>
       )}
 
-      {/* Teardrop for Scene VIII */}
       {emotion === "tears" && (
         <g className="char-tear">
           <path d="M146 181 Q143.5 186 146 188 Q148.5 186 146 181 Z" fill="#8CC0D8" opacity="0.9" />
@@ -230,24 +230,29 @@ function MayaFace({ emotion }: { emotion: MayaEmotion }) {
         </g>
       )}
 
-      {/* Mouth */}
-      {asleep && (
-        <path d="M157 189 Q160 191 163 189" stroke="#855248" strokeWidth="1.5" fill="none" strokeLinecap="round" />
-      )}
-      {emotion === "tears" && (
-        <path d="M155 192 Q160 187.5 165 192" stroke="#855248" strokeWidth="1.7" fill="none" strokeLinecap="round" />
-      )}
-      {emotion === "worried" && (
-        <circle cx="160" cy="190" r="2.2" fill="none" stroke="#855248" strokeWidth="1.5" />
-      )}
-      {emotion === "curious" && (
-        <path d="M155 189 Q160 192.2 165 189" stroke="#855248" strokeWidth="1.6" fill="none" strokeLinecap="round" />
-      )}
-      {(emotion === "happy" || emotion === "softLove" || emotion === "peaceful") && (
-        <path d="M153 188 Q160 195 167 188" stroke="#855248" strokeWidth="1.85" fill="none" strokeLinecap="round" />
-      )}
-      {emotion === "blush" && (
-        <path d="M154.5 189 Q160 193.5 165.5 188.8" stroke="#855248" strokeWidth="1.75" fill="none" strokeLinecap="round" />
+      {talking && !asleep ? (
+        <ellipse cx="160" cy="190" rx="4.2" ry="3" fill="#9E5B50" className="mouth-talk" />
+      ) : (
+        <>
+          {asleep && (
+            <path d="M157 189 Q160 191 163 189" stroke="#855248" strokeWidth="1.5" fill="none" strokeLinecap="round" />
+          )}
+          {emotion === "tears" && (
+            <path d="M155 192 Q160 187.5 165 192" stroke="#855248" strokeWidth="1.7" fill="none" strokeLinecap="round" />
+          )}
+          {emotion === "worried" && (
+            <circle cx="160" cy="190" r="2.2" fill="none" stroke="#855248" strokeWidth="1.5" />
+          )}
+          {emotion === "curious" && (
+            <path d="M155 189 Q160 192.2 165 189" stroke="#855248" strokeWidth="1.6" fill="none" strokeLinecap="round" />
+          )}
+          {(emotion === "happy" || emotion === "softLove" || emotion === "peaceful") && (
+            <path d="M153 188 Q160 195 167 188" stroke="#855248" strokeWidth="1.85" fill="none" strokeLinecap="round" />
+          )}
+          {emotion === "blush" && (
+            <path d="M154.5 189 Q160 193.5 165.5 188.8" stroke="#855248" strokeWidth="1.75" fill="none" strokeLinecap="round" />
+          )}
+        </>
       )}
     </g>
   );
@@ -256,47 +261,70 @@ function MayaFace({ emotion }: { emotion: MayaEmotion }) {
 interface DualHomeStageProps {
   scene: StoryScene;
   activeMsgIndex: number;
+  activeSpeaker?: "fathur" | "maya" | "narrator" | "none";
+  isSpeaking?: boolean;
+  cinemaMode?: boolean;
 }
 
-export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
+export function DualHomeStage({
+  scene,
+  activeMsgIndex,
+  activeSpeaker = "none",
+  isSpeaking = false,
+  cinemaMode = false,
+}: DualHomeStageProps) {
   const sky = MOOD_THEME[scene.mood];
   const activeMsg = scene.messages[activeMsgIndex] ?? scene.messages[0];
-  const isFromFathur = activeMsg?.from === "fathur";
-  const isFromMaya = activeMsg?.from === "maya";
+  const fathurActive = activeSpeaker === "fathur";
+  const mayaActive = activeSpeaker === "maya";
+  const fathurDim = mayaActive && !scene.maya.asleep;
+  const mayaDim = fathurActive;
+
+  const orbDir =
+    fathurActive || activeMsg?.from === "fathur"
+      ? "go-right"
+      : mayaActive || activeMsg?.from === "maya"
+      ? "go-left"
+      : "idle";
+
+  const showMotes =
+    scene.mood === "birthday" || scene.mood === "warmGlow" || scene.mood === "sunrise" || scene.mood === "golden";
 
   return (
-    <div className={`stage-shell mood-${scene.mood}`}>
+    <div className={`stage-shell mood-${scene.mood} ${cinemaMode ? "cinema-stage" : ""}`}>
       {/* LEFT HOME — FATHUR (TUBAN) */}
-      <div className="room-panel room-fathur">
+      <div
+        className={`room-panel room-fathur ${fathurActive ? "is-speaking" : ""} ${fathurDim ? "is-listening" : ""}`}
+      >
         <div className="room-label-bar">
-          <span className="mono-label accent-label">POV Fathur</span>
+          <span className="mono-label accent-label">
+            {fathurActive ? "● Fathur sedang bicara" : "POV Fathur"}
+          </span>
           <span className="room-city">{scene.fathur.city}</span>
         </div>
 
         <svg viewBox="0 0 320 300" className="room-svg" role="img" aria-label={`Kamar Fathur di ${scene.fathur.city}`}>
           <defs>
-            <linearGradient id="skyF" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={`skyF-${cinemaMode ? "c" : "p"}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={sky.top} />
               <stop offset="100%" stopColor={sky.bottom} />
             </linearGradient>
-            <radialGradient id="lampGlowF" cx="50%" cy="50%" r="50%">
+            <radialGradient id={`lampGlowF-${cinemaMode ? "c" : "p"}`} cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#FFDFA8" stopOpacity={0.62 * sky.lampOpacity} />
               <stop offset="100%" stopColor="#FFDFA8" stopOpacity="0" />
             </radialGradient>
-            <radialGradient id="phoneGlowF" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FFE8BE" stopOpacity="0.6" />
+            <radialGradient id={`phoneGlowF-${cinemaMode ? "c" : "p"}`} cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FFE8BE" stopOpacity="0.62" />
               <stop offset="100%" stopColor="#FFE8BE" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          {/* Wall & Floor */}
           <rect x="0" y="0" width="320" height="236" fill={sky.roomWall} />
           <rect x="0" y="236" width="320" height="64" fill={sky.roomFloor} />
           <line x1="0" y1="236" x2="320" y2="236" stroke="#C5AC91" strokeWidth="1.5" />
 
           {/* Window overlooking Tuban coastal sky */}
-          <rect x="34" y="28" width="120" height="106" rx="2" fill="url(#skyF)" stroke="#7F6652" strokeWidth="4" />
-          {/* Stars */}
+          <rect x="34" y="28" width="120" height="106" rx="2" fill={`url(#skyF-${cinemaMode ? "c" : "p"})`} stroke="#7F6652" strokeWidth="4" />
           <g opacity={sky.starsOpacity} className="twinkle-group">
             <circle cx="56" cy="48" r="1.4" fill="#FFFBF4" />
             <circle cx="88" cy="42" r="1" fill="#FFFBF4" />
@@ -304,24 +332,19 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
             <circle cx="72" cy="68" r="1.1" fill="#FFFBF4" />
             <circle cx="136" cy="70" r="1" fill="#FFFBF4" />
           </g>
-          {/* Moon */}
           <g opacity={sky.moonOpacity}>
             <circle cx="128" cy="52" r="11" fill="#FFF4D6" />
             <circle cx="133" cy="49" r="9.5" fill={sky.top} />
           </g>
-          {/* Sun / Sunrise */}
           <circle cx="94" cy="112" r="22" fill="#FFE6A8" opacity={sky.sunOpacity} />
-          {/* Tuban calm sea horizon */}
           <rect x="36" y="108" width="116" height="24" fill="#324B5E" opacity="0.45" />
           <path d="M40 116 Q70 112 100 116 T150 116" stroke="#FFF4D6" strokeWidth="1" fill="none" opacity="0.35" />
-          {/* Window mullions */}
           <line x1="94" y1="28" x2="94" y2="134" stroke="#7F6652" strokeWidth="2.5" />
           <line x1="34" y1="84" x2="154" y2="84" stroke="#7F6652" strokeWidth="2.5" />
-          {/* Soft curtain */}
           <path d="M26 24 L48 24 Q42 82 40 144 L26 144 Z" fill="#EFE4D5" opacity="0.88" className="curtain-sway" />
           <path d="M140 24 L162 24 L162 144 L148 144 Q146 82 140 24 Z" fill="#EFE4D5" opacity="0.88" className="curtain-sway" />
 
-          {/* Shelf & note */}
+          {/* Shelf, books, clock & note */}
           <rect x="210" y="64" width="84" height="6" rx="1" fill="#9E7E64" />
           <rect x="218" y="42" width="10" height="22" fill="#6D7D67" />
           <rect x="230" y="46" width="12" height="18" fill="#A95446" />
@@ -329,25 +352,35 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
           <rect x="268" y="76" width="22" height="20" fill="#FFF8EC" stroke="#D7C3AA" strokeWidth="0.8" transform="rotate(4 278 86)" />
           <text x="279" y="88" textAnchor="middle" fontSize="5" fill="#635147" fontFamily="monospace" transform="rotate(4 278 86)">12 Apr</text>
 
-          {/* Warm desk lamp */}
-          <circle cx="62" cy="184" r="68" fill="url(#lampGlowF)" />
+          {/* Desk lamp + digital clock */}
+          <circle cx="62" cy="184" r="68" fill={`url(#lampGlowF-${cinemaMode ? "c" : "p"})`} />
           <rect x="24" y="218" width="76" height="44" rx="2" fill="#9B7A5E" />
-          <rect x="46" y="212" width="32" height="6" fill="#6B513D" />
-          <line x1="62" y1="212" x2="62" y2="180" stroke="#6B513D" strokeWidth="3" />
-          <path d="M44 182 L80 182 L72 162 L52 162 Z" fill="#D8A774" stroke="#6B513D" strokeWidth="1.2" />
+          <rect x="29" y="205" width="32" height="13" rx="2" fill="#2A1F1A" />
+          <text x="45" y="214" textAnchor="middle" fontSize="6.5" fill="#FFE2A8" fontFamily="monospace">{scene.clockDisplay}</text>
+          <rect x="52" y="212" width="26" height="6" fill="#6B513D" />
+          <line x1="65" y1="212" x2="65" y2="180" stroke="#6B513D" strokeWidth="3" />
+          <path d="M47 182 L83 182 L75 162 L55 162 Z" fill="#D8A774" stroke="#6B513D" strokeWidth="1.2" />
 
           {/* Steaming warm mug */}
-          <rect x="78" y="206" width="13" height="12" rx="2" fill="#FFF8EC" stroke="#8C7360" strokeWidth="1" />
-          <path d="M91 209 Q96 212 91 215" fill="none" stroke="#8C7360" strokeWidth="1.1" />
-          <path d="M82 203 Q80 198 83 194" stroke="#FFFFFF" strokeWidth="1.1" fill="none" opacity="0.65" className="steam-rise" />
+          <rect x="81" y="206" width="13" height="12" rx="2" fill="#FFF8EC" stroke="#8C7360" strokeWidth="1" />
+          <path d="M94 209 Q99 212 94 215" fill="none" stroke="#8C7360" strokeWidth="1.1" />
+          <path d="M85 203 Q83 198 86 194" stroke="#FFFFFF" strokeWidth="1.1" fill="none" opacity="0.65" className="steam-rise" />
 
-          {/* Bed / Cozy Cushion */}
+          {/* Bed */}
           <rect x="116" y="220" width="174" height="58" rx="8" fill="#B89B82" />
           <rect x="122" y="212" width="52" height="24" rx="8" fill="#FFF6E8" stroke="#D9C4AA" strokeWidth="1" />
 
+          {/* Warm dust motes */}
+          {showMotes && (
+            <g className="motes-float" fill="#FFE6A8" opacity="0.65">
+              <circle cx="80" cy="145" r="1.5" />
+              <circle cx="240" cy="128" r="1.3" />
+              <circle cx="195" cy="108" r="1.2" />
+            </g>
+          )}
+
           {/* Character: Fathur */}
-          <g className="char-breathe">
-            {/* Shoulders / Hoodie or Jacket */}
+          <g className={`char-breathe ${fathurActive ? "char-tilt-right" : ""}`}>
             <path
               d="M124 252 Q126 206 160 202 Q194 206 196 252 Z"
               fill={scene.fathur.wearingJacket ? "#3A4047" : "#6F4E42"}
@@ -357,35 +390,28 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
             {scene.fathur.wearingJacket && (
               <path d="M150 204 L160 248 L170 204" fill="#EFE4D5" stroke="#2A1F1A" strokeWidth="1" />
             )}
-            {/* Neck */}
             <rect x="153" y="194" width="14" height="14" rx="4" fill="#E6BC9A" />
-            {/* Head */}
             <circle cx="160" cy="174" r="28" fill="#ECC3A0" stroke="#2A1F1A" strokeWidth="1.3" />
-            {/* Ears */}
             <circle cx="132" cy="176" r="4.5" fill="#E4B894" />
             <circle cx="188" cy="176" r="4.5" fill="#E4B894" />
-            {/* Soft dark wavy hair */}
             <path
               d="M131 174 Q130 142 160 141 Q190 142 189 174 Q183 156 170 156 Q158 159 150 153 Q138 158 131 174 Z"
               fill="#2B211C"
             />
             <path d="M148 148 Q160 143 174 149" stroke="#4D3D35" strokeWidth="2" fill="none" strokeLinecap="round" opacity="0.5" />
 
-            <FathurFace emotion={scene.fathur.emotion} />
+            <FathurFace emotion={scene.fathur.emotion} talking={fathurActive && isSpeaking} />
 
-            {/* Phone + glowing screen */}
             {scene.fathur.phoneActive && (
-              <g className={isFromFathur ? "phone-send-pulse" : ""}>
-                <circle cx="204" cy="206" r="30" fill="url(#phoneGlowF)" />
+              <g className={fathurActive || activeMsg?.from === "fathur" ? "phone-send-pulse" : ""}>
+                <circle cx="204" cy="206" r="30" fill={`url(#phoneGlowF-${cinemaMode ? "c" : "p"})`} />
                 <rect x="196" y="193" width="16" height="26" rx="3" fill="#2A1F1A" transform="rotate(-14 204 206)" />
                 <rect x="198" y="195.5" width="12" height="20" rx="1.5" fill="#FFF2D6" transform="rotate(-14 204 206)" />
-                {/* Hand holding phone */}
                 <circle cx="196" cy="214" r="6" fill="#ECC3A0" stroke="#2A1F1A" strokeWidth="1" />
               </g>
             )}
           </g>
 
-          {/* Subtle floating heart */}
           {scene.fathur.hasHeartGlow && (
             <path
               d="M214 146 C214 140 205 140 205 146 C205 151 214 157 214 157 C214 157 223 151 223 146 C223 140 214 140 214 146 Z"
@@ -401,52 +427,57 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
           <path d="M277 218 Q286 200 282 194 Q277 204 277 218 Z" fill="#778E70" />
         </svg>
 
-        <div className="pov-thought">
-          <span className="mono-label">Isi Hati · {scene.fathur.activity}</span>
-          <p>{scene.fathur.thought}</p>
-        </div>
+        {!cinemaMode && (
+          <div className="pov-thought">
+            <span className="mono-label">Isi Hati · {scene.fathur.activity}</span>
+            <p>{scene.fathur.thought}</p>
+          </div>
+        )}
       </div>
 
       {/* CENTER BRIDGE — 426,8 KM */}
       <div className="bridge-col" aria-hidden="true">
         <div className="bridge-line" />
-        <div className={`bridge-orb ${isFromFathur ? "go-right" : isFromMaya ? "go-left" : "idle"}`}>
-          {scene.mood === "sunrise" ? "♡" : "✦"}
+        <div className={`bridge-orb ${orbDir}`}>
+          {scene.mood === "sunrise" ? "♡" : fathurActive ? "→" : mayaActive ? "←" : "✦"}
         </div>
         <div className="bridge-badge">{scene.distanceLabel}</div>
         <div className="bridge-line" />
       </div>
 
       {/* RIGHT HOME — MAYA (KAWALI · TASIKMALAYA) */}
-      <div className="room-panel room-maya">
+      <div
+        className={`room-panel room-maya ${mayaActive ? "is-speaking" : ""} ${mayaDim ? "is-listening" : ""}`}
+      >
         <div className="room-label-bar">
-          <span className="mono-label accent-label">POV Maya</span>
+          <span className="mono-label accent-label">
+            {mayaActive ? (scene.maya.asleep ? "● Maya tertidur" : "● Maya sedang bicara") : "POV Maya"}
+          </span>
           <span className="room-city">{scene.maya.city}</span>
         </div>
 
         <svg viewBox="0 0 320 300" className="room-svg" role="img" aria-label={`Kamar Maya di ${scene.maya.city}`}>
           <defs>
-            <linearGradient id="skyM" x1="0" y1="0" x2="0" y2="1">
+            <linearGradient id={`skyM-${cinemaMode ? "c" : "p"}`} x1="0" y1="0" x2="0" y2="1">
               <stop offset="0%" stopColor={sky.top} />
               <stop offset="100%" stopColor={sky.bottom} />
             </linearGradient>
-            <radialGradient id="lampGlowM" cx="50%" cy="50%" r="50%">
+            <radialGradient id={`lampGlowM-${cinemaMode ? "c" : "p"}`} cx="50%" cy="50%" r="50%">
               <stop offset="0%" stopColor="#FFE1B0" stopOpacity={0.68 * sky.lampOpacity} />
               <stop offset="100%" stopColor="#FFE1B0" stopOpacity="0" />
             </radialGradient>
-            <radialGradient id="phoneGlowM" cx="50%" cy="50%" r="50%">
-              <stop offset="0%" stopColor="#FFE8C2" stopOpacity="0.6" />
+            <radialGradient id={`phoneGlowM-${cinemaMode ? "c" : "p"}`} cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stopColor="#FFE8C2" stopOpacity="0.62" />
               <stop offset="100%" stopColor="#FFE8C2" stopOpacity="0" />
             </radialGradient>
           </defs>
 
-          {/* Wall & Floor */}
           <rect x="0" y="0" width="320" height="236" fill={sky.roomWall} />
           <rect x="0" y="236" width="320" height="64" fill={sky.roomFloor} />
           <line x1="0" y1="236" x2="320" y2="236" stroke="#C5AC91" strokeWidth="1.5" />
 
           {/* Window overlooking Priangan hills */}
-          <rect x="166" y="28" width="120" height="106" rx="2" fill="url(#skyM)" stroke="#7F6652" strokeWidth="4" />
+          <rect x="166" y="28" width="120" height="106" rx="2" fill={`url(#skyM-${cinemaMode ? "c" : "p"})`} stroke="#7F6652" strokeWidth="4" />
           <g opacity={sky.starsOpacity} className="twinkle-group">
             <circle cx="192" cy="46" r="1.4" fill="#FFFBF4" />
             <circle cx="222" cy="40" r="1.1" fill="#FFFBF4" />
@@ -458,10 +489,8 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
             <circle cx="205" cy="49" r="8.6" fill={sky.top} />
           </g>
           <circle cx="226" cy="108" r="22" fill="#FFE6A8" opacity={sky.sunOpacity} />
-          {/* West Java soft rolling hills */}
           <path d="M168 132 L168 110 Q200 92 228 110 Q258 94 284 108 L284 132 Z" fill="#415249" opacity="0.58" />
 
-          {/* Rain streaks for Scene VIII */}
           {scene.maya.hasRain && (
             <g className="rain-streaks" stroke="#DCE7EF" strokeWidth="1.2" opacity="0.78">
               <line x1="184" y1="36" x2="176" y2="56" />
@@ -474,10 +503,8 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
             </g>
           )}
 
-          {/* Window mullions */}
           <line x1="226" y1="28" x2="226" y2="134" stroke="#7F6652" strokeWidth="2.5" />
           <line x1="166" y1="84" x2="286" y2="84" stroke="#7F6652" strokeWidth="2.5" />
-          {/* Fairy lights draped over window */}
           <path d="M160 28 Q226 44 292 28" stroke="#9E7E64" strokeWidth="0.9" fill="none" />
           {[174, 194, 214, 234, 254, 274].map((x, i) => (
             <circle
@@ -490,7 +517,6 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
               className="twinkle-dot"
             />
           ))}
-          {/* Curtains */}
           <path d="M158 24 L178 24 Q174 82 172 144 L158 144 Z" fill="#EFE4D5" opacity="0.88" className="curtain-sway" />
           <path d="M274 24 L294 24 L294 144 L280 144 Q278 82 274 24 Z" fill="#EFE4D5" opacity="0.88" className="curtain-sway" />
 
@@ -502,54 +528,57 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
           <rect x="34" y="76" width="22" height="20" fill="#FFF8EC" stroke="#D7C3AA" strokeWidth="0.8" transform="rotate(-4 45 86)" />
           <text x="45" y="88" textAnchor="middle" fontSize="5" fill="#635147" fontFamily="monospace" transform="rotate(-4 45 86)">30 Jun</text>
 
-          {/* Nightstand & lamp */}
-          <circle cx="258" cy="184" r="68" fill="url(#lampGlowM)" />
+          {/* Nightstand, lamp & digital clock */}
+          <circle cx="258" cy="184" r="68" fill={`url(#lampGlowM-${cinemaMode ? "c" : "p"})`} />
           <rect x="220" y="218" width="76" height="44" rx="2" fill="#9B7A5E" />
-          <rect x="242" y="212" width="32" height="6" fill="#6B513D" />
-          <line x1="258" y1="212" x2="258" y2="180" stroke="#6B513D" strokeWidth="3" />
-          <path d="M240 182 L276 182 L268 162 L248 162 Z" fill="#E3B383" stroke="#6B513D" strokeWidth="1.2" />
+          <rect x="259" y="205" width="32" height="13" rx="2" fill="#2A1F1A" />
+          <text x="275" y="214" textAnchor="middle" fontSize="6.5" fill="#FFE2A8" fontFamily="monospace">{scene.clockDisplay}</text>
+          <rect x="236" y="212" width="26" height="6" fill="#6B513D" />
+          <line x1="249" y1="212" x2="249" y2="180" stroke="#6B513D" strokeWidth="3" />
+          <path d="M231 182 L267 182 L259 162 L239 162 Z" fill="#E3B383" stroke="#6B513D" strokeWidth="1.2" />
 
-          {/* Birthday cupcake candle for Scene IV */}
           {scene.maya.hasCakeCandle && (
             <g>
-              <rect x="228" y="205" width="18" height="13" rx="3" fill="#B97365" />
-              <path d="M226 205 Q237 197 248 205 Z" fill="#FFF6E8" />
-              <rect x="235.5" y="191" width="3" height="10" fill="#DBA970" />
-              <ellipse cx="237" cy="187" rx="3" ry="5" fill="#FFD166" className="candle-flicker" />
-              <circle cx="237" cy="187" r="10" fill="#FFD166" opacity="0.28" className="candle-flicker" />
+              <rect x="222" y="205" width="18" height="13" rx="3" fill="#B97365" />
+              <path d="M220 205 Q231 197 242 205 Z" fill="#FFF6E8" />
+              <rect x="229.5" y="191" width="3" height="10" fill="#DBA970" />
+              <ellipse cx="231" cy="187" rx="3" ry="5" fill="#FFD166" className="candle-flicker" />
+              <circle cx="231" cy="187" r="10" fill="#FFD166" opacity="0.28" className="candle-flicker" />
             </g>
           )}
 
-          {/* Bed / Cozy Cushion */}
+          {/* Bed */}
           <rect x="30" y="220" width="176" height="58" rx="8" fill="#C4A592" />
           <rect x="148" y="212" width="52" height="24" rx="8" fill="#FFF6E8" stroke="#D9C4AA" strokeWidth="1" />
 
+          {showMotes && (
+            <g className="motes-float" fill="#FFE6A8" opacity="0.65">
+              <circle cx="110" cy="128" r="1.4" />
+              <circle cx="72" cy="152" r="1.5" />
+              <circle cx="240" cy="138" r="1.2" />
+            </g>
+          )}
+
           {/* Character: Maya */}
-          <g className={scene.maya.asleep ? "char-sleep" : "char-breathe"}>
-            {/* Hijab back drape & shoulders */}
+          <g className={`${scene.maya.asleep ? "char-sleep" : "char-breathe"} ${mayaActive && !scene.maya.asleep ? "char-tilt-left" : ""}`}>
             <path d="M120 252 Q122 200 160 198 Q198 200 200 252 Z" fill="#7D8C78" stroke="#2A1F1A" strokeWidth="1.35" />
-            {/* Soft warm scarf outer curve */}
             <path
               d="M126 202 Q125 142 160 139 Q195 142 194 202 Q178 214 160 214 Q142 214 126 202 Z"
               fill="#D9C3B4"
               stroke="#2A1F1A"
               strokeWidth="1.3"
             />
-            {/* Soft hijab fold shadow */}
             <path d="M132 196 Q160 210 188 196" fill="none" stroke="#B79D8C" strokeWidth="1.4" opacity="0.7" />
-            {/* Inner face framed gently by hijab */}
             <ellipse cx="160" cy="176" rx="22.5" ry="25" fill="#F2CAA8" stroke="#2A1F1A" strokeWidth="1.1" />
-            <MayaFace emotion={scene.maya.emotion} />
+            <MayaFace emotion={scene.maya.emotion} talking={mayaActive && isSpeaking} />
 
-            {/* Cozy blanket over legs when asleep */}
             {scene.maya.asleep && (
               <path d="M112 224 Q160 214 204 226 L204 268 L112 268 Z" fill="#B57E74" opacity="0.92" />
             )}
 
-            {/* Phone + optional no-signal icon */}
             {scene.maya.phoneActive && (
-              <g className={isFromMaya ? "phone-send-pulse" : ""}>
-                <circle cx="116" cy="206" r="30" fill="url(#phoneGlowM)" />
+              <g className={mayaActive || activeMsg?.from === "maya" ? "phone-send-pulse" : ""}>
+                <circle cx="116" cy="206" r="30" fill={`url(#phoneGlowM-${cinemaMode ? "c" : "p"})`} />
                 <rect x="108" y="193" width="16" height="26" rx="3" fill="#2A1F1A" transform="rotate(14 116 206)" />
                 <rect x="110" y="195.5" width="12" height="20" rx="1.5" fill={scene.maya.hasNoSignal ? "#DFE5EA" : "#FFF2D6"} transform="rotate(14 116 206)" />
                 {scene.maya.hasNoSignal && (
@@ -560,7 +589,6 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
             )}
           </g>
 
-          {/* Gentle Zzz when asleep */}
           {scene.maya.asleep && (
             <g className="zzz-float" fill="#635147" fontFamily="Georgia, serif" fontStyle="italic">
               <text x="118" y="150" fontSize="13">z</text>
@@ -569,7 +597,6 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
             </g>
           )}
 
-          {/* Subtle floating heart */}
           {scene.maya.hasHeartGlow && (
             <path
               d="M106 146 C106 140 97 140 97 146 C97 151 106 157 106 157 C106 157 115 151 115 146 C115 140 106 140 106 146 Z"
@@ -579,7 +606,6 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
             />
           )}
 
-          {/* No quota subtle label */}
           {scene.maya.hasNoSignal && (
             <text x="72" y="182" textAnchor="middle" fontSize="7" fill="#A95446" fontFamily="monospace">
               kuota habis
@@ -587,10 +613,12 @@ export function DualHomeStage({ scene, activeMsgIndex }: DualHomeStageProps) {
           )}
         </svg>
 
-        <div className="pov-thought">
-          <span className="mono-label">Isi Hati · {scene.maya.activity}</span>
-          <p>{scene.maya.thought}</p>
-        </div>
+        {!cinemaMode && (
+          <div className="pov-thought">
+            <span className="mono-label">Isi Hati · {scene.maya.activity}</span>
+            <p>{scene.maya.thought}</p>
+          </div>
+        )}
       </div>
     </div>
   );

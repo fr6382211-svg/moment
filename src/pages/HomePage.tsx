@@ -38,7 +38,7 @@ function useDuration(originIso: string) {
 }
 
 export function HomePage() {
-  const { data, openPlateLightbox, openLetterById, addWish } = useArchive();
+  const { data, openPlateLightbox, openLetterById, openIntro, addWish } = useArchive();
   const dur = useDuration(data.siteConfig.origin_timestamp);
   const [showWishForm, setShowWishForm] = useState(false);
   const [wishAuthor, setWishAuthor] = useState("Maya");
@@ -131,11 +131,11 @@ export function HomePage() {
             </div>
           </div>
           <div className="cover-actions">
-            <Link to="/cerita" className="btn-serif">
-              Putar Animasi Dua Rumah
-            </Link>
-            <Link to="/linimasa" className="text-link">
-              Ikuti Perjalanan →
+            <button type="button" className="btn-serif" onClick={openIntro}>
+              Putar Film Pembuka
+            </button>
+            <Link to="/cerita" className="text-link">
+              Buka Dua Rumah →
             </Link>
           </div>
         </div>
