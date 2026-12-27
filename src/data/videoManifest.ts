@@ -15,6 +15,8 @@ export const AVAILABLE_FILM_VIDEOS = new Set<string>([
   // "both-sunrise",
 ]);
 
+import { assetUrl } from "../lib/assetUrl";
+
 export function getFilmVideoSrc(clipKey: string): string | null {
-  return AVAILABLE_FILM_VIDEOS.has(clipKey) ? `/assets/film3d/${clipKey}.mp4` : null;
+  return AVAILABLE_FILM_VIDEOS.has(clipKey) ? assetUrl(`/assets/film3d/${clipKey}.mp4`) : null;
 }

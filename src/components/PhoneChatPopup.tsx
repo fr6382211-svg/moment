@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import type { StoryScene } from "../data/storyScenes";
+import { assetUrl } from "../lib/assetUrl";
 
 interface PhoneChatPopupProps {
   scene: StoryScene;
@@ -57,7 +58,7 @@ export function PhoneChatPopup({
 
   const resolvedAvatar =
     avatarSrc ??
-    (isFathur ? "/assets/film3d/fathur-evening.jpg" : "/assets/film3d/maya-evening.jpg");
+    assetUrl(isFathur ? "/assets/film3d/fathur-evening.jpg" : "/assets/film3d/maya-evening.jpg");
 
   return (
     <div

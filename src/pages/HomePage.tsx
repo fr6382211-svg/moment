@@ -2,6 +2,7 @@ import { FormEvent, MouseEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useArchive } from "../context/ArchiveContext";
 import { generateWithDeepSeek } from "../lib/aiApi";
+import { assetUrl } from "../lib/assetUrl";
 
 const HUG_WHISPERS = [
   "Pelukan nyampe ke Kawali dalam 0,01 detik~",
@@ -292,7 +293,7 @@ export function HomePage() {
             </div>
             <div className="plate-crop">
               <img
-                src={coverMainPhoto?.image_url ?? "/assets/koleksi/pilihan-kita-01.jpg"}
+                src={coverMainPhoto?.image_url ?? assetUrl("/assets/koleksi/pilihan-kita-01.jpg")}
                 alt="Potret Maya Azahra"
                 style={{ objectPosition: "50% 20%" }}
               />
@@ -304,7 +305,7 @@ export function HomePage() {
           >
             <div className="plate-crop">
               <img
-                src={coverSubPhoto?.image_url ?? "/assets/koleksi/agustus-22-01.jpg"}
+                src={coverSubPhoto?.image_url ?? assetUrl("/assets/koleksi/agustus-22-01.jpg")}
                 alt="Potret Maya"
                 style={{ objectPosition: "50% 20%" }}
               />

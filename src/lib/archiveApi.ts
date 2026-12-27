@@ -7,7 +7,17 @@ import type {
   LetterItem,
   WishItem,
 } from "../types/archive";
+import { assetUrl } from "./assetUrl";
 import { supabase } from "./supabaseClient";
+
+function normalizeArchiveAssets(archive: FullArchiveData): FullArchiveData {
+  return {
+    ...archive,
+    chatPlates: archive.chatPlates.map((p) => ({ ...p, image_url: assetUrl(p.image_url) })),
+    photos: archive.photos.map((p) => ({ ...p, image_url: assetUrl(p.image_url) })),
+    places: archive.places.map((p) => ({ ...p, image_url: assetUrl(p.image_url) })),
+  };
+}
 
 const LOCAL_CACHE_KEY = "fm_archive_local_writes_v1";
 
@@ -38,14 +48,14 @@ function saveLocalWrites(data: LocalWrites) {
 
 function mergeWithLocalFallback(): FullArchiveData {
   const local = readLocalWrites();
-  return {
+  return normalizeArchiveAssets({
     ...LOCAL_SEED_ARCHIVE,
     wishes: [...LOCAL_SEED_ARCHIVE.wishes, ...local.wishes],
     letters: [...LOCAL_SEED_ARCHIVE.letters, ...local.letters],
     deepTalkQuestions: [...LOCAL_SEED_ARCHIVE.deepTalkQuestions, ...local.questions],
     deepTalkAnswers: [...local.answers, ...LOCAL_SEED_ARCHIVE.deepTalkAnswers],
     source: "local",
-  };
+  });
 }
 
 export async function loadArchiveData(): Promise<FullArchiveData> {
@@ -93,7 +103,7 @@ export async function loadArchiveData(): Promise<FullArchiveData> {
       ].some(Boolean);
 
       if (!hasError && configRes.data && (platesRes.data?.length ?? 0) > 0) {
-        return {
+        return normalizeArchiveAssets({
           siteConfig: configRes.data,
           chatPlates: platesRes.data ?? LOCAL_SEED_ARCHIVE.chatPlates,
           timelineChapters: timelineRes.data ?? LOCAL_SEED_ARCHIVE.timelineChapters,
@@ -109,7 +119,7 @@ export async function loadArchiveData(): Promise<FullArchiveData> {
               : LOCAL_SEED_ARCHIVE.deepTalkQuestions,
           deepTalkAnswers: answersRes.data ?? [],
           source: "supabase",
-        };
+        });
       }
     } catch {
       // Fallback below
@@ -122,7 +132,7 @@ export async function loadArchiveData(): Promise<FullArchiveData> {
     if (res.ok) {
       const json = (await res.json()) as { ok: boolean; data?: FullArchiveData };
       if (json.ok && json.data?.siteConfig) {
-        return { ...json.data, source: "api" };
+        return normalizeArchiveAssets({ ...json.data, source: "api" });
       }
     }
   } catch {

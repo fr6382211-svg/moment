@@ -1,6 +1,7 @@
 import { type CSSProperties, type MouseEvent, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import type { SpokenLine, StoryScene } from "../data/storyScenes";
 import { getFilmVideoSrc } from "../data/videoManifest";
+import { assetUrl } from "../lib/assetUrl";
 import { CinemaAtmosphere } from "./CinemaAtmosphere";
 import { PhoneChatPopup } from "./PhoneChatPopup";
 
@@ -24,27 +25,27 @@ function classifyActing(line?: SpokenLine): { mood: ActingMood; isSweet: boolean
 
 function getFathurFrames(scene: StoryScene): string[] {
   if (scene.mood === "lateNight" || scene.fathur.emotion === "pout") {
-    return ["/assets/film3d/fathur-pout.jpg", "/assets/film3d/fathur-pout-2.jpg"];
+    return [assetUrl("/assets/film3d/fathur-pout.jpg"), assetUrl("/assets/film3d/fathur-pout-2.jpg")];
   }
   if (scene.mood === "sunrise") {
-    return ["/assets/film3d/both-sunrise.jpg"];
+    return [assetUrl("/assets/film3d/both-sunrise.jpg")];
   }
   return [
-    "/assets/film3d/fathur-evening.jpg",
-    "/assets/film3d/fathur-evening-2.jpg",
-    "/assets/film3d/fathur-evening-3.jpg",
+    assetUrl("/assets/film3d/fathur-evening.jpg"),
+    assetUrl("/assets/film3d/fathur-evening-2.jpg"),
+    assetUrl("/assets/film3d/fathur-evening-3.jpg"),
   ];
 }
 
 function getMayaFrames(scene: StoryScene): string[] {
-  if (scene.maya.asleep) return ["/assets/film3d/maya-sleep.jpg"];
-  if (scene.maya.hasCakeCandle) return ["/assets/film3d/maya-birthday.jpg"];
-  if (scene.maya.hasRain) return ["/assets/film3d/maya-rain.jpg"];
-  if (scene.mood === "sunrise") return ["/assets/film3d/both-sunrise.jpg"];
+  if (scene.maya.asleep) return [assetUrl("/assets/film3d/maya-sleep.jpg")];
+  if (scene.maya.hasCakeCandle) return [assetUrl("/assets/film3d/maya-birthday.jpg")];
+  if (scene.maya.hasRain) return [assetUrl("/assets/film3d/maya-rain.jpg")];
+  if (scene.mood === "sunrise") return [assetUrl("/assets/film3d/both-sunrise.jpg")];
   return [
-    "/assets/film3d/maya-evening.jpg",
-    "/assets/film3d/maya-evening-2.jpg",
-    "/assets/film3d/maya-evening-3.jpg",
+    assetUrl("/assets/film3d/maya-evening.jpg"),
+    assetUrl("/assets/film3d/maya-evening-2.jpg"),
+    assetUrl("/assets/film3d/maya-evening-3.jpg"),
   ];
 }
 
@@ -248,11 +249,11 @@ export function DualHomeStage({
             <div className="cine3d-actor-parallax">
               <div className={`cine3d-actor cine-breath-slow ${actingMood === "laugh" ? "act-laugh" : actingMood === "shy" ? "act-shy" : ""}`}>
                 <img
-                  src="/assets/film3d/both-sunrise.jpg"
+                  src={assetUrl("/assets/film3d/both-sunrise.jpg")}
                   alt="Fathur dan Maya tersenyum bersama di bawah matahari pagi"
                   className="cine3d-frame-img is-visible"
                   onError={(e) => {
-                    (e.currentTarget as HTMLImageElement).src = "/assets/film3d/fathur-evening.jpg";
+                    (e.currentTarget as HTMLImageElement).src = assetUrl("/assets/film3d/fathur-evening.jpg");
                   }}
                 />
               </div>
