@@ -100,12 +100,6 @@ export function MapPage() {
             Tasikmalaya, Kawali &amp; <em>Tuban</em>
           </h1>
         </div>
-        <div className="chapter-intro-right">
-          <p>
-            Peta sungguhan buat ngelihat seberapa jauh sih kangennya acuu ke kamuu—ketuk nama kota
-            atau jaraknya biar petanya terbang ke sana yaa, bubie.
-          </p>
-        </div>
       </div>
 
       <div className="atlas-layout">

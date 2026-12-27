@@ -37,7 +37,7 @@ interface ArchiveContextValue {
   openLetter: (letter: LetterItem) => void;
   openLetterById: (id: number) => void;
   openPlateLightbox: (plateId: number) => void;
-  openPhotoLightbox: (photoId: number, pool?: PhotoItem[]) => void;
+  openPhotoLightbox: (photoId: number, pool?: PhotoItem[], autoSlideshow?: boolean) => void;
   openIntro: () => void;
   closeIntro: () => void;
   addWish: (input: { label: string; message: string; author: string }) => Promise<void>;
@@ -186,8 +186,8 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
   );
 
   const openPhotoLightbox = useCallback(
-    (photoId: number, pool?: PhotoItem[]) => {
-      setSlideshow(false);
+    (photoId: number, pool?: PhotoItem[], autoSlideshow = false) => {
+      setSlideshow(autoSlideshow);
       const srcPool = pool ?? data.photos;
       const entries = srcPool.map(photoToEntry);
       const idx = Math.max(0, srcPool.findIndex((p) => p.id === photoId));

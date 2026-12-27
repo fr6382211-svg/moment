@@ -22,8 +22,7 @@ export const SITE_CONFIG: SiteConfig = {
   partner_two_birthday: "30 Juni",
   origin_timestamp: "2026-06-02T18:55:00+07:00",
   hero_eyebrow: "Untuk Cayangggku · Sejak 02 Juni 2026 · 18:55 WIB",
-  hero_epigraph:
-    "“Bubbeiiii, empat ratus dua puluh enam kilometer tuh jauh banget tauuu… tapi entah kenapa, setiap kali acuu nyariin kamuu dan kamuu bales, rasanya kamuu dekat banget di sebelah acuu.”",
+  hero_epigraph: "",
   counter_caption: "Sudah selama ini acuu nemenin kamuu, sayanggg",
   poem_title: "Empat Ratus Dua Puluh Enam Kilometer",
   poem_subtitle: "Untuk Maya Azahra · Dari Tuban",

@@ -1,7 +1,24 @@
-import { FormEvent, useEffect, useState } from "react";
+import { FormEvent, MouseEvent, useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import { useArchive } from "../context/ArchiveContext";
 import { generateWithDeepSeek } from "../lib/aiApi";
+
+const HUG_WHISPERS = [
+  "Pelukan nyampe ke Kawali dalam 0,01 detik~",
+  "Dipeluk erat dari Tuban yaa, bubie.",
+  "Jarak 426,8 km kalah sama satu klik ini.",
+  "Jangan lupa senyum hari ini, sayanggg.",
+  "Nempel terus hatinya walaupun beda kota.",
+  "Muachhhh — pelukan hangat buat princesss zhra~",
+];
+
+type FloatingHeart = {
+  id: number;
+  dx: number;
+  dy: number;
+  scale: number;
+  symbol: string;
+};
 
 function useDuration(originIso: string) {
   const [d, setD] = useState({ y: "00", mo: "00", da: "00", h: "00", mi: "00", s: "00" });
@@ -38,7 +55,8 @@ function useDuration(originIso: string) {
 }
 
 export function HomePage() {
-  const { data, openPlateLightbox, openLetterById, openIntro, addWish } = useArchive();
+  const { data, openPlateLightbox, openPhotoLightbox, openLetterById, openIntro, addWish } =
+    useArchive();
   const dur = useDuration(data.siteConfig.origin_timestamp);
   const [showWishForm, setShowWishForm] = useState(false);
   const [wishAuthor, setWishAuthor] = useState("Maya");
@@ -47,6 +65,91 @@ export function HomePage() {
   const [wishSaving, setWishSaving] = useState(false);
   const [wishAiLoading, setWishAiLoading] = useState(false);
   const [wishNote, setWishNote] = useState("");
+
+  // Interactive long-distance hug counter + floating burst
+  const [hugCount, setHugCount] = useState<number>(() => {
+    try {
+      const saved = Number(localStorage.getItem("fm_hug_count") || "0");
+      return Number.isFinite(saved) && saved >= 0 ? saved : 0;
+    } catch {
+      return 0;
+    }
+  });
+  const [hugWhisper, setHugWhisper] = useState<string>("");
+  const [hearts, setHearts] = useState<FloatingHeart[]>([]);
+
+  // Interactive random memory spotlight
+  const [spotlightSeed, setSpotlightSeed] = useState<number>(() => {
+    const today = new Date();
+    return today.getDate() * 7 + today.getMonth() * 31;
+  });
+
+  // Subtle 3D tilt for cover plates
+  const [tilt, setTilt] = useState({ rx: 0, ry: 0 });
+
+  const spotlightPhoto = useMemo(() => {
+    if (data.photos.length === 0) return null;
+    return data.photos[Math.abs(spotlightSeed) % data.photos.length];
+  }, [data.photos, spotlightSeed]);
+
+  const coverMainPhoto = useMemo(
+    () =>
+      data.photos.find((p) => p.image_url.includes("pilihan-kita-01.jpg")) ??
+      data.photos[0] ??
+      null,
+    [data.photos]
+  );
+  const coverSubPhoto = useMemo(
+    () =>
+      data.photos.find((p) => p.image_url.includes("agustus-22-01.jpg")) ??
+      data.photos[1] ??
+      data.photos[0] ??
+      null,
+    [data.photos]
+  );
+
+  const handleSendHug = () => {
+    const next = hugCount + 1;
+    setHugCount(next);
+    try {
+      localStorage.setItem("fm_hug_count", String(next));
+    } catch {
+      // ignore
+    }
+    setHugWhisper(HUG_WHISPERS[(next - 1) % HUG_WHISPERS.length]);
+
+    const symbols = ["♥", "✦", "♡", "✿"];
+    const baseId = Date.now();
+    const burst: FloatingHeart[] = Array.from({ length: 6 }, (_, i) => ({
+      id: baseId + i,
+      dx: (i - 2.5) * 22 + (Math.random() * 14 - 7),
+      dy: -(42 + Math.random() * 38),
+      scale: 0.8 + Math.random() * 0.45,
+      symbol: symbols[i % symbols.length],
+    }));
+    setHearts((prev) => [...prev.slice(-12), ...burst]);
+    window.setTimeout(() => {
+      setHearts((prev) => prev.filter((h) => !burst.some((b) => b.id === h.id)));
+    }, 1150);
+  };
+
+  const handleShuffleSpotlight = () => {
+    if (data.photos.length <= 1) return;
+    setSpotlightSeed((prev) => {
+      let next = Math.floor(Math.random() * data.photos.length);
+      if (next === prev % data.photos.length) next = (next + 1) % data.photos.length;
+      return next;
+    });
+  };
+
+  const handlePlatesMove = (e: MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    const px = (e.clientX - rect.left) / rect.width - 0.5;
+    const py = (e.clientY - rect.top) / rect.height - 0.5;
+    setTilt({ rx: Number((-py * 6).toFixed(2)), ry: Number((px * 7).toFixed(2)) });
+  };
+
+  const handlePlatesLeave = () => setTilt({ rx: 0, ry: 0 });
 
   const handleAiWish = async () => {
     setWishAiLoading(true);
@@ -116,7 +219,6 @@ export function HomePage() {
             <br />
             <em>&amp;</em> {data.siteConfig.partner_two_name}
           </h1>
-          <p className="cover-epigraph">{data.siteConfig.hero_epigraph}</p>
           <div className="duration-line draw-line">
             <span className="mono-label duration-caption">
               {data.siteConfig.counter_caption}
@@ -127,36 +229,89 @@ export function HomePage() {
               <div><span className="d-val">{dur.da}</span><span className="d-key">Hari</span></div>
               <div><span className="d-val">{dur.h}</span><span className="d-key">Jam</span></div>
               <div><span className="d-val">{dur.mi}</span><span className="d-key">Menit</span></div>
-              <div><span className="d-val">{dur.s}</span><span className="d-key">Detik</span></div>
+              <div><span className="d-val d-val-sec">{dur.s}</span><span className="d-key">Detik</span></div>
             </div>
           </div>
           <div className="cover-actions">
             <button type="button" className="btn-serif" onClick={openIntro}>
               Putar Film Pembuka
             </button>
+            <div className="hug-action-wrap">
+              <button type="button" className="btn-hug" onClick={handleSendHug}>
+                <span className="hug-heart" aria-hidden="true">♥</span>
+                <span>Kirim Peluk</span>
+                {hugCount > 0 && <span className="hug-count">{hugCount}</span>}
+              </button>
+              <div className="hug-burst-layer" aria-hidden="true">
+                {hearts.map((h) => (
+                  <span
+                    key={h.id}
+                    className="hug-particle"
+                    style={
+                      {
+                        "--dx": `${h.dx}px`,
+                        "--dy": `${h.dy}px`,
+                        "--sc": h.scale,
+                      } as React.CSSProperties
+                    }
+                  >
+                    {h.symbol}
+                  </span>
+                ))}
+              </div>
+            </div>
             <Link to="/cerita" className="text-link">
               Buka Dua Rumah →
             </Link>
           </div>
+          {hugWhisper && (
+            <p className="hug-whisper" role="status" aria-live="polite">
+              ✦ {hugWhisper}
+            </p>
+          )}
         </div>
 
-        <div className="cover-plates">
-          <div className="plate-frame cover-plate-main" onClick={() => openPlateLightbox(1)}>
+        <div
+          className="cover-plates"
+          onMouseMove={handlePlatesMove}
+          onMouseLeave={handlePlatesLeave}
+          style={
+            {
+              "--tilt-rx": `${tilt.rx}deg`,
+              "--tilt-ry": `${tilt.ry}deg`,
+            } as React.CSSProperties
+          }
+        >
+          <div
+            className="plate-frame cover-plate-main"
+            onClick={() => coverMainPhoto && openPhotoLightbox(coverMainPhoto.id, data.photos)}
+          >
             <div className="plate-meta-line">
-              <span>Plate II — princesss zhra</span>
-              <span className="mono-label">20:52</span>
+              <span>Maya Azahra</span>
+              <span className="mono-label">{coverMainPhoto?.display_date.replace(" 2026", "") ?? "Pilihan"}</span>
             </div>
             <div className="plate-crop">
-              <img src="/assets/02-telegram-za.jpg" alt="Plate II — Telegram za" className="crop-tele" />
+              <img
+                src={coverMainPhoto?.image_url ?? "/assets/koleksi/pilihan-kita-01.jpg"}
+                alt="Potret Maya Azahra"
+                style={{ objectPosition: "50% 20%" }}
+              />
             </div>
           </div>
-          <div className="plate-frame cover-plate-sub" onClick={() => openPlateLightbox(0)}>
+          <div
+            className="plate-frame cover-plate-sub"
+            onClick={() => coverSubPhoto && openPhotoLightbox(coverSubPhoto.id, data.photos)}
+          >
             <div className="plate-crop">
-              <img src="/assets/01-anon-telegram.jpg" alt="Plate I — Anonymous Chat" className="crop-anon" />
+              <img
+                src={coverSubPhoto?.image_url ?? "/assets/koleksi/agustus-22-01.jpg"}
+                alt="Potret Maya"
+                style={{ objectPosition: "50% 20%" }}
+              />
             </div>
             <div className="plate-meta-line">
-              <span>Plate I</span>
-              <span className="mono-label">18:55</span>
+              <span>Maya</span>
+              <span className="mono-label">{coverSubPhoto?.display_date.replace(" 2026", "") ?? "22 Agu"}</span>
             </div>
           </div>
         </div>
@@ -202,6 +357,71 @@ export function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* 2.5. KENANGAN ACAK HARI INI */}
+      {spotlightPhoto && (
+        <section className="home-section reveal">
+          <div className="section-eyebrow-row">
+            <div>
+              <span className="mono-label accent-label">Sorotan Arsip · 1 dari 109 Foto</span>
+              <h2>
+                Kenangan <em>Acak</em> Hari Ini
+              </h2>
+            </div>
+            <div style={{ display: "flex", gap: 16, alignItems: "center", flexWrap: "wrap" }}>
+              <button type="button" className="btn-ghost" onClick={handleShuffleSpotlight}>
+                ↻ Acak Kenangan Lain
+              </button>
+              <Link to="/arsip" className="text-link">
+                Lihat semua 117 bingkai →
+              </Link>
+            </div>
+          </div>
+
+          <div className="spotlight-card">
+            <div
+              className="plate-frame spotlight-frame"
+              onClick={() => openPhotoLightbox(spotlightPhoto.id, data.photos)}
+            >
+              <div className="plate-crop spotlight-crop">
+                <img
+                  key={spotlightPhoto.id}
+                  src={spotlightPhoto.image_url}
+                  alt={spotlightPhoto.title}
+                  className="spotlight-img-fade"
+                />
+              </div>
+              <div className="plate-meta-line">
+                <span>{spotlightPhoto.code}</span>
+                <span className="mono-label">{spotlightPhoto.display_date}</span>
+              </div>
+            </div>
+
+            <div className="spotlight-story">
+              <span className="mono-label accent-label">Catatan Bingkai · {spotlightPhoto.display_date}</span>
+              <h3>{spotlightPhoto.title}</h3>
+              <p className="spotlight-desc">{spotlightPhoto.story}</p>
+              <p className="spotlight-note">“{spotlightPhoto.archive_note}”</p>
+              <div className="spotlight-actions">
+                <button
+                  type="button"
+                  className="btn-serif"
+                  onClick={() => openPhotoLightbox(spotlightPhoto.id, data.photos)}
+                >
+                  Buka Ukuran Penuh
+                </button>
+                <button
+                  type="button"
+                  className="btn-ghost"
+                  onClick={() => openPhotoLightbox(spotlightPhoto.id, data.photos, true)}
+                >
+                  ▶ Putar Slideshow
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
 
       {/* 3. UCAPAN-UCAPAN */}
       <section className="home-section reveal">

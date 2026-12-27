@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useArchive } from "../context/ArchiveContext";
 
 const MONTHLY_WA = [
@@ -43,6 +43,8 @@ const PRIME_HOURS = [
   { hour: "22:00", count: 16721 },
 ];
 
+type DictSort = "total" | "fathur" | "maya";
+
 function AnimatedNumber({ target }: { target: number }) {
   const [val, setVal] = useState(0);
   useEffect(() => {
@@ -63,10 +65,23 @@ function AnimatedNumber({ target }: { target: number }) {
 
 export function StatsPage() {
   const { data } = useArchive();
+  const [dictSort, setDictSort] = useState<DictSort>("total");
   const wa = data.chatStats.find((s) => s.platform === "whatsapp");
   const ig = data.chatStats.find((s) => s.platform === "instagram");
   const maxMonth = Math.max(...MONTHLY_WA.map((m) => m.count));
   const maxHour = Math.max(...PRIME_HOURS.map((h) => h.count));
+
+  const sortedWords = useMemo(() => {
+    const copy = [...LOVE_WORDS];
+    if (dictSort === "fathur") {
+      copy.sort((a, b) => b.fathur / b.total - a.fathur / a.total);
+    } else if (dictSort === "maya") {
+      copy.sort((a, b) => b.maya / b.total - a.maya / a.total);
+    } else {
+      copy.sort((a, b) => b.total - a.total);
+    }
+    return copy;
+  }, [dictSort]);
 
   return (
     <div className="wrap">
@@ -76,13 +91,6 @@ export function StatsPage() {
           <h1>
             Jejak <em>Kata</em> Kita
           </h1>
-        </div>
-        <div className="chapter-intro-right">
-          <p>
-            Disimpulkan langsung dari 197.859 pesan asli WhatsApp (25 Juni – 20 Desember 2026),
-            8.140 Telegram, dan 2.719 Instagram—bukti nyata kalau acuu &amp; bubbeiii nggak pernah
-            bosan saling nyariin.
-          </p>
         </div>
       </div>
 
@@ -125,29 +133,62 @@ export function StatsPage() {
 
       {/* Kamus Bahasa Kita (frekuensi asli dari export WA) */}
       <div className="stats-block">
-        <div className="ig-subledger-head" style={{ marginBottom: 22 }}>
-          <span className="mono-label accent-label">Kamus Bahasa Kita · Gaya Bicara Asli</span>
-          <p>
-            Kebiasaan paling gemas kita: manjangin huruf akhir — <em>“sayanggg”, “bubbeiii”,
-            “acuuu”, “kamuuu”, “tidaaa”, “cudaaa”, “yagiii”, “iyaaaa”, “muachhhh”, “tiatiiii”</em>.
-            Pesan paling terakhir pagi 20 Desember 08:01:{" "}
-            <em>“muachhhh · tiatiiiiii yaaaaa sayangggggg tintacuuuuuuu · haveee funnn cayangggcuu”</em>.
-          </p>
+        <div className="dict-header-row">
+          <div className="ig-subledger-head">
+            <span className="mono-label accent-label">Kamus Bahasa Kita · Gaya Bicara Asli</span>
+            <p>
+              Kebiasaan paling gemas kita: manjangin huruf akhir — <em>“sayanggg”, “bubbeiii”,
+              “acuuu”, “kamuuu”, “tidaaa”, “cudaaa”, “yagiii”, “iyaaaa”, “muachhhh”, “tiatiiii”</em>.
+              Pesan paling terakhir pagi 20 Desember 08:01:{" "}
+              <em>“muachhhh · tiatiiiiii yaaaaa sayangggggg tintacuuuuuuu · haveee funnn cayangggcuu”</em>.
+            </p>
+          </div>
+          <div className="filter-tabs dict-sort-tabs" aria-label="Urutkan kamus bahasa">
+            <button
+              type="button"
+              className={`filter-tab ${dictSort === "total" ? "active" : ""}`}
+              onClick={() => setDictSort("total")}
+            >
+              Terbanyak
+            </button>
+            <button
+              type="button"
+              className={`filter-tab ${dictSort === "fathur" ? "active" : ""}`}
+              onClick={() => setDictSort("fathur")}
+            >
+              Khas Fathur
+            </button>
+            <button
+              type="button"
+              className={`filter-tab ${dictSort === "maya" ? "active" : ""}`}
+              onClick={() => setDictSort("maya")}
+            >
+              Khas Maya
+            </button>
+          </div>
         </div>
         <div className="dict-grid">
-          {LOVE_WORDS.map((w) => (
-            <div className="dict-card" key={w.word}>
-              <div className="dict-top">
-                <span className="dict-word">{w.word}</span>
-                <span className="dict-total">{w.total.toLocaleString("id-ID")}×</span>
+          {sortedWords.map((w) => {
+            const fathurPct = Math.round((w.fathur / w.total) * 100);
+            const mayaPct = 100 - fathurPct;
+            return (
+              <div className="dict-card" key={w.word}>
+                <div className="dict-top">
+                  <span className="dict-word">{w.word}</span>
+                  <span className="dict-total">{w.total.toLocaleString("id-ID")}×</span>
+                </div>
+                <div className="dict-ratio-bar" title={`Fathur ${fathurPct}% · Maya ${mayaPct}%`}>
+                  <span className="dict-ratio-fathur" style={{ width: `${fathurPct}%` }} />
+                  <span className="dict-ratio-maya" style={{ width: `${mayaPct}%` }} />
+                </div>
+                <div className="dict-split">
+                  <span>Fathur: {w.fathur.toLocaleString("id-ID")}× ({fathurPct}%)</span>
+                  <span>Maya: {w.maya.toLocaleString("id-ID")}× ({mayaPct}%)</span>
+                </div>
+                <p className="dict-note">{w.note}</p>
               </div>
-              <div className="dict-split">
-                <span>Fathur (m): {w.fathur.toLocaleString("id-ID")}×</span>
-                <span>Maya: {w.maya.toLocaleString("id-ID")}×</span>
-              </div>
-              <p className="dict-note">{w.note}</p>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
 

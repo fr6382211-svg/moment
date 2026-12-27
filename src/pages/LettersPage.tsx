@@ -1,6 +1,19 @@
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
 import { useArchive } from "../context/ArchiveContext";
 import { generateWithDeepSeek } from "../lib/aiApi";
+
+function formatCapsuleCountdown(unlockDate: string, nowMs: number) {
+  const targetMs = new Date(`${unlockDate}T00:00:00+07:00`).getTime();
+  const diff = targetMs - nowMs;
+  if (diff <= 0) return { unlocked: true, text: "Sudah bisa dibuka ✦" };
+  const days = Math.floor(diff / 86400000);
+  const hours = Math.floor((diff % 86400000) / 3600000);
+  const mins = Math.floor((diff % 3600000) / 60000);
+  return {
+    unlocked: false,
+    text: `Tersegel · ${days}h ${String(hours).padStart(2, "0")}j ${String(mins).padStart(2, "0")}m`,
+  };
+}
 
 export function LettersPage() {
   const { data, openLetter, addLetter } = useArchive();
@@ -13,6 +26,12 @@ export function LettersPage() {
   const [saving, setSaving] = useState(false);
   const [aiLoading, setAiLoading] = useState(false);
   const [feedback, setFeedback] = useState("");
+  const [nowMs, setNowMs] = useState(() => Date.now());
+
+  useEffect(() => {
+    const id = window.setInterval(() => setNowMs(Date.now()), 30000);
+    return () => window.clearInterval(id);
+  }, []);
 
   const handleAiLetter = async () => {
     setAiLoading(true);
@@ -34,8 +53,6 @@ export function LettersPage() {
       setAiLoading(false);
     }
   };
-
-  const now = new Date();
 
   const handleSubmit = async (e: FormEvent) => {
     e.preventDefault();
@@ -78,10 +95,6 @@ export function LettersPage() {
           </h1>
         </div>
         <div className="chapter-intro-right">
-          <p>
-            Lembar surat manja buat dibaca kapan pun bubie kangen atau pengin dipeluk acuu, plus
-            dua kapsul waktu yang manis banget.
-          </p>
           <button className="btn-ghost" onClick={() => setShowForm((v) => !v)}>
             {showForm ? "Tutup Form" : "+ Tulis Surat Baru"}
           </button>
@@ -167,17 +180,14 @@ export function LettersPage() {
         <aside className="folio-sidebar">
           <span className="mono-label accent-label">Arsip Tersegel · Time Capsule</span>
           {data.timeCapsules.map((c) => {
-            const left = Math.max(
-              0,
-              Math.ceil((new Date(`${c.unlock_date}T00:00:00+07:00`).getTime() - now.getTime()) / 86400000)
-            );
+            const countdown = formatCapsuleCountdown(c.unlock_date, nowMs);
             return (
               <div className="folio-item" key={c.id}>
                 <div className="mono-label">{c.display_date}</div>
                 <h4>{c.title}</h4>
                 <p>{c.description}</p>
-                <span className="folio-timer">
-                  {left === 0 ? "Sudah bisa dibuka" : `Tersegel · ${left} hari lagi`}
+                <span className={`folio-timer ${countdown.unlocked ? "unlocked" : ""}`}>
+                  {countdown.text}
                 </span>
               </div>
             );

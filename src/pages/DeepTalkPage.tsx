@@ -18,13 +18,10 @@ const CAT_LABEL: Record<DeepTalkCategory, string> = {
   "mimpi-nanti": "Mimpi & Nanti",
 };
 
-const MOODS = ["Hangat", "Manja", "Kangen", "Haru", "Lucu", "Jujur"];
-
 function QuestionCard({ q, index }: { q: DeepTalkQuestion; index: number }) {
   const { data, addDeepTalkAnswer, toggleAnswerFavorite } = useArchive();
   const [openForm, setOpenForm] = useState(false);
   const [author, setAuthor] = useState<"Maya" | "Fathur">("Maya");
-  const [mood, setMood] = useState("Hangat");
   const [answer, setAnswer] = useState("");
   const [saving, setSaving] = useState(false);
   const [drafting, setDrafting] = useState(false);
@@ -64,7 +61,7 @@ function QuestionCard({ q, index }: { q: DeepTalkQuestion; index: number }) {
         question_id: q.id,
         author,
         answer: answer.trim(),
-        mood,
+        mood: "",
       });
       setAnswer("");
       setOpenForm(false);
@@ -110,17 +107,6 @@ function QuestionCard({ q, index }: { q: DeepTalkQuestion; index: number }) {
               <option value="Maya">Dijawab oleh: Maya (bubie)</option>
               <option value="Fathur">Dijawab oleh: Fathur (acuu)</option>
             </select>
-            <select
-              className="editorial-select"
-              value={mood}
-              onChange={(e) => setMood(e.target.value)}
-            >
-              {MOODS.map((m) => (
-                <option key={m} value={m}>
-                  Nuansa hati: {m}
-                </option>
-              ))}
-            </select>
           </div>
           <textarea
             className="editorial-textarea"
@@ -151,7 +137,7 @@ function QuestionCard({ q, index }: { q: DeepTalkQuestion; index: number }) {
             <div className={`dt-answer-item ${a.is_favorite ? "fav" : ""}`} key={a.id}>
               <div className="dt-answer-meta">
                 <span className="mono-label">
-                  {a.author} · {a.mood} ·{" "}
+                  {a.author} ·{" "}
                   {new Date(a.created_at).toLocaleDateString("id-ID", {
                     day: "2-digit",
                     month: "short",
@@ -244,10 +230,6 @@ export function DeepTalkPage() {
           </h1>
         </div>
         <div className="chapter-intro-right">
-          <p>
-            Sini duduk pelan-pelan bareng acuu, bubie. Pertanyaan-pertanyaan hangat ini khusus buat
-            kita makin saling ngerti—dan setiap jawaban kamuu bakal tersimpan rapi di database.
-          </p>
           <div className="filter-tabs">
             {CATEGORIES.map((c) => (
               <button
