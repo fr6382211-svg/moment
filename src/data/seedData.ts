@@ -54,8 +54,8 @@ export const SITE_CONFIG: SiteConfig = {
   ],
   poem_signature: "— yang paling sayang dan paling manja sama kamuu, Fathur",
   footer_dedication:
-    "Dibuat hangat banget oleh acuu (Fathur), khusus untuk bubie tercinta (Maya Azahra).",
-  footer_colophon: "Tasikmalaya · Kawali · Tuban · Sayang terus sejak 02 Juni 2026",
+    "Dibuat oleh Fathur, sejak 20 Desember 2026. Dibuat untuk selalu dapat mengenang semua momen kebersamaan kita.",
+  footer_colophon: "Tasikmalaya · Kawali · Tuban",
 };
 
 export const CHAT_PLATES: ChatPlate[] = [

@@ -32,12 +32,7 @@ export function MainLayout() {
     };
   }, [location.pathname]);
 
-  const sourceLabel =
-    data.source === "supabase"
-      ? "Tersambung · Supabase"
-      : data.source === "api"
-      ? "Tersambung · API Server"
-      : "Mode Pratinjau · Siap Sinkron DB";
+
 
   return (
     <div className="app-shell">
@@ -104,12 +99,25 @@ export function MainLayout() {
       <MusicDock />
 
       <footer className="site-footer">
-        <div className="footer-monogram">F &amp; M</div>
-        <p className="footer-dedication">{data.siteConfig.footer_dedication}</p>
-        <p className="mono-label footer-colophon">{data.siteConfig.footer_colophon}</p>
-        <div className="db-badge" title="Status koneksi database Supabase">
-          <span className={`db-dot ${data.source !== "local" ? "live" : ""}`} />
-          <span>{sourceLabel}</span>
+        <div className="footer-inner">
+          <div className="footer-monogram-wrap" aria-hidden="true">
+            <span className="footer-line" />
+            <span className="footer-monogram">F &amp; M</span>
+            <span className="footer-line" />
+          </div>
+          <p className="mono-label accent-label footer-credit">
+            Dibuat oleh Fathur · Sejak 20 Desember 2026
+          </p>
+          <p className="footer-dedication">
+            Dibuat untuk selalu dapat mengenang semua momen kebersamaan kita.
+          </p>
+          <div className="footer-cities mono-label">
+            <span>Tasikmalaya</span>
+            <span className="footer-sep" aria-hidden="true">·</span>
+            <span>Kawali</span>
+            <span className="footer-sep" aria-hidden="true">·</span>
+            <span>Tuban</span>
+          </div>
         </div>
       </footer>
     </div>
