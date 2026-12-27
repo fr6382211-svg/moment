@@ -80,10 +80,6 @@ export function GalleryPage() {
           </h1>
         </div>
         <div className="chapter-intro-right">
-          <p>
-            Delapan tangkapan layar arsip obrolan plus 109 foto cantik dan manis dari empat koleksi
-            kesayangan acuu—semuanya rapi tanpa nama bawaan WhatsApp.
-          </p>
           <div className="filter-tabs">
             {FILTERS.map((f) => (
               <button

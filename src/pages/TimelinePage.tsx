@@ -1,22 +1,7 @@
-import { useState } from "react";
 import { useArchive } from "../context/ArchiveContext";
-
-const FILTERS = [
-  { key: "semua", label: "Semua" },
-  { key: "awal-cerita", label: "Awal" },
-  { key: "ngambek-lucu", label: "Ngambek" },
-  { key: "hangat", label: "Hangat" },
-  { key: "pelajaran", label: "Belajar" },
-];
 
 export function TimelinePage() {
   const { data, openPlateLightbox } = useArchive();
-  const [filter, setFilter] = useState("semua");
-
-  const list =
-    filter === "semua"
-      ? data.timelineChapters
-      : data.timelineChapters.filter((c) => c.category === filter);
 
   return (
     <div className="wrap">
@@ -27,27 +12,10 @@ export function TimelinePage() {
             Dari <em>Anon</em> Menjadi Rumah
           </h1>
         </div>
-        <div className="chapter-intro-right">
-          <p>
-            Delapan babak manis tentang kita—awal yang gemas, ngambek manja dini hari, chat tengah
-            malam yang bikin meleleh, sampai pelukan setelah air mata.
-          </p>
-          <div className="filter-tabs">
-            {FILTERS.map((f) => (
-              <button
-                key={f.key}
-                className={`filter-tab ${filter === f.key ? "active" : ""}`}
-                onClick={() => setFilter(f.key)}
-              >
-                {f.label}
-              </button>
-            ))}
-          </div>
-        </div>
       </div>
 
       <div className="manuscript">
-        {list.map((c) => (
+        {data.timelineChapters.map((c) => (
           <article className="ms-entry" key={c.id}>
             <div className="ms-margin">
               <span className="ms-roman">Bab {c.roman}</span>

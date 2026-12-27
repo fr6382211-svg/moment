@@ -46,10 +46,6 @@ export function DuaRumahPage() {
           </h1>
         </div>
         <div className="chapter-intro-right">
-          <p>
-            94 baris dialog Bahasa Indonesia yang ditulis hangat dengan bantuan AI DeepSeek dari
-            seluruh kisah nyata kita—mengalir tenang diiringi musik piano <em>lo-fi</em> lembut.
-          </p>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
             <button className="btn-serif" onClick={openIntro}>
               Putar Film Layar Penuh
