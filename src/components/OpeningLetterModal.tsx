@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { useMusic } from "../context/MusicContext";
+import { useDeviceMode } from "../hooks/useDeviceMode";
 
 const OPENING_PARAGRAPHS: { text: string; emphasize?: boolean; closing?: boolean }[] = [
   {
@@ -74,8 +75,9 @@ interface OpeningLetterModalProps {
 }
 
 export function OpeningLetterModal({ onComplete }: OpeningLetterModalProps) {
-  const { tracks, trackIndex, currentTrack, isPlaying, togglePlay, startPlaying, selectTrack } =
+  const { tracks, trackIndex, currentTrack, isPlaying, togglePlay, startPlaying, selectTrack, nextTrack } =
     useMusic();
+  const { isMobile } = useDeviceMode();
   const scrollRef = useRef<HTMLDivElement | null>(null);
   const autoTriedRef = useRef(false);
 
@@ -138,22 +140,24 @@ export function OpeningLetterModal({ onComplete }: OpeningLetterModalProps) {
 
   return (
     <div
-      className={`opening-letter-backdrop ${closing ? "is-closing" : ""}`}
+      className={`opening-letter-backdrop ${isMobile ? "is-mobile-focus" : ""} ${closing ? "is-closing" : ""}`}
       role="dialog"
       aria-modal="true"
       aria-labelledby="opening-letter-title"
       onClick={handleBackdropTap}
     >
-      <div className="opening-sparkles" aria-hidden="true">
-        <span className="os-dot d1">✦</span>
-        <span className="os-dot d2">♥</span>
-        <span className="os-dot d3">✦</span>
-        <span className="os-dot d4">♡</span>
-        <span className="os-dot d5">✦</span>
-      </div>
+      {!isMobile && (
+        <div className="opening-sparkles" aria-hidden="true">
+          <span className="os-dot d1">✦</span>
+          <span className="os-dot d2">♥</span>
+          <span className="os-dot d3">✦</span>
+          <span className="os-dot d4">♡</span>
+          <span className="os-dot d5">✦</span>
+        </div>
+      )}
 
       <div
-        className={`opening-letter-card ${nudge ? "is-nudging" : ""} ${closing ? "is-closing" : ""}`}
+        className={`opening-letter-card ${isMobile ? "is-mobile-focus" : ""} ${nudge ? "is-nudging" : ""} ${closing ? "is-closing" : ""}`}
         onClick={(e) => e.stopPropagation()}
       >
         <div className="ol-progress-track" aria-hidden="true">
@@ -161,42 +165,72 @@ export function OpeningLetterModal({ onComplete }: OpeningLetterModalProps) {
         </div>
 
         <header className="ol-header">
-          <div className="ol-header-top">
-            <span className="ol-seal" aria-hidden="true">F&amp;M</span>
-            <div className="ol-title-group">
-              <span className="mono-label accent-label">Surat Untuk Maya · Baca Pelan-Pelan</span>
-              <h2 id="opening-letter-title">Untuk Sayangggkuuu, Cintakuuu</h2>
-            </div>
-          </div>
-
-          <div className="ol-music-bar">
-            <button
-              type="button"
-              className={`ol-music-btn ${isPlaying ? "playing" : ""}`}
-              onClick={togglePlay}
-            >
-              <span className="ol-eq" aria-hidden="true">
-                <i />
-                <i />
-                <i />
-              </span>
-              <span>
-                {isPlaying ? "Jeda" : "Putar"} · Lagu {currentTrack.number}: {currentTrack.title}
-              </span>
-            </button>
-            <div className="ol-track-pills">
-              {tracks.map((t, idx) => (
+          {isMobile ? (
+            <div className="ol-mobile-bar">
+              <h2 id="opening-letter-title" className="ol-mobile-title">
+                Untuk Sayangggkuuu
+              </h2>
+              <div className="ol-mobile-audio">
                 <button
-                  key={t.id}
                   type="button"
-                  className={`ol-track-chip ${idx === trackIndex ? "active" : ""}`}
-                  onClick={() => selectTrack(idx, true)}
+                  className={`ol-mini-audio-btn ${isPlaying ? "playing" : ""}`}
+                  onClick={togglePlay}
+                  aria-label={isPlaying ? "Jeda lagu" : "Putar lagu"}
+                  title={`Lagu ${currentTrack.number}: ${currentTrack.title}`}
                 >
-                  Lagu {t.number} · {t.title}
+                  {isPlaying ? "❚❚" : "▶"} ♪{currentTrack.number}
                 </button>
-              ))}
+                <button
+                  type="button"
+                  className="ol-mini-next-btn"
+                  onClick={nextTrack}
+                  aria-label="Ganti lagu"
+                  title="Ganti ke lagu berikutnya"
+                >
+                  ↻
+                </button>
+              </div>
             </div>
-          </div>
+          ) : (
+            <>
+              <div className="ol-header-top">
+                <span className="ol-seal" aria-hidden="true">F&amp;M</span>
+                <div className="ol-title-group">
+                  <span className="mono-label accent-label">Surat Untuk Maya · Baca Pelan-Pelan</span>
+                  <h2 id="opening-letter-title">Untuk Sayangggkuuu, Cintakuuu</h2>
+                </div>
+              </div>
+
+              <div className="ol-music-bar">
+                <button
+                  type="button"
+                  className={`ol-music-btn ${isPlaying ? "playing" : ""}`}
+                  onClick={togglePlay}
+                >
+                  <span className="ol-eq" aria-hidden="true">
+                    <i />
+                    <i />
+                    <i />
+                  </span>
+                  <span>
+                    {isPlaying ? "Jeda" : "Putar"} · Lagu {currentTrack.number}: {currentTrack.title}
+                  </span>
+                </button>
+                <div className="ol-track-pills">
+                  {tracks.map((t, idx) => (
+                    <button
+                      key={t.id}
+                      type="button"
+                      className={`ol-track-chip ${idx === trackIndex ? "active" : ""}`}
+                      onClick={() => selectTrack(idx, true)}
+                    >
+                      Lagu {t.number} · {t.title}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            </>
+          )}
         </header>
 
         <div
@@ -227,10 +261,14 @@ export function OpeningLetterModal({ onComplete }: OpeningLetterModalProps) {
         <footer className="ol-footer">
           <div className="ol-status-text">
             {hasReadFull ? (
-              <span className="ol-ready-note">✦ Terima kasih sudah membaca sampai akhir, sayanggg.</span>
+              <span className="ol-ready-note">
+                {isMobile ? "✦ Sudah terbaca semua" : "✦ Terima kasih sudah membaca sampai akhir, sayanggg."}
+              </span>
             ) : (
               <span className={`ol-lock-note ${nudge ? "is-warn" : ""}`}>
-                Baca sampai akhir surat dulu yaa ({progress}%) — belum bisa dilewati ↓
+                {isMobile
+                  ? `Baca sampai akhir (${progress}%)`
+                  : `Baca sampai akhir surat dulu yaa (${progress}%) — belum bisa dilewati ↓`}
               </span>
             )}
           </div>
@@ -240,7 +278,7 @@ export function OpeningLetterModal({ onComplete }: OpeningLetterModalProps) {
             onClick={handleContinue}
             aria-disabled={!hasReadFull}
           >
-            {hasReadFull ? "Masuk ke Beranda ♥" : "Gulir Sampai Selesai ↓"}
+            {hasReadFull ? "Masuk ♥" : isMobile ? "Gulir ↓" : "Gulir Sampai Selesai ↓"}
           </button>
         </footer>
       </div>
