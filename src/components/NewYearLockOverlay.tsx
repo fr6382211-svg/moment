@@ -95,8 +95,8 @@ export function NewYearLockOverlay({ onReopenLetter, onUnlocked }: NewYearLockOv
           <span className="ny-crest-line" />
         </div>
 
-        <span className="mono-label accent-label ny-eyebrow">
-          Terkunci Sementara · Dibuka 01 Januari 2027 · 00:00 WIB
+        <span className="ny-eyebrow">
+          haii sayanggg, ini khusus aku buat untukmu yaaa. muachhhhh
         </span>
 
         <h2 id="ny-lock-title" className="ny-title">
@@ -174,9 +174,6 @@ export function NewYearLockOverlay({ onReopenLetter, onUnlocked }: NewYearLockOv
           <button type="button" className="btn-ghost" onClick={onReopenLetter}>
             Baca Ulang Surat Pembuka
           </button>
-          <span className="ny-scroll-hint mono-label">
-            ↕ Gulir halaman untuk mengintip samar-samar
-          </span>
         </div>
       </div>
     </div>

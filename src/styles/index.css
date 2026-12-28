@@ -3591,7 +3591,11 @@ footer.site-footer {
 }
 
 .ny-eyebrow {
-  letter-spacing: 0.18em;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(1.05rem, 2.2vw, 1.2rem);
+  letter-spacing: 0.02em;
+  color: var(--accent);
 }
 
 .ny-title {
