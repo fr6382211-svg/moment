@@ -47,9 +47,8 @@ export function NewYearLockOverlay({ onReopenLetter, onUnlocked }: NewYearLockOv
   const createdMs = new Date(PROJECT_CREATED_ISO).getTime();
   const unlockMs = new Date(NEW_YEAR_UNLOCK_ISO).getTime();
 
+  // Halaman di belakang tetap bisa digulir (scroll) secara bebas sambil tetap terkunci blur matte 85%
   useEffect(() => {
-    const prevOverflow = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
     const id = window.setInterval(() => {
       const current = Date.now();
       setNowMs(current);
@@ -57,10 +56,7 @@ export function NewYearLockOverlay({ onReopenLetter, onUnlocked }: NewYearLockOv
         onUnlocked();
       }
     }, 1000);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      window.clearInterval(id);
-    };
+    return () => window.clearInterval(id);
   }, [unlockMs, onUnlocked]);
 
   const remainingMs = Math.max(0, unlockMs - nowMs);
@@ -75,14 +71,27 @@ export function NewYearLockOverlay({ onReopenLetter, onUnlocked }: NewYearLockOv
   return (
     <div
       className="ny-lock-backdrop"
-      role="dialog"
-      aria-modal="true"
+      role="region"
       aria-labelledby="ny-lock-title"
     >
+      {/* Partikel cahaya & bokeh hangat di lapisan matte */}
+      <div className="ny-ambient-layer" aria-hidden="true">
+        <span className="ny-orb orb-a" />
+        <span className="ny-orb orb-b" />
+        <span className="ny-star s1">✦</span>
+        <span className="ny-star s2">♥</span>
+        <span className="ny-star s3">✦</span>
+        <span className="ny-star s4">♡</span>
+        <span className="ny-star s5">✦</span>
+        <span className="ny-star s6">✿</span>
+      </div>
+
       <div className="ny-lock-card">
+        <div className="ny-card-shimmer" aria-hidden="true" />
+
         <div className="ny-lock-crest" aria-hidden="true">
           <span className="ny-crest-line" />
-          <span className="ny-crest-icon">✦</span>
+          <span className="ny-crest-badge">F&amp;M</span>
           <span className="ny-crest-line" />
         </div>
 
@@ -99,22 +108,29 @@ export function NewYearLockOverlay({ onReopenLetter, onUnlocked }: NewYearLockOv
           <span className="mono-label ny-box-label">Hitung Mundur Menuju Tahun Baru</span>
           <div className="ny-timer-grid">
             <div className="ny-tile">
-              <span className="ny-num">{countdown.days}</span>
+              <span key={`d-${countdown.days}`} className="ny-num ny-flip-anim">
+                {countdown.days}
+              </span>
               <span className="ny-unit">Hari</span>
             </div>
             <div className="ny-tile">
-              <span className="ny-num">{countdown.hours}</span>
+              <span key={`h-${countdown.hours}`} className="ny-num ny-flip-anim">
+                {countdown.hours}
+              </span>
               <span className="ny-unit">Jam</span>
             </div>
             <div className="ny-tile">
-              <span className="ny-num">{countdown.mins}</span>
+              <span key={`m-${countdown.mins}`} className="ny-num ny-flip-anim">
+                {countdown.mins}
+              </span>
               <span className="ny-unit">Menit</span>
             </div>
             <div className="ny-tile is-seconds">
-              <span key={countdown.secs} className="ny-num ny-tick-anim">
+              <span key={`s-${countdown.secs}`} className="ny-num ny-tick-anim">
                 {countdown.secs}
               </span>
               <span className="ny-unit">Detik</span>
+              <span key={`ring-${countdown.secs}`} className="ny-sec-ripple" aria-hidden="true" />
             </div>
           </div>
           <div className="ny-progress-wrap" aria-hidden="true">
@@ -158,6 +174,9 @@ export function NewYearLockOverlay({ onReopenLetter, onUnlocked }: NewYearLockOv
           <button type="button" className="btn-ghost" onClick={onReopenLetter}>
             Baca Ulang Surat Pembuka
           </button>
+          <span className="ny-scroll-hint mono-label">
+            ↕ Gulir halaman untuk mengintip samar-samar
+          </span>
         </div>
       </div>
     </div>
