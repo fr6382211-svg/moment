@@ -23,7 +23,7 @@ function formatTime(ms: number): string {
 }
 
 export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
-  const { isPlaying: musicOn, currentTrack, mode: musicMode, togglePlay: toggleMusic, nextTrack } = useMusic();
+  const { isPlaying: musicOn, currentTrack, togglePlay: toggleMusic, nextTrack } = useMusic();
   const [phase, setPhase] = useState<FilmPhase>("opening");
   const [sceneIdx, setSceneIdx] = useState(0);
   const [lineIdx, setLineIdx] = useState(0);
@@ -128,8 +128,7 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
   }, [handleClose]);
 
   const progressPct = Math.min(100, (elapsedMs / TOTAL_FILM_DURATION_MS) * 100);
-  const songLabel =
-    musicMode === "lofi" ? "Piano Lo-Fi" : `${currentTrack.title} · ${currentTrack.artist}`;
+  const songLabel = `Lagu ${currentTrack.number} · ${currentTrack.title}`;
 
   return (
     <div
@@ -166,20 +165,18 @@ export function IntroFilmOverlay({ onClose }: IntroFilmOverlayProps) {
             type="button"
             className={`intro-chip ${musicOn ? "active" : ""}`}
             onClick={toggleMusic}
-            title="Putar lagu kita (Glenn Fredly - Kasih Putih / Dudy Oris - Laksana Surgaku)"
+            title="Putar lagu kita"
           >
             {musicOn ? `♪ ${songLabel}` : `♪ Putar · ${songLabel}`}
           </button>
-          {musicMode === "youtube" && (
-            <button
-              type="button"
-              className="intro-chip"
-              onClick={nextTrack}
-              title="Ganti lagu"
-            >
-              Ganti Lagu
-            </button>
-          )}
+          <button
+            type="button"
+            className="intro-chip"
+            onClick={nextTrack}
+            title="Ganti lagu"
+          >
+            Ganti Lagu
+          </button>
           <button type="button" className="intro-skip" onClick={handleClose}>
             Lewati
           </button>

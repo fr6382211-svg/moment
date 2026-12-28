@@ -1,6 +1,13 @@
 import { useState } from "react";
 import { useMusic } from "../context/MusicContext";
 
+function formatClock(sec: number) {
+  if (!Number.isFinite(sec) || sec <= 0) return "0:00";
+  const m = Math.floor(sec / 60);
+  const s = Math.floor(sec % 60);
+  return `${m}:${String(s).padStart(2, "0")}`;
+}
+
 export function MusicDock() {
   const {
     tracks,
@@ -8,18 +15,16 @@ export function MusicDock() {
     currentTrack,
     isPlaying,
     volume,
-    mode,
-    embedError,
+    currentTime,
+    duration,
     togglePlay,
     selectTrack,
     nextTrack,
     prevTrack,
     setVolume,
-    toggleMode,
+    seekTo,
   } = useMusic();
   const [expanded, setExpanded] = useState(false);
-
-  const label = mode === "lofi" ? "Piano Lo-Fi Lembut" : `${currentTrack.title} — ${currentTrack.artist}`;
 
   return (
     <div className={`music-dock ${expanded ? "is-open" : ""}`}>
@@ -39,12 +44,26 @@ export function MusicDock() {
 
           <div className="mp-now">
             <div className="mp-title">
-              {mode === "lofi" ? "Piano Lo-Fi Lembut" : currentTrack.title}
+              Lagu {currentTrack.number} · {currentTrack.title}
             </div>
-            <div className="mp-artist">
-              {mode === "lofi" ? "Musik Latar Hangat" : currentTrack.artist}
+            <div className="mp-artist">{currentTrack.artist}</div>
+            <p className="mp-note">{currentTrack.moodNote}</p>
+          </div>
+
+          <div className="mp-seek-wrap">
+            <input
+              type="range"
+              className="mp-seek"
+              min={0}
+              max={duration > 0 ? Math.floor(duration) : 100}
+              value={Math.floor(currentTime)}
+              onChange={(e) => seekTo(Number(e.target.value))}
+              aria-label="Posisi lagu"
+            />
+            <div className="mp-time-row mono-label">
+              <span>{formatClock(currentTime)}</span>
+              <span>{formatClock(duration)}</span>
             </div>
-            {mode === "youtube" && <p className="mp-note">{currentTrack.moodNote}</p>}
           </div>
 
           <div className="mp-controls">
@@ -59,28 +78,26 @@ export function MusicDock() {
             </button>
           </div>
 
-          {mode === "youtube" && (
-            <label className="mp-vol">
-              <span className="mono-label">Volume {volume}%</span>
-              <input
-                type="range"
-                min={0}
-                max={100}
-                value={volume}
-                onChange={(e) => setVolume(Number(e.target.value))}
-              />
-            </label>
-          )}
+          <label className="mp-vol">
+            <span className="mono-label">Volume {volume}%</span>
+            <input
+              type="range"
+              min={0}
+              max={100}
+              value={volume}
+              onChange={(e) => setVolume(Number(e.target.value))}
+            />
+          </label>
 
           <div className="mp-tracklist">
             {tracks.map((t, idx) => (
               <button
                 key={t.id}
                 type="button"
-                className={`mp-track ${mode === "youtube" && idx === trackIndex ? "active" : ""}`}
+                className={`mp-track ${idx === trackIndex ? "active" : ""}`}
                 onClick={() => selectTrack(idx, true)}
               >
-                <span className="mp-t-idx">{idx + 1}.</span>
+                <span className="mp-t-idx">Lagu {t.number}</span>
                 <span className="mp-t-info">
                   <strong>{t.title}</strong>
                   <small>{t.artist}</small>
@@ -88,26 +105,6 @@ export function MusicDock() {
               </button>
             ))}
           </div>
-
-          <div className="mp-foot">
-            <button type="button" className="mp-mode-link" onClick={toggleMode}>
-              {mode === "youtube" ? "Ganti ke Piano Lo-Fi" : "Kembali ke Lagu YouTube"}
-            </button>
-            <a
-              href={currentTrack.url}
-              target="_blank"
-              rel="noreferrer"
-              className="mp-mode-link"
-            >
-              YouTube ↗
-            </a>
-          </div>
-
-          {embedError && mode === "youtube" && (
-            <p className="mp-err">
-              Embed YouTube diblokir di browser ini. Klik <em>Ganti ke Piano Lo-Fi</em> atau buka lewat tautan YouTube di atas.
-            </p>
-          )}
         </div>
       )}
 
@@ -128,9 +125,9 @@ export function MusicDock() {
           title="Buka daftar lagu"
         >
           <span className="mp-pill-eyebrow">
-            {isPlaying ? "Sedang diputar" : "Lagu kita"}
+            {isPlaying ? `Lagu ${currentTrack.number} · Diputar` : `Lagu ${currentTrack.number}`}
           </span>
-          <span className="mp-pill-song">{label}</span>
+          <span className="mp-pill-song">{currentTrack.title}</span>
         </button>
       </div>
     </div>

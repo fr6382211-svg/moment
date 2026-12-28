@@ -5,8 +5,8 @@ import { useMusic } from "../context/MusicContext";
 import { STORY_SCENES, TOTAL_FILM_DURATION_MS } from "../data/storyScenes";
 
 export function DuaRumahPage() {
-  const { openPlateLightbox, openIntro } = useArchive();
-  const { isPlaying: musicOn, currentTrack, mode: musicMode, togglePlay: toggleMusic } = useMusic();
+  const { openPlateLightbox } = useArchive();
+  const { isPlaying: musicOn, currentTrack, togglePlay: toggleMusic } = useMusic();
   const [sceneIdx, setSceneIdx] = useState(0);
   const [lineIdx, setLineIdx] = useState(0);
   const [playing, setPlaying] = useState(true);
@@ -31,8 +31,7 @@ export function DuaRumahPage() {
     return () => window.clearTimeout(t);
   }, [playing, sceneIdx, lineIdx, scene.transcript.length, spoken.durationMs]);
 
-  const songChip =
-    musicMode === "lofi" ? "Piano Lo-Fi" : currentTrack.title;
+  const songChip = `Lagu ${currentTrack.number}: ${currentTrack.title}`;
 
   return (
     <div className="wrap">
@@ -47,9 +46,6 @@ export function DuaRumahPage() {
         </div>
         <div className="chapter-intro-right">
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap", justifyContent: "flex-end" }}>
-            <button className="btn-serif" onClick={openIntro}>
-              Putar Film Layar Penuh
-            </button>
             <button className="btn-ghost" onClick={() => setPlaying((p) => !p)}>
               {playing ? "Jeda" : "Lanjutkan"}
             </button>

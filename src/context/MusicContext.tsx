@@ -1,37 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useRef, useState } from "react";
 import { PLAYLIST, type SongTrack } from "../data/playlist";
-import { startAmbientMusic, stopAmbientMusic } from "../lib/ambientMusic";
-
-declare global {
-  interface Window {
-    YT?: {
-      Player: new (
-        el: HTMLElement | string,
-        opts: {
-          height?: string | number;
-          width?: string | number;
-          videoId: string;
-          playerVars?: Record<string, string | number>;
-          events?: {
-            onReady?: (e: { target: YTPlayer }) => void;
-            onStateChange?: (e: { data: number; target: YTPlayer }) => void;
-            onError?: () => void;
-          };
-        }
-      ) => YTPlayer;
-      PlayerState?: { ENDED: number; PLAYING: number; PAUSED: number };
-    };
-    onYouTubeIframeAPIReady?: () => void;
-  }
-}
-
-interface YTPlayer {
-  playVideo: () => void;
-  pauseVideo: () => void;
-  loadVideoById: (id: string) => void;
-  setVolume: (v: number) => void;
-  destroy: () => void;
-}
 
 interface MusicContextValue {
   tracks: SongTrack[];
@@ -39,14 +7,16 @@ interface MusicContextValue {
   currentTrack: SongTrack;
   isPlaying: boolean;
   volume: number;
-  mode: "youtube" | "lofi";
-  embedError: boolean;
+  currentTime: number;
+  duration: number;
+  mode: "audio";
   togglePlay: () => void;
+  startPlaying: () => void;
   selectTrack: (idx: number, autoPlay?: boolean) => void;
   nextTrack: () => void;
   prevTrack: () => void;
   setVolume: (v: number) => void;
-  toggleMode: () => void;
+  seekTo: (sec: number) => void;
 }
 
 const MusicContext = createContext<MusicContextValue | null>(null);
@@ -54,145 +24,94 @@ const MusicContext = createContext<MusicContextValue | null>(null);
 export function MusicProvider({ children }: { children: React.ReactNode }) {
   const [trackIndex, setTrackIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [volume, setVolumeState] = useState(42);
-  const [mode, setMode] = useState<"youtube" | "lofi">("youtube");
-  const [embedError, setEmbedError] = useState(false);
-  const [ready, setReady] = useState(false);
+  const [volume, setVolumeState] = useState(55);
+  const [currentTime, setCurrentTime] = useState(0);
+  const [duration, setDuration] = useState(0);
 
-  const playerHostRef = useRef<HTMLDivElement | null>(null);
-  const playerRef = useRef<YTPlayer | null>(null);
-  const wantPlayRef = useRef(false);
+  const audioRef = useRef<HTMLAudioElement | null>(null);
   const trackIndexRef = useRef(0);
-  const volumeRef = useRef(42);
+  const shouldPlayRef = useRef(false);
 
   trackIndexRef.current = trackIndex;
-  volumeRef.current = volume;
 
-  const initPlayer = useCallback(() => {
-    if (!playerHostRef.current || playerRef.current || !window.YT?.Player) return;
-    playerRef.current = new window.YT.Player(playerHostRef.current, {
-      height: "180",
-      width: "320",
-      videoId: PLAYLIST[trackIndexRef.current].youtubeId,
-      playerVars: {
-        autoplay: 0,
-        controls: 1,
-        modestbranding: 1,
-        rel: 0,
-        playsinline: 1,
-        origin: window.location.origin,
-      },
-      events: {
-        onReady: (e) => {
-          setReady(true);
-          try {
-            e.target.setVolume(volumeRef.current);
-            if (wantPlayRef.current) e.target.playVideo();
-          } catch {
-            // ignore
-          }
-        },
-        onStateChange: (e) => {
-          // 1 = PLAYING, 2 = PAUSED, 0 = ENDED
-          if (e.data === 1) {
-            setIsPlaying(true);
-            setEmbedError(false);
-          } else if (e.data === 2) {
-            setIsPlaying(false);
-          } else if (e.data === 0) {
-            const next = (trackIndexRef.current + 1) % PLAYLIST.length;
-            setTrackIndex(next);
-            try {
-              e.target.loadVideoById(PLAYLIST[next].youtubeId);
-              e.target.playVideo();
-            } catch {
-              // ignore
-            }
-          }
-        },
-        onError: () => {
-          setEmbedError(true);
-          setIsPlaying(false);
-        },
-      },
+  useEffect(() => {
+    const audio = new Audio(PLAYLIST[0].src);
+    audio.preload = "metadata";
+    audio.volume = 0.55;
+    audioRef.current = audio;
+
+    const onPlay = () => setIsPlaying(true);
+    const onPause = () => setIsPlaying(false);
+    const onTimeUpdate = () => setCurrentTime(audio.currentTime || 0);
+    const onLoadedMetadata = () => setDuration(audio.duration || 0);
+    const onEnded = () => {
+      const next = (trackIndexRef.current + 1) % PLAYLIST.length;
+      setTrackIndex(next);
+      shouldPlayRef.current = true;
+      audio.src = PLAYLIST[next].src;
+      audio.currentTime = 0;
+      audio.play().catch(() => {
+        setIsPlaying(false);
+      });
+    };
+
+    audio.addEventListener("play", onPlay);
+    audio.addEventListener("pause", onPause);
+    audio.addEventListener("timeupdate", onTimeUpdate);
+    audio.addEventListener("loadedmetadata", onLoadedMetadata);
+    audio.addEventListener("ended", onEnded);
+
+    return () => {
+      audio.pause();
+      audio.removeEventListener("play", onPlay);
+      audio.removeEventListener("pause", onPause);
+      audio.removeEventListener("timeupdate", onTimeUpdate);
+      audio.removeEventListener("loadedmetadata", onLoadedMetadata);
+      audio.removeEventListener("ended", onEnded);
+      audioRef.current = null;
+    };
+  }, []);
+
+  const startPlaying = useCallback(() => {
+    const audio = audioRef.current;
+    if (!audio) return;
+    shouldPlayRef.current = true;
+    audio.play().catch(() => {
+      setIsPlaying(false);
     });
   }, []);
 
-  useEffect(() => {
-    if (window.YT?.Player) {
-      initPlayer();
-      return;
-    }
-    const prevReady = window.onYouTubeIframeAPIReady;
-    window.onYouTubeIframeAPIReady = () => {
-      prevReady?.();
-      initPlayer();
-    };
-    if (!document.querySelector('script[src="https://www.youtube.com/iframe_api"]')) {
-      const s = document.createElement("script");
-      s.src = "https://www.youtube.com/iframe_api";
-      s.async = true;
-      document.head.appendChild(s);
-    }
-  }, [initPlayer]);
-
-  useEffect(() => {
-    return () => {
-      stopAmbientMusic();
-      try {
-        playerRef.current?.destroy();
-      } catch {
-        // ignore
-      }
-      playerRef.current = null;
-    };
-  }, []);
-
   const togglePlay = useCallback(() => {
-    if (mode === "lofi") {
-      if (isPlaying) {
-        stopAmbientMusic();
+    const audio = audioRef.current;
+    if (!audio) return;
+    if (isPlaying) {
+      shouldPlayRef.current = false;
+      audio.pause();
+    } else {
+      shouldPlayRef.current = true;
+      audio.play().catch(() => {
         setIsPlaying(false);
-      } else {
-        startAmbientMusic();
-        setIsPlaying(true);
-      }
-      return;
+      });
     }
-    const next = !isPlaying;
-    wantPlayRef.current = next;
-    setIsPlaying(next);
-    if (ready && playerRef.current) {
-      try {
-        if (next) playerRef.current.playVideo();
-        else playerRef.current.pauseVideo();
-      } catch {
-        // ignore
-      }
-    }
-  }, [isPlaying, mode, ready]);
+  }, [isPlaying]);
 
-  const selectTrack = useCallback(
-    (idx: number, autoPlay = true) => {
-      const wrapped = (idx + PLAYLIST.length) % PLAYLIST.length;
-      setTrackIndex(wrapped);
-      stopAmbientMusic();
-      setMode("youtube");
-      setEmbedError(false);
-      wantPlayRef.current = autoPlay;
-      setIsPlaying(autoPlay);
-      if (ready && playerRef.current) {
-        try {
-          playerRef.current.loadVideoById(PLAYLIST[wrapped].youtubeId);
-          if (autoPlay) playerRef.current.playVideo();
-          else playerRef.current.pauseVideo();
-        } catch {
-          // ignore
-        }
-      }
-    },
-    [ready]
-  );
+  const selectTrack = useCallback((idx: number, autoPlay = true) => {
+    const wrapped = (idx + PLAYLIST.length) % PLAYLIST.length;
+    setTrackIndex(wrapped);
+    setCurrentTime(0);
+    const audio = audioRef.current;
+    if (!audio) return;
+    audio.src = PLAYLIST[wrapped].src;
+    audio.currentTime = 0;
+    shouldPlayRef.current = autoPlay;
+    if (autoPlay) {
+      audio.play().catch(() => {
+        setIsPlaying(false);
+      });
+    } else {
+      audio.pause();
+    }
+  }, []);
 
   const nextTrack = useCallback(() => selectTrack(trackIndex + 1, true), [selectTrack, trackIndex]);
   const prevTrack = useCallback(() => selectTrack(trackIndex - 1, true), [selectTrack, trackIndex]);
@@ -200,34 +119,17 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
   const setVolume = useCallback((v: number) => {
     const clamped = Math.max(0, Math.min(100, v));
     setVolumeState(clamped);
-    try {
-      playerRef.current?.setVolume(clamped);
-    } catch {
-      // ignore
+    if (audioRef.current) {
+      audioRef.current.volume = clamped / 100;
     }
   }, []);
 
-  const toggleMode = useCallback(() => {
-    if (mode === "youtube") {
-      try {
-        playerRef.current?.pauseVideo();
-      } catch {
-        // ignore
-      }
-      setMode("lofi");
-      if (isPlaying) startAmbientMusic();
-    } else {
-      stopAmbientMusic();
-      setMode("youtube");
-      if (isPlaying && ready && playerRef.current) {
-        try {
-          playerRef.current.playVideo();
-        } catch {
-          // ignore
-        }
-      }
-    }
-  }, [mode, isPlaying, ready]);
+  const seekTo = useCallback((sec: number) => {
+    const audio = audioRef.current;
+    if (!audio || !Number.isFinite(sec)) return;
+    audio.currentTime = Math.max(0, Math.min(audio.duration || sec, sec));
+    setCurrentTime(audio.currentTime);
+  }, []);
 
   return (
     <MusicContext.Provider
@@ -237,21 +139,19 @@ export function MusicProvider({ children }: { children: React.ReactNode }) {
         currentTrack: PLAYLIST[trackIndex],
         isPlaying,
         volume,
-        mode,
-        embedError,
+        currentTime,
+        duration,
+        mode: "audio",
         togglePlay,
+        startPlaying,
         selectTrack,
         nextTrack,
         prevTrack,
         setVolume,
-        toggleMode,
+        seekTo,
       }}
     >
       {children}
-      {/* Persistent off-screen YouTube audio container (keeps music playing across routes!) */}
-      <div className="yt-hidden-host" aria-hidden="true">
-        <div ref={playerHostRef} />
-      </div>
     </MusicContext.Provider>
   );
 }

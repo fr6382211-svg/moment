@@ -56,7 +56,7 @@ function useDuration(originIso: string) {
 }
 
 export function HomePage() {
-  const { data, openPlateLightbox, openPhotoLightbox, openLetterById, openIntro, addWish } =
+  const { data, openPlateLightbox, openPhotoLightbox, openLetterById, openOpeningLetter, addWish } =
     useArchive();
   const dur = useDuration(data.siteConfig.origin_timestamp);
   const [showWishForm, setShowWishForm] = useState(false);
@@ -234,8 +234,8 @@ export function HomePage() {
             </div>
           </div>
           <div className="cover-actions">
-            <button type="button" className="btn-serif" onClick={openIntro}>
-              Putar Film Pembuka
+            <button type="button" className="btn-serif" onClick={openOpeningLetter}>
+              Baca Surat Pembuka
             </button>
             <div className="hug-action-wrap">
               <button type="button" className="btn-hug" onClick={handleSendHug}>
