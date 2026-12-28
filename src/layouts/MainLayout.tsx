@@ -5,7 +5,7 @@ import { MusicDock } from "../components/MusicDock";
 import { useArchive } from "../context/ArchiveContext";
 
 export function MainLayout() {
-  const { data, theme, toggleTheme } = useArchive();
+  const { data, theme, toggleTheme, isSiteLocked } = useArchive();
   const location = useLocation();
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -35,7 +35,7 @@ export function MainLayout() {
 
 
   return (
-    <div className="app-shell">
+    <div className={`app-shell ${isSiteLocked ? "is-site-locked" : ""}`}>
       <AmbientParticles />
 
       <header className="site-header">

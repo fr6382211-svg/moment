@@ -1,4 +1,5 @@
 import React, { createContext, useCallback, useContext, useEffect, useState } from "react";
+import { NEW_YEAR_UNLOCK_ISO, NewYearLockOverlay } from "../components/NewYearLockOverlay";
 import { OpeningLetterModal } from "../components/OpeningLetterModal";
 import { LOCAL_SEED_ARCHIVE } from "../data/seedData";
 import {
@@ -41,6 +42,7 @@ interface ArchiveContextValue {
   openIntro: () => void;
   closeIntro: () => void;
   openOpeningLetter: () => void;
+  isSiteLocked: boolean;
   addWish: (input: { label: string; message: string; author: string }) => Promise<void>;
   addLetter: (input: {
     title: string;
@@ -102,6 +104,9 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
 
   const [activeLetter, setActiveLetter] = useState<LetterItem | null>(null);
   const [openingLetterOpen, setOpeningLetterOpen] = useState<boolean>(true);
+  const [newYearLocked, setNewYearLocked] = useState<boolean>(() => {
+    return Date.now() < new Date(NEW_YEAR_UNLOCK_ISO).getTime();
+  });
   const [lbList, setLbList] = useState<LightboxEntry[]>([]);
   const [lbIndex, setLbIndex] = useState<number>(0);
   const [lbOpen, setLbOpen] = useState(false);
@@ -275,6 +280,7 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
         openIntro,
         closeIntro,
         openOpeningLetter,
+        isSiteLocked: openingLetterOpen || newYearLocked,
         addWish,
         addLetter,
         addDeepTalkAnswer,
@@ -285,6 +291,12 @@ export function ArchiveProvider({ children }: { children: React.ReactNode }) {
       {children}
 
       {openingLetterOpen && <OpeningLetterModal onComplete={closeOpeningLetter} />}
+      {!openingLetterOpen && newYearLocked && (
+        <NewYearLockOverlay
+          onReopenLetter={openOpeningLetter}
+          onUnlocked={() => setNewYearLocked(false)}
+        />
+      )}
 
       {activeLetter && (
         <div className="modal-backdrop" onClick={() => setActiveLetter(null)}>

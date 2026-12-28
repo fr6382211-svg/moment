@@ -3408,3 +3408,254 @@ footer.site-footer {
     width: 100%;
   }
 }
+
+/* =========================================================
+   MATTE FROSTED LOCK & NEW YEAR 2027 COUNTDOWN OVERLAY
+   ========================================================= */
+.app-shell.is-site-locked > header.site-header,
+.app-shell.is-site-locked > main,
+.app-shell.is-site-locked > nav.mobile-bar,
+.app-shell.is-site-locked > footer.site-footer {
+  filter: blur(11px) saturate(0.82) contrast(0.95);
+  pointer-events: none;
+  user-select: none;
+  transition: filter 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-shell.is-site-locked .music-dock {
+  z-index: 950;
+}
+
+.ny-lock-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 880;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: color-mix(in srgb, var(--bg) 52%, rgba(24, 18, 14, 0.42));
+  backdrop-filter: blur(8px) saturate(0.85);
+  -webkit-backdrop-filter: blur(8px) saturate(0.85);
+  animation: olBackdropIn 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ny-lock-card {
+  width: min(640px, 100%);
+  max-height: 90vh;
+  overflow-y: auto;
+  background: color-mix(in srgb, var(--paper) 90%, transparent);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--rule-strong);
+  box-shadow: 0 32px 86px -28px rgba(24, 16, 10, 0.52);
+  padding: 34px 32px 28px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  animation: olCardIn 0.72s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.ny-lock-crest {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  color: var(--accent);
+}
+.ny-crest-line {
+  width: 36px;
+  height: 1px;
+  background: var(--rule-strong);
+}
+.ny-crest-icon {
+  font-size: 0.95rem;
+  animation: osFloat 4.2s ease-in-out infinite;
+}
+
+.ny-eyebrow {
+  letter-spacing: 0.18em;
+}
+
+.ny-title {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(1.55rem, 3.2vw, 2.15rem);
+  line-height: 1.24;
+  font-weight: 500;
+  color: var(--ink);
+  max-width: 520px;
+  letter-spacing: 0.01em;
+}
+
+.ny-countdown-box {
+  width: 100%;
+  background: color-mix(in srgb, var(--bg-alt) 72%, var(--paper));
+  border: 1px solid var(--rule);
+  padding: 20px 20px 18px;
+}
+.ny-box-label {
+  display: block;
+  margin-bottom: 14px;
+}
+
+.ny-timer-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+.ny-tile {
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  padding: 14px 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  position: relative;
+  overflow: hidden;
+}
+.ny-tile.is-seconds {
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--rule-strong));
+  background: color-mix(in srgb, var(--accent-soft) 55%, var(--paper));
+}
+.ny-num {
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: clamp(2rem, 4.5vw, 2.75rem);
+  line-height: 1;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+.ny-tile.is-seconds .ny-num {
+  color: var(--accent);
+}
+.ny-unit {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.56rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+}
+
+.ny-tick-anim {
+  display: inline-block;
+  animation: nyTickPop 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+@keyframes nyTickPop {
+  0% {
+    opacity: 0.35;
+    transform: translateY(-7px) scale(0.92);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(1px) scale(1.06);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.ny-progress-wrap {
+  margin-top: 16px;
+  height: 3px;
+  width: 100%;
+  background: var(--matte);
+  overflow: hidden;
+}
+.ny-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--sage)));
+  transition: width 0.5s ease;
+}
+
+.ny-elapsed-box {
+  width: 100%;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+  padding: 16px 6px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+.ny-elapsed-head {
+  width: 100%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.ny-elapsed-counter {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 8px;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+  font-size: 1.24rem;
+  color: var(--ink-soft);
+}
+.ny-elapsed-counter strong {
+  font-size: 1.48rem;
+  font-weight: 500;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+.ny-elapsed-counter i {
+  font-style: normal;
+  color: var(--rule-strong);
+}
+.ny-elapsed-sec strong {
+  color: var(--accent);
+}
+.ny-tick-subtle {
+  display: inline-block;
+  animation: nyTickSubtle 0.35s ease both;
+}
+@keyframes nyTickSubtle {
+  from { opacity: 0.55; transform: translateY(-3px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.ny-realtime-row {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.58rem;
+  letter-spacing: 0.12em;
+  color: var(--ink-muted);
+}
+.ny-live-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--sage);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--sage) 25%, transparent);
+  animation: nyPulseDot 1.6s ease-in-out infinite;
+}
+@keyframes nyPulseDot {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.85); }
+}
+
+.ny-actions {
+  margin-top: 4px;
+}
+
+@media (max-width: 640px) {
+  .ny-lock-card {
+    padding: 24px 18px 22px;
+    gap: 14px;
+  }
+  .ny-timer-grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+  .ny-elapsed-head {
+    justify-content: center;
+    text-align: center;
+  }
+}
