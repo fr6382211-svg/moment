@@ -3,9 +3,11 @@ import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { AmbientParticles } from "../components/AmbientParticles";
 import { MusicDock } from "../components/MusicDock";
 import { useArchive } from "../context/ArchiveContext";
+import { useDeviceMode } from "../hooks/useDeviceMode";
 
 export function MainLayout() {
   const { data, theme, toggleTheme, isSiteLocked } = useArchive();
+  const { device, isMobile } = useDeviceMode();
   const location = useLocation();
   const [scrollProgress, setScrollProgress] = useState(0);
 
@@ -35,7 +37,7 @@ export function MainLayout() {
 
 
   return (
-    <div className={`app-shell ${isSiteLocked ? "is-site-locked" : ""}`}>
+    <div className={`app-shell device-${device} ${isSiteLocked ? "is-site-locked" : ""}`}>
       <AmbientParticles />
 
       <header className="site-header">
@@ -67,7 +69,9 @@ export function MainLayout() {
               <span className="theme-icon" aria-hidden="true">
                 {theme === "dark" ? "☀" : "☾"}
               </span>
-              <span>{theme === "dark" ? "Kertas Hangat" : "Malam Berdua"}</span>
+              {!isMobile && (
+                <span>{theme === "dark" ? "Kertas Hangat" : "Malam Berdua"}</span>
+              )}
             </button>
           </div>
         </div>

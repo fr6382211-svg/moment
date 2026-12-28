@@ -3880,3 +3880,172 @@ footer.site-footer {
     animation: none !important;
   }
 }
+
+/* =========================================================
+   ADAPTASI TATA LETAK OTOMATIS: MOBILE vs LAPTOP / DESKTOP
+   (Dipicu otomatis lewat data-device="mobile" | "desktop")
+   ========================================================= */
+
+/* --- Mode Laptop / Desktop --- */
+html[data-device="desktop"] .desktop-nav {
+  display: flex;
+}
+html[data-device="desktop"] .mobile-bar {
+  display: none;
+}
+html[data-device="desktop"] .ny-lock-card {
+  width: min(660px, 92vw);
+  padding: 36px 38px 30px;
+}
+html[data-device="desktop"] .ny-timer-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
+html[data-device="desktop"] .ol-sheet {
+  width: min(740px, 92vw);
+  max-height: 88vh;
+}
+html[data-device="desktop"] .music-dock {
+  right: 24px;
+  bottom: 24px;
+}
+
+/* --- Mode Mobile (HP / Layar Sentuh Kecil) --- */
+html[data-device="mobile"] .desktop-nav {
+  display: none !important;
+}
+html[data-device="mobile"] .mobile-bar {
+  display: flex;
+  padding-bottom: max(6px, env(safe-area-inset-bottom));
+}
+html[data-device="mobile"] .header-inner {
+  padding: 10px 14px;
+  gap: 10px;
+}
+html[data-device="mobile"] .brand-text {
+  font-size: 0.92rem;
+}
+html[data-device="mobile"] .theme-switch {
+  padding: 7px 10px;
+  min-width: 38px;
+  justify-content: center;
+}
+html[data-device="mobile"] main {
+  padding-bottom: 84px;
+}
+html[data-device="mobile"] .hero-grid,
+html[data-device="mobile"] .editorial-hero {
+  grid-template-columns: 1fr !important;
+  gap: 24px;
+}
+
+/* Popup Surat Pembuka khusus Mobile */
+html[data-device="mobile"] .ol-backdrop {
+  padding: 10px;
+  align-items: flex-end;
+}
+html[data-device="mobile"] .ol-sheet {
+  width: 100%;
+  height: 92dvh;
+  max-height: 92dvh;
+  border-radius: 16px 16px 8px 8px;
+}
+html[data-device="mobile"] .ol-header {
+  padding: 18px 18px 12px;
+}
+html[data-device="mobile"] .ol-music-bar {
+  padding: 10px 14px;
+  gap: 8px;
+}
+html[data-device="mobile"] .ol-body {
+  padding: 18px 18px 24px;
+  font-size: 1.05rem;
+  line-height: 1.72;
+}
+html[data-device="mobile"] .ol-footer {
+  padding: 12px 16px max(14px, env(safe-area-inset-bottom));
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+html[data-device="mobile"] .ol-continue-btn {
+  width: 100%;
+  padding: 12px 16px;
+}
+
+/* Overlay Kunci Tahun Baru khusus Mobile */
+html[data-device="mobile"] .ny-lock-backdrop {
+  padding: 14px 12px 84px;
+  align-items: center;
+}
+html[data-device="mobile"] .ny-lock-card {
+  width: 100%;
+  max-height: calc(100dvh - 104px);
+  padding: 20px 16px 18px;
+  gap: 12px;
+}
+html[data-device="mobile"] .ny-eyebrow {
+  font-size: 0.98rem;
+}
+html[data-device="mobile"] .ny-title {
+  font-size: 1.32rem;
+  line-height: 1.24;
+}
+html[data-device="mobile"] .ny-countdown-box {
+  padding: 14px 12px 12px;
+}
+html[data-device="mobile"] .ny-timer-grid {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+html[data-device="mobile"] .ny-tile {
+  padding: 10px 6px 8px;
+}
+html[data-device="mobile"] .ny-num {
+  font-size: 1.85rem;
+}
+html[data-device="mobile"] .ny-elapsed-box {
+  padding: 12px 4px;
+  gap: 6px;
+}
+html[data-device="mobile"] .ny-elapsed-head {
+  justify-content: center;
+  text-align: center;
+  gap: 4px;
+}
+html[data-device="mobile"] .ny-elapsed-counter {
+  font-size: 1.04rem;
+  gap: 6px;
+}
+html[data-device="mobile"] .ny-elapsed-counter strong {
+  font-size: 1.24rem;
+}
+html[data-device="mobile"] .ny-realtime-row {
+  font-size: 0.54rem;
+}
+
+/* Pemutar Musik khusus Mobile agar tidak bertabrakan dengan nav bawah / kartu kunci */
+html[data-device="mobile"] .music-dock {
+  right: 12px;
+  bottom: 70px;
+}
+html[data-device="mobile"] .app-shell.is-site-locked .music-dock {
+  right: 12px;
+  bottom: max(14px, env(safe-area-inset-bottom));
+}
+html[data-device="mobile"] .music-popover {
+  width: min(320px, calc(100vw - 24px));
+  right: 0;
+}
+html[data-device="mobile"] .music-pill {
+  max-width: calc(100vw - 24px);
+}
+
+/* Penyesuaian Mobile saat layar diputar miring (landscape) */
+html[data-device="mobile"][data-orientation="landscape"] .ny-lock-card {
+  max-height: calc(100dvh - 28px);
+  padding: 16px 20px;
+  gap: 10px;
+}
+html[data-device="mobile"][data-orientation="landscape"] .ny-timer-grid {
+  grid-template-columns: repeat(4, 1fr);
+}
